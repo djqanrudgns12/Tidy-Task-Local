@@ -41,6 +41,8 @@
   import UpdateBanner from "./components/UpdateBanner.svelte";
   import UpdateGuide from "./components/UpdateGuide.svelte";
   import UpdateInstallOverlay from "./components/UpdateInstallOverlay.svelte";
+  import WindowRescue from "./components/WindowRescue.svelte";
+  import { withTimeout } from "./lib/withTimeout.js";
 
   import { toggleMeal } from './lib/meal/mealWindows.js';
   import { DDAY_WIDGET_LABEL, openDdayWidget, toggleDdayWidget } from './lib/dday/ddayWidgetWindow.js';
@@ -82,6 +84,39 @@
   // 설정·컨텍스트메뉴·환영 같은 임시 UI 창은 저장 플러시 대상이 아닙니다.
   // (판별 규칙은 appState와 똑같아야 하므로 windowLabels.js 한 곳을 공유합니다.)
   const isDataWindow = isDataWindowLabel;
+
+  // ✨ [시작 멈춤 안내] (6.1.1) "내용을 불러오는 중..."이 이 시간보다 길면 [다시 불러오기]·[창 닫기]를 보여 줍니다.
+  // 왜: 제목줄 없는 창이라 불러오기가 멈추면 사용자가 할 수 있는 일이 없었습니다.
+  //   시작할 때 기다리는 IPC에는 시간 제한이 있어 보통은 이 안내 전에 본문이나 저장 잠금 화면으로 넘어갑니다.
+  const BOOT_SLOW_NOTICE_MS = 15000;
+  let bootSlow = $state(false);
+  const bootSlowTimer = setTimeout(() => {
+    if (!appState.isReady) bootSlow = true;
+  }, BOOT_SLOW_NOTICE_MS);
+  // 메인 창이 첫 실행 상태를 읽는 데 두는 시간 (넘기면 "모름"으로 보고 안내를 건너뜀)
+  const STARTUP_PROFILE_TIMEOUT_MS = 8000;
+
+  // ✨ [새로고침 단축키 막기] (6.1.1) F5 · Ctrl+R · Ctrl+Shift+R · Ctrl+F5
+  // 왜: Tauri 2.10은 WebView2의 브라우저 단축키를 끄지 않아, 배포 앱에서도 이 키를 누르면 창 전체가 새로고침되었습니다.
+  //   쓰던 중에 갑자기 "내용을 불러오는 중..."이 뜨고, 저장 대기 중이던 입력(최대 1초)과 되돌리기 기록이 사라졌습니다.
+  //   메모 창에는 이 키를 쓰는 기능이 없으므로 막기만 합니다. 개발 중에는 새로고침이 필요하므로 그대로 둡니다.
+  //   capture 단계: 편집기·입력칸이 이벤트 전파를 멈춰도 먼저 받습니다.
+  //   e.code: 한글 입력 상태에서는 Ctrl+R의 key가 'ㄱ'으로 들어옵니다.
+  /** @param {KeyboardEvent} e */
+  function blockReloadShortcut(e) {
+    const isReload = e.key === "F5"
+      || ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === "KeyR" || e.key === "r" || e.key === "R"));
+    if (isReload) e.preventDefault();
+  }
+  if (!import.meta.env.DEV) {
+    window.addEventListener("keydown", blockReloadShortcut, { capture: true });
+  }
+
+  // 본문을 그리다 오류가 나면(<svelte:boundary>) 콘솔에 남깁니다. 화면은 WindowRescue가 맡습니다.
+  /** @param {unknown} error */
+  function reportRenderError(error) {
+    console.error(`🛑 [${getCurrentWindow().label}] 메모 창 화면을 그리지 못했습니다:`, error);
+  }
 
   // 창이 백그라운드로 가거나 언로드될 때 예약된 저장을 즉시 확정합니다.
   function handleVisibilityFlush(e) {
@@ -604,8 +639,9 @@
     }
 
     // 메모 기본값을 저장하기 전에 기존 설치인지 판정합니다.
+    // 시간 제한(6.1.1): 여기서 멈추면 appState.init()이 시작조차 못 해 창이 로딩 화면에 멈춥니다.
     const startupProfile = _label === 'main'
-      ? await captureStartupProfile().catch(error => {
+      ? await withTimeout(captureStartupProfile(), STARTUP_PROFILE_TIMEOUT_MS, '첫 실행 상태 읽기').catch(error => {
           console.warn('첫 실행 상태를 읽지 못했습니다:', error);
           return null;
         })
@@ -1410,6 +1446,8 @@
   });
 
   onDestroy(() => {
+    window.removeEventListener("keydown", blockReloadShortcut, { capture: true });
+    clearTimeout(bootSlowTimer);
     if (unlistenHeaderDesign) unlistenHeaderDesign();
     if (unlistenApplySettings) unlistenApplySettings();
     if (unlistenResetConfig) unlistenResetConfig();
@@ -1749,10 +1787,19 @@
     <button class="self-start rounded border border-red-300 px-3 py-1" onclick={() => getCurrentWindow().close()}>창 닫기</button>
   </div>
 {:else if getCurrentWindow().label.startsWith("tinynote-") && appState.isReady}
-  <StickerWindow />
+  <!-- 본문을 그리다 오류가 나도 로딩 화면에 멈추지 않고 안내·복구 버튼을 보여 줍니다 (6.1.1) -->
+  <svelte:boundary onerror={reportRenderError}>
+    <StickerWindow />
+    {#snippet failed(error, reset)}
+      <WindowRescue mode="error" {error} onretry={reset} />
+    {/snippet}
+  </svelte:boundary>
 {:else if getCurrentWindow().label === "archive"}
   <ArchiveWindow />
 {:else if appState.isReady}
+  <!-- 본문을 그리다 오류가 나도 로딩 화면에 멈추지 않고 안내·복구 버튼을 보여 줍니다 (6.1.1)
+       왜: Svelte는 본문 첫 그리기가 오류로 끝나면 이전 화면("내용을 불러오는 중...")을 그대로 둡니다. -->
+  <svelte:boundary onerror={reportRenderError}>
   <div
     class="h-screen w-screen flex flex-col overflow-hidden relative shadow-2xl rounded-lg border-2 transition-opacity duration-100"
     style="
@@ -2155,6 +2202,12 @@
   </div>
 
   <FloatingRTE />
+    {#snippet failed(error, reset)}
+      <WindowRescue mode="error" {error} onretry={reset} />
+    {/snippet}
+  </svelte:boundary>
+{:else if bootSlow && isDataWindow(getCurrentWindow().label)}
+  <WindowRescue mode="slow" />
 {:else}
   <div
     class="h-screen w-screen flex flex-col items-center justify-center transition-colors"

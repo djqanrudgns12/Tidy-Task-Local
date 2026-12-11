@@ -213,7 +213,9 @@ struct StoreHealth {
 // 디스크의 저장 파일 상태를 알려 줍니다.
 // 왜: JS 쪽에서 "파일에는 데이터가 있는데 저장소가 비어 있다"(= 읽기 실패)를 가려내
 //     저장을 잠그기 위해 사용합니다. 저장 플러그인은 이 실패를 스스로 알려 주지 않습니다.
-#[tauri::command]
+// 왜 async인가 (6.1.1, 프로젝트 규칙 5): 저장 파일 전체를 읽고 해석하므로, 메인(UI) 스레드에서 돌면
+//   파일이 클 때(붙여 넣은 그림 등) 모든 창이 멈추고, 여러 창이 함께 켜질 때 창마다 이 시간이 쌓였습니다.
+#[tauri::command(async)]
 fn store_health(app: tauri::AppHandle) -> StoreHealth {
     let Ok(dir) = app.path().app_data_dir() else {
         return StoreHealth { exists: false, bytes: 0, key_count: 0, keys: Vec::new(), parse_ok: false };

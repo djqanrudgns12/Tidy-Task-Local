@@ -2,6 +2,7 @@
   // @ts-nocheck — 타입 주석이 아직 없는 기존 코드라 타입 검사에서 뺍니다. 고칠 때 JSDoc 타입을 붙이고 이 줄을 지워 주세요.
   import { createVerticalTodoSort } from "../lib/todos/verticalSort.js";
   import { applyTodoOrder } from "../lib/todos/order.js";
+  import { uniqueById } from "../lib/todos/todoIntegrity.js";
   import { appState } from "../lib/appState.svelte.js";
   import { editable } from "../lib/editable.js";
   import { Check, Plus, ArrowUpDown } from "lucide-svelte";
@@ -230,11 +231,17 @@
   // 이동 중 순서는 저장 상태와 분리합니다. 다른 입력의 자동 저장에도 임시 순서가 섞이지 않습니다.
   let previewOrder = $state(null);
   let sortDisabled = $derived(!!appState.searchQuery || appState.isUpdateFrozen);
+  // 겹친 id는 키 있는 목록 전체를 오류로 멈춥니다(창이 "내용을 불러오는 중..."에 멈춘 원인, 6.1.1).
+  // 그릴 때는 뒤에 나온 것을 잠시 빼고, 곧바로 새 id를 주어 저장하게 합니다(appState.repairTodoIds).
   let visibleTodos = $derived.by(() => {
-    if (!previewOrder) return appState.filteredTodos;
+    if (!previewOrder) return uniqueById(appState.filteredTodos, scheduleTodoIdRepair);
     const byId = new Map(appState.todos.map(todo => [todo.id, todo]));
     return previewOrder.map(id => byId.get(id)).filter(Boolean);
   });
+  function scheduleTodoIdRepair() {
+    // $derived 안에서 상태를 바꾸면 안 되므로 계산이 끝난 뒤 고칩니다.
+    queueMicrotask(() => appState.repairTodoIds());
+  }
   const todoSorter = createVerticalTodoSort({
     getIds: () => appState.todos.map(todo => todo.id),
     isDisabled: () => sortDisabled,

@@ -4,6 +4,7 @@
   import { sanitizeForDisplay } from '../lib/editable.js';
   import { ARCHIVE_LIST_ROWS } from '../lib/layout/memoLayout.js';
   import { REMOVAL_GUARD_MS, createRemovalGuard, isXArmed } from '../lib/todos/rowGestures.js';
+  import { uniqueById } from '../lib/todos/todoIntegrity.js';
   import EraserButton from './todo/EraserButton.svelte';
   import { onDestroy } from 'svelte';
   import { slide } from 'svelte/transition';
@@ -12,6 +13,11 @@
   let { onlayoutchange = undefined } = $props();
 
   let isOpen = $state(true);
+
+  // 겹친 id는 키 있는 목록 전체를 오류로 멈추므로 그릴 때 거르고 곧바로 고쳐 저장합니다(6.1.1, TodoList와 같은 장치).
+  const visibleArchived = $derived(uniqueById(appState.filteredArchivedTodos, () => {
+    queueMicrotask(() => appState.repairTodoIds());
+  }));
 
   // ── 메모 창 세로 배치(layout/memoLayoutController.js)와 주고받는 값 ──
   /** @type {HTMLElement | null} */
@@ -212,7 +218,7 @@
           onclickcapture={swallowWhileSettling}
           ondblclickcapture={swallowWhileSettling}
         >
-          {#each appState.filteredArchivedTodos as todo (todo.id)}
+          {#each visibleArchived as todo (todo.id)}
             <!-- 줄 = 되돌리기 단추 + 겹쳐 뜨는 노트북 지우개. 지우개는 자리를 차지하지 않아 글이 끝까지 보입니다. -->
             <div
               class="archived-row group flex items-center text-xs py-1 rounded px-1 transition-colors shrink-0"

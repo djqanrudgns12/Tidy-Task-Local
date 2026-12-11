@@ -57,6 +57,7 @@
 | `src-tauri/src/scores.rs` | 점수판·온도계 저장 파일 — 구역별 revision, 원자적 쓰기, 백업·손상 복구, 업데이트 직전 사본 |
 | `src-tauri/src/classroom/intent.rs` | 다른 창이 학급 명단 창에 할 일(학급 만들기·학생 추가)을 넘기는 10초짜리 전달함 |
 | `src/lib/vote/` | 학급 투표 순수 로직 — 자료 모양·정규화(`model`), 부스 상태 기계(`ballot`), 표 변경 함수(`ballots`), 집계·당선 확실(`tally`), 개표 걸음(`reveal`), 기록함·결선(`archive`), 결과 모델·이미지(`result`·`resultImage`), 효과음(`audio`)·음량 측정(`loudness`)·배경 음악(`music` — 화면→곡·교차 넘김·이어 붙이기) |
+| `src/lib/todos/todoIntegrity.js`, `src/lib/withTimeout.js`, `src/components/WindowRescue.svelte` | **"내용을 불러오는 중..." 멈춤 방지(6.1.1)** — 할 일 목록의 겹친 id·빈 id를 불러올 때(`windowDataCodec`)·그릴 때(`uniqueById` → `appState.repairTodoIds`) 고침(Svelte 키 있는 목록은 배포 빌드에서도 겹친 키에 오류를 던져 첫 화면이 멈춤), 시작 IPC 시간 제한, 오래 걸리면/그리기 오류면 [다시 불러오기]·[창 닫기] 화면(`<svelte:boundary>`). 업데이트 저장 확인(`update-prepare`) 수신기는 저장소 읽기 **전에** 등록 — 멈춘 창이 업데이트 설치를 막지 않게. 사용자 글꼴 목록의 빈 항목은 `fonts/customFontList.js`가 거름(`allFonts`를 그릴 때 씀). **배포 앱에서 F5·Ctrl+R 새로고침을 막습니다**(Tauri 2.10은 WebView2 브라우저 단축키를 끄지 않아 쓰던 중 창 전체가 새로고침됐음 — `App.svelte` `blockReloadShortcut`) |
 | `src/lib/timers/soundLibrary.js` | **타이머 소리 목록**(시계음·종료 경고음·종료음 id·이름·묶음·파일, 타이머별 기본 소리)의 단일 원천. 재생은 `audio.js`(`select`·`preview`), 새 음원 가공은 `scripts/prepare-timer-sound-library.mjs` |
 
 순수 로직 모듈은 모두 `node --test` 단위 테스트가 있습니다(`npm test`). 타입·접근성 검사는 `npm run check`.

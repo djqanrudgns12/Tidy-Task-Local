@@ -10,6 +10,7 @@
   } from '../../lib/dday/ddayModel.js';
   import { badgePaletteToStyle, resolveTodoBadgeModel } from '../../lib/dday/ddayBadge.js';
   import DdayIcon from './DdayIcon.svelte';
+  import { uniqueById } from '../../lib/todos/todoIntegrity.js';
 
   /**
    * @type {{
@@ -43,7 +44,8 @@
   const resolvedMode = $derived(mode ?? appState.ddayBannerMode);
   const resolvedItems = $derived.by(() => {
     const src = items ?? appState.bannerDdays;
-    return (src || []).filter((d) => d.status === 'active' && d.showInBanner);
+    // uniqueById: 겹친 id는 키 있는 목록(bentoPair)을 오류로 멈추므로 그릴 때 한 번 더 거릅니다 (6.1.1).
+    return uniqueById((src || []).filter((d) => d && d.status === 'active' && d.showInBanner));
   });
 
   const visible = $derived(resolvedMode !== 'hidden' && resolvedItems.length > 0);

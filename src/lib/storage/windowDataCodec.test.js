@@ -277,3 +277,28 @@ test('ddayItems와 ddayBannerMode는 비어 있으면 저장 JSON에 섞이지 �
   assert.deepEqual(pickSnapshot((n) => populated[n]).ddayItems, [sampleItem]);
   assert.deepEqual(restoreSnapshotValue('ddayItems', undefined), []);
 });
+
+// 6.1.1: 같은 id가 두 번 있으면 Svelte 키 있는 목록이 오류를 던져 창이 "내용을 불러오는 중..."에 멈췄습니다.
+test('할 일 목록: 겹친 id·빈 id·글자 아닌 text는 불러올 때 고치고, 정상 목록은 그대로 둔다', () => {
+  let n = 0;
+  const ctx = { label: 'main', makeId: () => `fixed-${++n}` };
+  const todos = [{ id: 1, text: '옛 id' }, { id: 1, text: '같은 밀리초' }, { text: null }];
+  const archivedTodos = [{ id: 1, text: '끝난 일', completed: true }, { id: 'z', text: '정상' }];
+  const decoded = decodeWindowData({ todos, archivedTodos }, ctx);
+  assert.deepEqual(decoded.todos.map((/** @type {any} */ t) => t.id), [1, 'fixed-1', 'fixed-2']);
+  assert.deepEqual(decoded.todos.map((/** @type {any} */ t) => t.text), ['옛 id', '같은 밀리초', '']);
+  assert.deepEqual(decoded.archivedTodos.map((/** @type {any} */ t) => t.id), ['fixed-3', 'z']);
+  // 내용(글자)은 하나도 빠지지 않는다
+  assert.equal(decoded.todos.length + decoded.archivedTodos.length, 5);
+
+  // 정상 목록은 같은 배열 그대로 (저장 파일이 한 글자도 바뀌지 않음)
+  const clean = structuredClone(FULL_V500);
+  const same = decodeWindowData(clean, MAIN);
+  assert.equal(same.todos, clean.todos);
+  assert.equal(same.archivedTodos, clean.archivedTodos);
+
+  // 값이 없을 때는 예전 기본값과 같다
+  const empty = decodeWindowData({ todos: null, archivedTodos: undefined }, MAIN);
+  assert.deepEqual(empty.todos, []);
+  assert.deepEqual(empty.archivedTodos, []);
+});

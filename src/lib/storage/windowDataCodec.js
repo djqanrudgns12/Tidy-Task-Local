@@ -14,11 +14,13 @@
 import { isTinyNoteDarkTheme, normalizeThemeId } from '../themes.js';
 import { isTinyNoteLabel } from '../windows/windowLabels.js';
 import { DDAY_BANNER_MODES, normalizeDdayList } from '../dday/ddayModel.js';
+import { repairTodoLists } from '../todos/todoIntegrity.js';
+import { newId } from '../ids.js';
 
 const DEFAULT_FONT = '메이플스토리 L';
 
 /**
- * @typedef {{ label: string, globalMuteSound?: unknown }} DecodeContext
+ * @typedef {{ label: string, globalMuteSound?: unknown, makeId?: () => string }} DecodeContext
  * @typedef {(value: any, decoded: Record<string, any>, ctx: DecodeContext) => any} RestoreFn
  * @typedef {{ name: string, restore: RestoreFn, snapshot: boolean }} FieldSpec
  */
@@ -31,8 +33,15 @@ const DEFAULT_FONT = '메이플스토리 L';
  */
 /** @type {ReadonlyArray<FieldSpec>} */
 export const WINDOW_FIELDS = Object.freeze(/** @type {FieldSpec[]} */ ([
-  { name: 'todos', restore: (v) => v || [], snapshot: true },
-  { name: 'archivedTodos', restore: (v) => v || [], snapshot: true },
+  // 6.1.1: 겹친 id·빈 id·글자 아닌 text를 고칩니다(todos/todoIntegrity.js). 값이 없으면 예전처럼 [].
+  // 왜: 같은 id가 두 번 있으면 Svelte 키 있는 목록이 오류를 던져 창이 "내용을 불러오는 중..."에 멈췄습니다.
+  //   할 일을 먼저 고치고, 마감된 일은 고친 할 일의 id와 겹치지 않게 고칩니다(필드 표 순서 = 복원 순서).
+  { name: 'todos', restore: (v, _d, ctx) => repairTodoLists(v, [], ctx.makeId || newId).todos, snapshot: true },
+  {
+    name: 'archivedTodos',
+    restore: (v, decoded, ctx) => repairTodoLists(decoded.todos, v, ctx.makeId || newId).archivedTodos,
+    snapshot: true,
+  },
   { name: 'notes', restore: (v) => v || '', snapshot: true },
   {
     name: 'themeColor',
@@ -107,7 +116,7 @@ export const SNAPSHOT_FIELDS = Object.freeze([
 /**
  * 저장된 창 데이터를 화면 상태 값으로 바꿉니다.
  * @param {Record<string, any> | null | undefined} winData
- * @param {{ label: string, globalMuteSound?: boolean }} ctx
+ * @param {{ label: string, globalMuteSound?: boolean, makeId?: () => string }} ctx makeId: 고칠 때 쓸 새 id(테스트용, 없으면 newId)
  */
 export function decodeWindowData(winData, ctx) {
   const source = winData || {};

@@ -42,6 +42,9 @@ import { assertStoreMatchesDisk } from './storage/storeIntegrity.js';
 import { collectImminentTodos } from './reminders/reminderEngine.js';
 import { buildExportText, escapeHtml, htmlToLines, linesToHtml, parseExportText } from './io/txtPorter.js';
 import { newId } from './ids.js';
+import { withTimeout } from './withTimeout.js';
+import { repairTodoLists } from './todos/todoIntegrity.js';
+import { normalizeCustomFonts } from './fonts/customFontList.js';
 import { playChime } from './sound.js';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { invoke } from '@tauri-apps/api/core';
@@ -109,6 +112,15 @@ const MANAGER_BOOT_DELAY_MS = 3000;
 
 // 새 창 만들기 잠금이 풀리지 않을 때 강제로 푸는 시간
 const SPAWN_LOCK_TIMEOUT_MS = 5000;
+
+// ✨ [시작 멈춤 방지] (6.1.1) 창이 켜질 때 기다리는 IPC에 두는 시간 제한.
+// 왜 넉넉한가: 학교 PC는 백신 검사·느린 디스크로 저장 파일 읽기가 몇 초 걸리기도 합니다.
+//   너무 짧으면 정상 읽기를 실패로 보고 저장 잠금 화면을 띄우므로, "멈춤"만 가려낼 만큼만 둡니다.
+const STORE_READ_TIMEOUT_MS = 10000;
+// 수신기 등록 하나에 두는 시간 (IPC가 살아 있으면 수 ms 안에 끝남)
+const BOOT_STEP_TIMEOUT_MS = 5000;
+// 내용을 다 읽은 뒤 매니저 선출·수신기 등록을 기다리는 최대 시간 — 넘기면 화면을 먼저 엽니다.
+const BOOT_SERVICES_TIMEOUT_MS = 8000;
 
 // 저장소를 읽지 못했을 때 끼워 넣는 "안전 스텁".
 // 왜 필요한가: get()이 예외를 던지면 init() 전체가 중단되어 IPC 이벤트 리스너 등록까지
@@ -430,28 +442,45 @@ export class AppState {
   }
 
   get allFonts() {
-    const custom = this.customFonts.map(f => ({ name: f.name, family: `"${f.name}", sans-serif`, isCustom: true }));
+    // 정리된 목록만 들어오지만(normalizeCustomFonts), 그릴 때 쓰는 값이라 빈 항목 하나로 창이 멈추지 않게 한 번 더 거릅니다.
+    const custom = (this.customFonts || [])
+      .filter(f => f && typeof f.name === 'string')
+      .map(f => ({ name: f.name, family: `"${f.name}", sans-serif`, isCustom: true }));
     return [...BUILTIN_FONTS, ...custom];
   }
 
   get filteredTodos() {
     if (!this.searchQuery) return this.todos;
     const lowerQuery = this.searchQuery.toLowerCase();
-    return this.todos.filter(t => t.text.replace(/<[^>]*>?/gm, '').toLowerCase().includes(lowerQuery));
+    // String(): 글자가 아닌 text가 섞여도 검색 한 번에 목록 전체가 오류로 멈추지 않게 합니다.
+    return this.todos.filter(t => String(t?.text ?? '').replace(/<[^>]*>?/gm, '').toLowerCase().includes(lowerQuery));
   }
 
   get filteredArchivedTodos() {
     if (!this.searchQuery) return this.archivedTodos;
     const lowerQuery = this.searchQuery.toLowerCase();
-    return this.archivedTodos.filter(t => t.text.replace(/<[^>]*>?/gm, '').toLowerCase().includes(lowerQuery));
+    return this.archivedTodos.filter(t => String(t?.text ?? '').replace(/<[^>]*>?/gm, '').toLowerCase().includes(lowerQuery));
   }
 
 async init() {
     let restoredPersistedData = false;
+    let repairedOnLoad = false;
     try {
       const win = getCurrentWindow();
       this.windowLabel = win.label;
-      
+
+      // ✨ [업데이트 설치 직전] 저장 확인 수신기는 저장소를 읽기 "전에" 등록합니다. (6.1.1)
+      // 왜: 예전에는 저장소 읽기·매니저 선출이 끝난 뒤에 등록해서, 읽기에 실패했거나(저장 잠금 화면)
+      //   불러오다 멈춘 창은 이 신호에 영영 답하지 못했습니다. Rust는 모든 메모 창의 답을 15초 기다린 뒤
+      //   설치를 포기하므로, 그런 창이 하나만 떠 있어도 고친 버전으로 업데이트하는 길까지 막혔습니다.
+      //   아직 불러오지 못한 창은 저장할 것이 없으므로 곧바로 답합니다(_handleUpdatePrepare).
+      if (isDataWindowLabel(this.windowLabel)) {
+        await withTimeout(Promise.all([
+          listen('update-prepare', (event) => this._handleUpdatePrepare(event?.payload)),
+          listen('update-prepare-cancel', (event) => this._releaseUpdateFreeze(event?.payload?.id)),
+        ]), BOOT_STEP_TIMEOUT_MS, '업데이트 수신기 등록').catch((e) => console.warn(e));
+      }
+
       // ✨ [하이브리드 코어] 모든 창은 하나의 통합 파일을 공유합니다.
       // ✨ [부팅 병목 방어] reload() 대신 "읽기 검증(hydration)"을 수행합니다.
       // 왜 reload()를 제거했는가:
@@ -475,7 +504,8 @@ async init() {
       // 🚨 [유지] 구버전 앱에서 쓰던 레거시 커스텀 폰트 복구 로직
       const savedFonts = await tauriStore.get('customFonts');
       if (Array.isArray(savedFonts)) {
-        this.customFonts = savedFonts;
+        // 빈 항목·이름 없는 항목은 화면을 그릴 때(allFonts) 오류를 내므로 쓸 수 있는 것만 둡니다 (6.1.1).
+        this.customFonts = normalizeCustomFonts(savedFonts);
       } else {
         const legacyPath = await tauriStore.get('customFontPath');
         const legacyName = await tauriStore.get('fontFamily');
@@ -489,7 +519,8 @@ async init() {
       // 🚨 [데이터 마이그레이션: 구버전 데이터 증발 완벽 방어]
       let winData = await tauriStore.get(this.windowLabel);
       if (!winData) {
-        const health = await invoke('store_health');
+        // 답이 없으면 아래 catch의 "저장 잠금" 경로로 갑니다(빈 창으로 착각해 덮어쓰지 않게).
+        const health = /** @type {any} */ (await withTimeout(invoke('store_health'), STORE_READ_TIMEOUT_MS, 'store_health'));
         if (health?.keys?.includes(this.windowLabel)) {
           throw new Error(`디스크의 ${this.windowLabel} 데이터를 저장소가 돌려주지 않았습니다.`);
         }
@@ -546,113 +577,24 @@ async init() {
         /** @type {any} */ (this)[name] = value;
       }
       restoredPersistedData = true;
+      // 겹친 id 등을 고쳐 읽었다면(windowDataCodec → todos/todoIntegrity.js) 고친 모양을 한 번 저장합니다.
+      // 왜 저장까지 하는가: 저장하지 않으면 켤 때마다 다른 새 id를 받아, 그 사이 다른 창·리마인더가 본 id와 어긋납니다.
+      repairedOnLoad = (Array.isArray(winData.todos) && decoded.todos !== winData.todos)
+        || (Array.isArray(winData.archivedTodos) && decoded.archivedTodos !== winData.archivedTodos);
+      if (repairedOnLoad) {
+        console.warn(`🩹 [${this.windowLabel}] 할 일 목록의 겹친 id·잘못된 항목을 고쳐 불러왔습니다.`);
+      }
       // 디스크에서 실제 내용을 읽어왔다면, 이 창은 "내용을 가졌던 창"으로 표시합니다.
       if (hasWindowContent(decoded)) {
         this._everHadContent = true;
       }
 
-      // ── 매니저 선출 (창 구성이 바뀔 때마다 다시 계산) ─────────────────
-      // 규칙: 지금 "열려 있는" 데이터 창 중 우선순위 1위가 매니저입니다.
-      //   (main → note-1..10 → tinynote-1..10 — windows/managerElection.js)
-      // 왜 매번 다시 계산하는가: 예전에는 매니저 창이 닫히면서 보내는 신호 하나에만 기댔습니다.
-      //   그 신호를 놓치면(이어받을 창이 아직 뜨는 중이었거나, 창이 비정상적으로 사라져 신호 자체가
-      //   없었거나) 아무도 권한을 잇지 못한 채 리마인더·업데이트 확인이 조용히 멈췄습니다.
-      //   이제 모든 창이 같은 규칙으로 "내가 1위인가"를 다시 계산해 스스로 맡거나 내려놓으므로,
-      //   한 번 놓쳐도 다음 변화나 주기 점검에서 반드시 제자리를 찾습니다.
-      if (isDataWindowLabel(this.windowLabel)) {
-        // 등록이 끝난 뒤에 선출을 시작하도록 기다립니다 (그 사이의 변화를 놓치지 않게).
-        await listen('window-roster-changed', (event) => {
-          const closed = event?.payload?.closed;
-          this._reconcileManager({ closed: typeof closed === 'string' ? closed : null });
-        });
-
-        // 첫 점검은 화면이 다 뜬 뒤에 오도록 잠시 미룹니다.
-        await this._reconcileManager({ bootDelay: MANAGER_BOOT_DELAY_MS });
-
-        // 내가 떴다고 알려, 나보다 순위가 낮은 창이 권한을 내려놓게 합니다.
-        // (예: 트레이 "열기"로 main이 다시 떴을 때 임시로 맡고 있던 메모 창이 돌려줍니다)
-        emit('window-roster-changed', { opened: this.windowLabel }).catch(() => {});
-
-        // 마지막 안전망: 신호를 모두 놓쳐 매니저가 비어도 스스로 되찾습니다.
-        this._managerHeartbeat = setInterval(() => this._reconcileManager(), MANAGER_RECHECK_MS);
-      }
-
-      // ✨ [업데이트 안내] 버전 확인·리스너 등록.
-      // 왜 await하지 않는가: 여기서 기다리면 네트워크/IPC가 늦어질 때 isReady가 지연되어
-      //   "내용을 불러오는 중..." 화면이 길어집니다. 업데이트 안내는 조금 늦게 준비돼도 무방합니다.
-      this.initUpdater().catch((e) => console.warn('업데이트 확인 준비 실패:', e));
-
-      listen('archive-reminder-item', async (e) => {
-        const payload = e.payload;
-        if (payload && payload.id && payload.sourceLabel === this.windowLabel) {
-          this.toggleTodo(payload.id);
-        }
-      });
-
-      // ── 데이터 창 전용 수신기 ──
-      if (isDataWindowLabel(this.windowLabel)) {
-        // 매니저가 "이 할 일은 오늘 알림을 보냈다"고 알려 오면 내 목록에 직접 기록합니다.
-        // 왜 매니저가 대신 쓰지 않는가: 열린 창의 데이터를 밖에서 고치면 이 창이 다음에 저장할 때
-        //   기록이 없는 옛 목록으로 덮어써, 같은 할 일이 매시간 다시 알림을 울렸습니다.
-        listen('reminder-mark-notified', (event) => {
-          const payload = event?.payload;
-          if (!payload || payload.label !== this.windowLabel || !Array.isArray(payload.ids)) return;
-          const ids = new Set(payload.ids);
-          let changed = false;
-          for (const todo of this.todos) {
-            if (ids.has(todo.id) && todo.lastNotified !== payload.date) {
-              todo.lastNotified = payload.date;
-              changed = true;
-            }
-          }
-          if (changed) this.saveNow(false);
-        });
-
-        // 트레이 "종료" 직전: 예약만 되어 있고 아직 기록되지 않은 입력을 즉시 저장합니다.
-        listen('before-quit', () => {
-          this.flushPendingSaves(true);
-        });
-
-        // 업데이트 설치 직전: 저장을 마치고 입력을 막은 뒤 Rust에 "끝났다"고 답합니다.
-        // 설치가 멈추면 잠금을 풀고 잠근 동안의 변경을 저장합니다. (src-tauri/src/app_update.rs)
-        await listen('update-prepare', (event) => this._handleUpdatePrepare(event?.payload));
-        await listen('update-prepare-cancel', (event) => this._releaseUpdateFreeze(event?.payload?.id));
-
-        // ✨ 트레이 메뉴 요청 — Rust가 열려 있는 창 하나를 "지명"해서 보냅니다.
-        // 왜 매니저가 아니라 지명인가: 매니저는 메모 창 중 하나인데, 툴킷·급식 창만 띄워 둔
-        //   상태(앱은 계속 살아 있습니다)에서는 매니저가 없어 트레이 메뉴가 아무 반응도 없었습니다.
-        //   이제 Rust가 받을 창을 직접 고르고, 답이 없으면 다음 창으로 넘깁니다. (src-tauri/src/tray.rs)
-        await listen('tray-request', (event) => {
-          const payload = event?.payload;
-          if (!payload || payload.target !== this.windowLabel) return;
-          // 처리보다 먼저 "받았다"고 답합니다.
-          // 왜: 창 만들기가 오래 걸려도 Rust가 다음 창에 또 보내 창이 두 개 열리는 일을 막습니다.
-          if (typeof payload.id === 'number') {
-            invoke('tray_request_done', { id: payload.id }).catch(() => {});
-          }
-          this._runTrayRequest(payload.kind);
-        });
-
-        // 받을 창이 하나도 없을 때 누른 요청은 Rust가 맡아 두었다가 이 창이 준비되면 넘겨줍니다.
-        invoke('tray_take_pending_request')
-          .then((kind) => { if (typeof kind === 'string') this._runTrayRequest(kind); })
-          .catch(() => {});
-
-        if (!isTinyNoteLabel(this.windowLabel)) {
-          this._initDdayListeners();
-        }
-      }
-
-      // 새 커스텀 폰트가 등록되면 모든 창이 목록에 추가하고 글꼴을 불러옵니다.
-      // 왜: 예전에는 main 창만 폰트를 불러와서, 메모 창에서 등록한 폰트가 그 창에서는 재시작 전까지 보이지 않았습니다.
-      listen('custom-font-added', async (event) => {
-        const { name, path } = event?.payload || {};
-        if (!name || !path) return;
-        if (!this.customFonts.find((f) => f.name === name)) {
-          this.customFonts.push({ name, path });
-        }
-        await registerFontFace(name, path);
-      });
+      // ── 창 기능 준비 (매니저 선출·수신기 등록) ──
+      // 왜 시간 제한을 두는가 (6.1.1): 여기의 IPC 하나가 답하지 않으면 init()이 끝나지 않아 isReady가 켜지지 않고,
+      //   창이 "내용을 불러오는 중..." 화면에 멈췄습니다. 내용은 이미 다 읽었으므로 화면은 먼저 보여 주고,
+      //   늦어진 준비는 뒤에서 마저 끝나게 둡니다(취소하지 않음).
+      await withTimeout(this._startWindowServices(), BOOT_SERVICES_TIMEOUT_MS, '창 기능 준비')
+        .catch((e) => console.warn(`[${this.windowLabel}] 창 기능 준비가 늦어 화면을 먼저 엽니다.`, e));
 
     } catch (e) {
       console.error(e);
@@ -666,8 +608,114 @@ async init() {
     } finally {
       this.isReady = true;
       this._readyAt = Date.now();
-      this.pushToHistory(); 
+      // 첫 되돌리기 기록이 실패해도 init()이 오류로 끝나지 않게 합니다(6.1.1).
+      // 왜: init()이 오류로 끝나면 App의 나머지 시작 처리(창 위치 복원·닫기 처리기 등록)가 통째로 건너뛰어집니다.
+      try { this.pushToHistory(); } catch (e) { console.warn('첫 되돌리기 기록을 남기지 못했습니다:', e); }
+      if (repairedOnLoad && this._hydrated) this.saveNow(false);
     }
+  }
+
+  // 창이 내용을 읽은 뒤 켜는 기능들: 매니저 선출, 업데이트 안내, 창 사이 수신기. (init에서 시간 제한을 두고 부릅니다)
+  async _startWindowServices() {
+    // ── 매니저 선출 (창 구성이 바뀔 때마다 다시 계산) ─────────────────
+    // 규칙: 지금 "열려 있는" 데이터 창 중 우선순위 1위가 매니저입니다.
+    //   (main → note-1..10 → tinynote-1..10 — windows/managerElection.js)
+    // 왜 매번 다시 계산하는가: 예전에는 매니저 창이 닫히면서 보내는 신호 하나에만 기댔습니다.
+    //   그 신호를 놓치면(이어받을 창이 아직 뜨는 중이었거나, 창이 비정상적으로 사라져 신호 자체가
+    //   없었거나) 아무도 권한을 잇지 못한 채 리마인더·업데이트 확인이 조용히 멈췄습니다.
+    //   이제 모든 창이 같은 규칙으로 "내가 1위인가"를 다시 계산해 스스로 맡거나 내려놓으므로,
+    //   한 번 놓쳐도 다음 변화나 주기 점검에서 반드시 제자리를 찾습니다.
+    if (isDataWindowLabel(this.windowLabel)) {
+      // 등록이 끝난 뒤에 선출을 시작하도록 기다립니다 (그 사이의 변화를 놓치지 않게).
+      await listen('window-roster-changed', (event) => {
+        const closed = event?.payload?.closed;
+        this._reconcileManager({ closed: typeof closed === 'string' ? closed : null });
+      });
+
+      // 첫 점검은 화면이 다 뜬 뒤에 오도록 잠시 미룹니다.
+      await this._reconcileManager({ bootDelay: MANAGER_BOOT_DELAY_MS });
+
+      // 내가 떴다고 알려, 나보다 순위가 낮은 창이 권한을 내려놓게 합니다.
+      // (예: 트레이 "열기"로 main이 다시 떴을 때 임시로 맡고 있던 메모 창이 돌려줍니다)
+      emit('window-roster-changed', { opened: this.windowLabel }).catch(() => {});
+
+      // 마지막 안전망: 신호를 모두 놓쳐 매니저가 비어도 스스로 되찾습니다.
+      this._managerHeartbeat = setInterval(() => this._reconcileManager(), MANAGER_RECHECK_MS);
+    }
+
+    // ✨ [업데이트 안내] 버전 확인·리스너 등록.
+    // 왜 await하지 않는가: 여기서 기다리면 네트워크/IPC가 늦어질 때 isReady가 지연되어
+    //   "내용을 불러오는 중..." 화면이 길어집니다. 업데이트 안내는 조금 늦게 준비돼도 무방합니다.
+    this.initUpdater().catch((e) => console.warn('업데이트 확인 준비 실패:', e));
+
+    listen('archive-reminder-item', async (e) => {
+      const payload = e.payload;
+      if (payload && payload.id && payload.sourceLabel === this.windowLabel) {
+        this.toggleTodo(payload.id);
+      }
+    });
+
+    // ── 데이터 창 전용 수신기 ──
+    if (isDataWindowLabel(this.windowLabel)) {
+      // 매니저가 "이 할 일은 오늘 알림을 보냈다"고 알려 오면 내 목록에 직접 기록합니다.
+      // 왜 매니저가 대신 쓰지 않는가: 열린 창의 데이터를 밖에서 고치면 이 창이 다음에 저장할 때
+      //   기록이 없는 옛 목록으로 덮어써, 같은 할 일이 매시간 다시 알림을 울렸습니다.
+      listen('reminder-mark-notified', (event) => {
+        const payload = event?.payload;
+        if (!payload || payload.label !== this.windowLabel || !Array.isArray(payload.ids)) return;
+        const ids = new Set(payload.ids);
+        let changed = false;
+        for (const todo of this.todos) {
+          if (ids.has(todo.id) && todo.lastNotified !== payload.date) {
+            todo.lastNotified = payload.date;
+            changed = true;
+          }
+        }
+        if (changed) this.saveNow(false);
+      });
+
+      // 트레이 "종료" 직전: 예약만 되어 있고 아직 기록되지 않은 입력을 즉시 저장합니다.
+      listen('before-quit', () => {
+        this.flushPendingSaves(true);
+      });
+
+      // (업데이트 설치 직전의 저장 확인 수신기는 init 맨 앞에서 등록합니다)
+
+      // ✨ 트레이 메뉴 요청 — Rust가 열려 있는 창 하나를 "지명"해서 보냅니다.
+      // 왜 매니저가 아니라 지명인가: 매니저는 메모 창 중 하나인데, 툴킷·급식 창만 띄워 둔
+      //   상태(앱은 계속 살아 있습니다)에서는 매니저가 없어 트레이 메뉴가 아무 반응도 없었습니다.
+      //   이제 Rust가 받을 창을 직접 고르고, 답이 없으면 다음 창으로 넘깁니다. (src-tauri/src/tray.rs)
+      await listen('tray-request', (event) => {
+        const payload = event?.payload;
+        if (!payload || payload.target !== this.windowLabel) return;
+        // 처리보다 먼저 "받았다"고 답합니다.
+        // 왜: 창 만들기가 오래 걸려도 Rust가 다음 창에 또 보내 창이 두 개 열리는 일을 막습니다.
+        if (typeof payload.id === 'number') {
+          invoke('tray_request_done', { id: payload.id }).catch(() => {});
+        }
+        this._runTrayRequest(payload.kind);
+      });
+
+      // 받을 창이 하나도 없을 때 누른 요청은 Rust가 맡아 두었다가 이 창이 준비되면 넘겨줍니다.
+      invoke('tray_take_pending_request')
+        .then((kind) => { if (typeof kind === 'string') this._runTrayRequest(kind); })
+        .catch(() => {});
+
+      if (!isTinyNoteLabel(this.windowLabel)) {
+        this._initDdayListeners();
+      }
+    }
+
+    // 새 커스텀 폰트가 등록되면 모든 창이 목록에 추가하고 글꼴을 불러옵니다.
+    // 왜: 예전에는 main 창만 폰트를 불러와서, 메모 창에서 등록한 폰트가 그 창에서는 재시작 전까지 보이지 않았습니다.
+    listen('custom-font-added', async (event) => {
+      const { name, path } = event?.payload || {};
+      if (!name || !path) return;
+      if (!this.customFonts.find((f) => f.name === name)) {
+        this.customFonts.push({ name, path });
+      }
+      await registerFontFace(name, path);
+    });
   }
 
   // ═══════════════════════════════════════════════════════════════════
@@ -1200,8 +1248,10 @@ async init() {
   async _handleUpdatePrepare(payload) {
     const id = payload?.id;
     if (typeof id !== 'number') return;
-    // 아직 불러오는 중인 창은 답하지 않습니다. Rust가 1초마다 다시 보내므로 준비가 끝난 뒤 답하게 됩니다.
-    if (!this.isReady) return;
+    // 아직 불러오는 중인 창도 답합니다 (6.1.1).
+    // 왜: 예전에는 준비가 끝날 때까지 답하지 않았는데, 불러오다 멈춘 창은 영영 답하지 못해
+    //   Rust가 15초 뒤 설치를 포기했습니다(멈춤을 고친 버전으로의 업데이트까지 막힘).
+    //   불러오기 전에는 사용자가 고친 내용이 없으므로 "저장할 것 없음"으로 답하고 쓰기를 멈춥니다.
 
     if (this._updatePrepare?.id === id) {
       // 다시 보낸 요청: 저장을 마쳤다면 같은 답을 다시 보냅니다. (저장 중이면 끝날 때 답합니다)
@@ -1222,7 +1272,7 @@ async init() {
     // 왜: 이런 창은 편집 화면 대신 오류 화면만 보여 주고(App.svelte), 읽기에 성공하면 창을 새로 불러오므로
     //   메모리의 내용은 어떤 경로로도 저장되지 않습니다. 디스크의 원본은 한 번도 건드리지 않았습니다.
     //   이 창 때문에 설치를 막으면, 오류 화면이 권하는 "앱 다시 시작"과 같은 업데이트가 영영 막힙니다.
-    const saved = this._hydrated ? await this.flushPendingSaves(true) : true;
+    const saved = this.isReady && this._hydrated ? await this.flushPendingSaves(true) : true;
     // 저장하는 사이 설치가 멈췄다면(잠금도 이미 풀림) 답하지 않습니다.
     if (this._updatePrepare?.id !== id) return;
     this._updatePrepare.result = saved;
@@ -1470,16 +1520,18 @@ async init() {
     for (let i = 1; i <= attempts; i++) {
       const candidate = new LazyStore(STORE_FILE);
       try {
-        let keys = await candidate.keys();
-        const health = await invoke('store_health');
+        // 시간 제한 (6.1.1): 답이 없으면 이 시도를 실패로 보고 다음 시도·저장 잠금 화면으로 넘어갑니다.
+        //   예전에는 여기서 영원히 기다려 창이 "내용을 불러오는 중..."에 멈췄습니다. 읽기만 하므로 버려도 안전합니다.
+        let keys = await withTimeout(candidate.keys(), STORE_READ_TIMEOUT_MS, '저장소 키 읽기');
+        const health = /** @type {any} */ (await withTimeout(invoke('store_health'), STORE_READ_TIMEOUT_MS, 'store_health'));
         // 저장소가 비어 있는데 디스크 파일에는 데이터가 있다면 "읽기 실패"입니다.
         // 왜 이 확인이 필요한가: 저장 플러그인은 파일을 못 읽어도 오류 없이 빈 저장소로 시작하므로,
         //   keys() 성공만으로는 실패를 알 수 없습니다. 이 상태로 저장하면 모든 창의 데이터가 빈 값으로 덮입니다.
         // 왜 이 경우에만 reload()를 쓰는가: 메모리가 완전히 비어 있어 되돌려질 내용이 없고,
         //   디스크를 다시 읽는 것만이 데이터를 살리는 방법이기 때문입니다.
         if (keys.length === 0 && health?.exists && health?.parse_ok && health?.keys?.length > 0) {
-          await candidate.reload();
-          keys = await candidate.keys();
+          await withTimeout(candidate.reload(), STORE_READ_TIMEOUT_MS, '저장소 다시 읽기');
+          keys = await withTimeout(candidate.keys(), STORE_READ_TIMEOUT_MS, '저장소 키 읽기');
         }
         assertStoreMatchesDisk(health, keys);
         // 읽기가 검증된 인스턴스만 실제 저장소로 채택합니다.
@@ -1824,6 +1876,26 @@ async init() {
 
       return this.sortOrder === 'asc' ? timeA - timeB : timeB - timeA;
     });
+  }
+
+  // 목록을 그리다 겹친 id를 찾으면(todos/todoIntegrity.js의 uniqueById) 부릅니다. (6.1.1)
+  // 뒤쪽 항목에 새 id를 주고 저장해, 화면에서 잠시 빠졌던 항목이 바로 다시 보이게 합니다.
+  // 왜 필요한가: 겹친 id는 Svelte 목록 전체를 오류로 멈춥니다. 불러올 때도 고치지만, 실행 중에 생긴 겹침도 놓치지 않게 합니다.
+  /** @returns {boolean} 고쳤는지 */
+  repairTodoIds() {
+    if (!this.isReady || this.isUpdateFrozen) return false;
+    if (this.isRestoring) {
+      // 되돌리기 적용 중에는 스냅샷을 덮어쓰지 않도록 잠금이 풀린 뒤 다시 봅니다.
+      setTimeout(() => this.repairTodoIds(), 120);
+      return false;
+    }
+    const result = repairTodoLists(this.todos, this.archivedTodos, newId);
+    if (!result.changed) return false;
+    this.todos = result.todos;
+    this.archivedTodos = result.archivedTodos;
+    console.warn(`🩹 [${this.windowLabel}] 겹친 할 일 id를 고쳤습니다.`, result.repaired);
+    this.saveNow(false);
+    return true;
   }
 
   /** @param {string} text @param {string} [deadline] */
