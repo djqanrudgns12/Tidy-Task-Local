@@ -58,6 +58,16 @@
       },
       { "@type": "WebSite", "name": "Tidy Task 공식 홈페이지", "url": "__SITE_URL__", "inLanguage": "ko-KR" },
       {
+        "@type": "VideoObject",
+        "name": "할 일부터 학급 툴킷까지? 올인원 Tidy Task",
+        "description": "직장인부터 선생님까지, 할 일 메모·마감 5단계 색·D-Day 위젯·테마 __THEME_COUNT__가지·글꼴 __FONT_COUNT__가지와 교실 도구 __TOOL_COUNT__가지를 1분 48초 실동작으로 담은 Tidy Task 공식 소개 영상.",
+        "thumbnailUrl": "__SITE_URL__img/film-poster.webp",
+        "uploadDate": "2026-12-14",
+        "duration": "PT1M48S",
+        "contentUrl": "__SITE_URL__video/tidy-task-showcase-web.mp4",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/hnhz12NE7Rw"
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "정말 무료인가요? 회원가입이나 광고가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "무료입니다. 회원가입·로그인·광고·유료 잠금이 없습니다." } },
@@ -129,6 +139,7 @@
               <span class="btn-gold__text">Windows용 무료 받기<span class="btn-gold__meta"><span data-rel-version>__REL_TAG__</span> · <span data-rel-size>__REL_SIZE__</span></span></span>
             </a>
             <button type="button" class="btn-quiet hero__share" data-share-link><svg class="ico ico--sm" aria-hidden="true"><use href="#i-send"/></svg>PC로 주소 보내기</button>
+            <button type="button" class="btn-quiet hero__film" data-film-open><svg class="ico ico--sm" aria-hidden="true"><use href="#i-play"/></svg>소개 영상 (1:48)</button>
             <a class="link-arrow" href="#desk-live">브라우저에서 바로 만져 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
           </div>
           <p class="hero__fine">설치 파일은 공식 GitHub 릴리스에서 내려받습니다 · <a href="#install">처음 설치할 때 뜨는 경고 창 안내</a></p>
@@ -522,6 +533,30 @@
       </div>
     </section>
   </main>
+
+  <dialog class="film-modal" data-film-modal aria-labelledby="film-modal-title">
+    <div class="film-modal__bar">
+      <h2 class="film-modal__title" id="film-modal-title">Tidy Task 공식 소개 영상 <span class="t-mono">1:48</span></h2>
+      <div class="film-modal__controls">
+        <div class="film-modal__tabs" role="tablist" aria-label="영상 재생 방식">
+          <button type="button" role="tab" aria-selected="true" data-film-mode="local">바로 재생</button>
+          <button type="button" role="tab" aria-selected="false" data-film-mode="yt" data-yt="hnhz12NE7Rw">YouTube 1440p</button>
+        </div>
+        <a class="film-modal__ext" href="https://youtube.com/shorts/Axw-kpTsEp4" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-yt"/></svg>Shorts (0:47)</a>
+        <button type="button" class="film-modal__close" data-film-close aria-label="소개 영상 닫기"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="film-modal__stage" data-film-stage data-src="__BASE_PATH__video/tidy-task-showcase-web.mp4" data-poster="__BASE_PATH__img/film-poster.webp" data-yt="hnhz12NE7Rw"></div>
+    <div class="film-modal__chapters" aria-label="영상 챕터 이동">
+      <button type="button" data-film-seek="0">0:00 인트로 · 직장인부터 선생님까지</button>
+      <button type="button" data-film-seek="10">0:10 할 일 · 5색 마감 · D-Day</button>
+      <button type="button" data-film-seek="34">0:34 꾸미기 · 테마 __THEME_COUNT__가지 · 글꼴 __FONT_COUNT__가지</button>
+      <button type="button" data-film-seek="45">0:45 타이머 · 주사위 · 온도계 · 점수판</button>
+      <button type="button" data-film-seek="60">1:00 모둠 열차 · 북극 분열 · 엘리베이터</button>
+      <button type="button" data-film-seek="72">1:12 인형 뽑기 · 비밀 투표 · 개표</button>
+      <button type="button" data-film-seek="83">1:23 자리 배치 · 알림장 · 급식</button>
+    </div>
+  </dialog>
 
   <!--PARTIAL:site-foot-->
 

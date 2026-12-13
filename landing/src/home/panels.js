@@ -183,10 +183,87 @@ function initVerify(root) {
   input.addEventListener('input', check);
 }
 
+/** 첫 화면 [소개 영상] 모달: 열릴 때만 영상을 불러와 초기 로딩에 부담을 주지 않는다. */
+function initFilmModal(root) {
+  const dlg = /** @type {HTMLDialogElement | null} */ (root.querySelector('[data-film-modal]'));
+  const stage = /** @type {HTMLElement | null} */ (dlg?.querySelector('[data-film-stage]'));
+  if (!dlg || !stage) return;
+
+  const tabs = /** @type {HTMLElement[]} */ ([...dlg.querySelectorAll('[data-film-mode]')]);
+  const src = stage.dataset.src || '';
+  const poster = stage.dataset.poster || '';
+  const ytId = stage.dataset.yt || 'hnhz12NE7Rw';
+  let mode = 'local';
+
+  const mount = (startSec = 0) => {
+    stage.replaceChildren();
+    if (mode === 'local' && src) {
+      const v = document.createElement('video');
+      v.className = 'film-modal__media';
+      v.src = src;
+      if (poster) v.poster = poster;
+      v.controls = true;
+      v.playsInline = true;
+      v.autoplay = true;
+      if (startSec > 0) {
+        v.addEventListener('loadedmetadata', () => { v.currentTime = startSec; }, { once: true });
+      }
+      stage.append(v);
+      return;
+    }
+    const f = document.createElement('iframe');
+    f.className = 'film-modal__media';
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&start=${Math.max(0, Math.floor(startSec))}`;
+    f.title = 'Tidy Task 공식 소개 영상';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    stage.append(f);
+  };
+
+  const setMode = (next) => {
+    mode = next === 'yt' ? 'yt' : 'local';
+    tabs.forEach((t) => {
+      const on = t.dataset.filmMode === mode;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (dlg.open) mount(0);
+  };
+
+  root.querySelectorAll('[data-film-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!dlg.open) dlg.showModal();
+      mount(0);
+    });
+  });
+
+  dlg.querySelector('[data-film-close]')?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => stage.replaceChildren());
+
+  tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.filmMode || 'local')));
+  arrowTabs(tabs, (t) => setMode(t.dataset.filmMode || 'local'));
+
+  dlg.querySelectorAll('[data-film-seek]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sec = Number(/** @type {HTMLElement} */ (btn).dataset.filmSeek) || 0;
+      const v = stage.querySelector('video');
+      if (mode === 'local' && v) {
+        v.currentTime = sec;
+        v.play().catch(() => {});
+        return;
+      }
+      mount(sec);
+    });
+  });
+}
+
 export function initPanels(root = document) {
   initBoards(root);
   initDdaySkin(root);
   initInstall(root);
   initHelp(root);
   initVerify(root);
+  initFilmModal(root);
 }
