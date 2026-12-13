@@ -490,6 +490,10 @@ html[data-client='handheld'] .hero__share, html[data-client='kakao'] .hero__shar
   padding: 40px;
 }
 .more-link { margin: var(--s5) 0 0; }
+.guide-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: var(--s3); font-size: 15px; }
+.guide-links span { margin-right: 4px; color: var(--night-ink-3); }
+.guide-links a { padding: 6px 12px; border: 1px solid rgba(244, 244, 246, 0.18); border-radius: 999px; color: var(--night-ink-2); text-decoration: none; transition: border-color 0.25s, color 0.25s; }
+.guide-links a:hover { border-color: var(--gold-3); color: var(--night-ink); }
 @media (max-width: 1023px) {
   .groups { grid-template-columns: 1fr; }
   .group--hero { grid-template-columns: 1fr; padding: var(--pad-card); }

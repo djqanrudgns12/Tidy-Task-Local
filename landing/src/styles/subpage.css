@@ -31,7 +31,7 @@
 .sub-toc a { padding: 6px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
 .sub-toc a:hover { background: var(--paper-sunk); color: var(--ink); }
 @media (max-width: 1023px) {
-  .sub-layout { grid-template-columns: 1fr; gap: var(--s4); }
+  .sub-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .sub-toc { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
   .sub-toc p { width: 100%; }
   .sub-toc a { border: 1px solid var(--paper-line); background: var(--paper-raised); }
@@ -225,3 +225,17 @@
   .pp-table { min-width: 0; font-size: 12px; }
   .pp-art { break-inside: auto; }
 }
+
+/* 검색 의도별 교실 도구 안내(수업 타이머 · 뽑기 · 자리 배치 · 투표): 내려받기 줄 · 자주 묻는 질문 · 함께 볼 안내 */
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--s4); }
+.qa { display: grid; gap: 10px; }
+.qa details { border: 1px solid var(--paper-line); border-radius: var(--r-inner); background: var(--paper-raised); padding: 0 18px; }
+.qa summary { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; list-style: none; cursor: pointer; font-weight: 700; color: var(--ink); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: '+'; font-family: var(--f-mono); color: var(--gold-ink); transition: transform 0.3s var(--ease-spring); }
+.qa details[open] summary::after { transform: rotate(45deg); }
+.qa details p { margin: 0 0 16px; }
+.prose .related { list-style: none; padding: 0; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.related a { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border: 1px solid var(--paper-line); border-radius: var(--r-inner); background: var(--paper-raised); color: var(--ink); text-decoration: none; transition: border-color 0.25s; }
+.related a:hover { border-color: var(--gold-3); }
+.related span { font-size: 14px; color: var(--ink-2); }

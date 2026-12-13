@@ -26,6 +26,9 @@ function attribute(tag, name) {
 const files = (await readdir(dist, { recursive: true })).map(path => path.replaceAll('\\', '/')).sort();
 if (!files.includes('404.html') || !files.includes('index.html')) throw new Error('404.html 또는 index.html 누락');
 const entries = [];
+const feedItems = [];
+const text = (html, re) => (html.match(re)?.[1] ?? '').replace(/\s+/g, ' ').trim();
+const xml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 for (const path of files.filter(path => path.endsWith('.html'))) {
   const html = (await readFile(join(dist, path), 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
   const markup = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (_, attrs, body) => {
@@ -41,11 +44,35 @@ for (const path of files.filter(path => path.endsWith('.html'))) {
   if (noindex || !/(^|\/)index\.html$/.test(path)) continue;
   const loc = new URL(path.slice(0, -10).split('/').map(encodeURIComponent).join('/'), site);
   entries.push('  <url><loc>' + loc.href.replaceAll('&', '&amp;') + '</loc><lastmod>' + lastmod(path) + '</lastmod></url>');
+  // 네이버 서치어드바이저 RSS 제출용: 사용 안내 · 기능 페이지를 새 글처럼 알린다(개인정보 처리방침 · 첫 화면 제외)
+  if (/^(guides|features)\//.test(path)) {
+    feedItems.push({
+      date: lastmod(path),
+      xml: '    <item><title>' + xml(text(markup, /<title>([\s\S]*?)<\/title>/i)) + '</title><link>' + xml(loc.href) + '</link><guid isPermaLink="true">' + xml(loc.href) + '</guid>'
+        + '<description>' + xml(text(markup, /<meta\s+name="description"\s+content="([^"]*)"/i)) + '</description>'
+        + '<pubDate>' + new Date(lastmod(path) + 'T09:00:00+09:00').toUTCString() + '</pubDate></item>',
+    });
+  }
 }
+feedItems.sort((a, b) => b.date.localeCompare(a.date));
+await writeFile(join(dist, 'feed.xml'), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  '  <channel>',
+  '    <title>Tidy Task 사용 안내</title>',
+  '    <link>' + xml(site.href) + '</link>',
+  '    <atom:link href="' + xml(new URL('feed.xml', site).href) + '" rel="self" type="application/rss+xml" />',
+  '    <description>무료 Windows 바탕화면 할 일 메모 · D-Day 위젯 · 교실 수업 도구 Tidy Task의 사용 안내</description>',
+  '    <language>ko</language>',
+  ...feedItems.map((item) => item.xml),
+  '  </channel>',
+  '</rss>', '',
+].join('\n'));
 await writeFile(join(dist, 'sitemap.xml'), [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...entries, '</urlset>', '',
 ].join('\n'));
+// 검색 로봇은 호스트 첫머리의 robots.txt만 읽는다(이 파일은 하위 경로라 참고용). 실제 규칙은 계정 사이트 저장소(djqanrudgns12.github.io)의 robots.txt에 있다.
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', site) + '\n');
-console.log('사이트맵 생성', entries.length, '쪽');
+console.log('사이트맵 생성', entries.length, '쪽 · RSS', feedItems.length, '건');

@@ -338,7 +338,7 @@ html[data-client='kakao'] .share-btn { display: inline-flex; }
 .site-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .foot-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1.2fr;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
   gap: var(--s6);
 }
 .foot-grid h4 {

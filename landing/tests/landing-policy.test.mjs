@@ -13,6 +13,7 @@ const PAGES = [
   'index.html', '404.html', 'privacy/index.html', 'features/index.html', 'guides/index.html',
   'guides/memo-dday/index.html', 'guides/classroom-toolkit/index.html', 'guides/install-update/index.html',
   'guides/troubleshooting/index.html',
+  'guides/class-timer/index.html', 'guides/random-picker/index.html', 'guides/seating-chart/index.html', 'guides/class-vote/index.html',
 ];
 
 function walk(dir, exts) {
@@ -81,4 +82,18 @@ test('체험판 분기는 web-demo 모드에서만 살아난다', () => {
   const main = fs.readFileSync(path.join(repoRoot, 'src/main.js'), 'utf8');
   assert.match(main, /import\.meta\.env\.MODE === "web-demo" && !isTauri\(\)/);
   assert.match(main, /await import\("\.\/demo\/webDemo\.js"\)/);
+});
+
+test('교실 도구 안내의 FAQ 구조화 데이터가 화면의 질문·답과 같다', () => {
+  const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  for (const slug of ['class-timer', 'random-picker', 'seating-chart', 'class-vote']) {
+    const html = read(`guides/${slug}/index.html`);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const faq = ld['@graph'].find((node) => node['@type'] === 'FAQPage').mainEntity
+      .map((q) => [q.name, q.acceptedAnswer.text]);
+    const shown = [...html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+      .map((m) => [plain(m[1]), plain(m[2])]);
+    assert.deepEqual(faq, shown, slug);
+    assert.match(html, new RegExp(`<link rel="canonical" href="__SITE_URL__guides/${slug}/" />`), slug);
+  }
 });

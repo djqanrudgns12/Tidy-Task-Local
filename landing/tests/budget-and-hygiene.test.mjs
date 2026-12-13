@@ -57,6 +57,7 @@ test('빌드 산출물과 실제 화면 그림 용량이 성능 예산을 지킨
     'privacy/index.html', 'guides/index.html',
     'guides/memo-dday/index.html', 'guides/classroom-toolkit/index.html', 'guides/install-update/index.html',
     'guides/troubleshooting/index.html', 'features/index.html',
+    'guides/class-timer/index.html', 'guides/random-picker/index.html', 'guides/seating-chart/index.html', 'guides/class-vote/index.html',
     'favicon.ico', 'apple-touch-icon.png', 'manifest.webmanifest',
     // 브라우저 체험판(앱 web-demo 빌드)
     'demo/index.html',

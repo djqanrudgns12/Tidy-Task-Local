@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Tidy Task — 할 일부터 수업 도구까지, 바탕화면 하나로</title>
-  <meta name="description" content="할 일 메모와 마감일 색, D-Day 위젯, 테마 __THEME_COUNT__가지, 글꼴 __FONT_COUNT__가지, 타이머·뽑기·투표·자리 배치 같은 교실 도구 __TOOL_COUNT__가지를 담은 무료 Windows 앱. 기록은 선생님 PC에만 남습니다." />
+  <title>Tidy Task — 무료 바탕화면 할 일 메모 · D-Day 위젯 · 교실 수업 도구 (Windows)</title>
+  <meta name="description" content="윈도우 바탕화면에 붙여 두는 무료 할 일 메모(투두리스트)와 D-Day 위젯, 수업 타이머 · 발표자 뽑기 · 모둠 뽑기 · 자리 바꾸기 · 학급 투표 같은 교실 도구 __TOOL_COUNT__가지. 회원가입 · 광고 없이 기록은 선생님 PC에만 남습니다." />
+  <link rel="alternate" type="application/rss+xml" title="Tidy Task 사용 안내" href="__SITE_URL__feed.xml" />
   <meta name="theme-color" content="#fbf8f1" />
   <link rel="canonical" href="__SITE_URL__" />
   <link rel="icon" href="__BASE_PATH__favicon.ico" sizes="48x48" />
@@ -19,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="Tidy Task" />
-  <meta property="og:title" content="Tidy Task — 할 일부터 수업 도구까지, 바탕화면 하나로" />
+  <meta property="og:title" content="Tidy Task — 할 일부터 수업 도구까지, 바탕화면 하나로 (무료 Windows 앱)" />
   <meta property="og:description" content="할 일 메모 · D-Day 위젯 · 교실 도구 __TOOL_COUNT__가지를 회원가입 없이 무료로 쓰는 Windows 앱." />
   <meta property="og:url" content="__SITE_URL__" />
   <meta property="og:image" content="__SITE_URL__og.jpg" />
@@ -37,13 +38,20 @@
       {
         "@type": "SoftwareApplication",
         "name": "Tidy Task",
+        "alternateName": ["타이디 태스크", "타이디태스크"],
         "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "바탕화면 할 일 메모 · 교실 수업 도구",
         "operatingSystem": "Windows 10, Windows 11 (64-bit)",
         "softwareVersion": "__REL_VERSION__",
         "url": "__SITE_URL__",
         "downloadUrl": "__REL_URL__",
         "screenshot": "__SITE_URL__img/demo/memo.webp",
         "description": "선생님과 교실을 위한 무료 Windows 바탕화면 할 일 메모, D-Day 위젯, 수업 도구 앱.",
+        "featureList": ["바탕화면 할 일 메모(투두리스트)와 마감일 다섯 단계 색", "D-Day 위젯", "수업 타이머(전광판 · 아날로그 · 모래시계 · 스톱워치)", "발표자 뽑기 · 모둠원 뽑기", "자리 배치(자리 바꾸기)", "숫자키 비밀 학급 투표", "점수판 · 학급 온도계 · 알림장 · 오늘의 급식"],
+        "keywords": "바탕화면 메모, 할 일 관리 프로그램, 투두리스트, D-Day 위젯, 수업 타이머, 발표자 뽑기, 모둠 뽑기, 자리 배치 프로그램, 학급 투표, 교사 무료 프로그램, 학급 경영",
+        "isAccessibleForFree": true,
+        "inLanguage": "ko-KR",
+        "audience": { "@type": "EducationalAudience", "educationalRole": "teacher" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
         "author": {
           "@type": "Person",
@@ -132,7 +140,7 @@
         <div class="hero__copy wrap">
           <p class="hero__kicker"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-pc"/></svg>Windows 10·11 무료 앱 · 회원가입 없음</p>
           <h1 class="hero__title">할 일부터 수업 도구까지,<br />바탕화면 하나로.</h1>
-          <p class="hero__lead">메모 창 하나에 할 일과 마감일, D-Day를 붙여 두고 수업 시간에는 타이머·뽑기·투표 같은 교실 도구를 바로 꺼내 씁니다. 모든 기록은 선생님 PC에만 남습니다.</p>
+          <p class="hero__lead">바탕화면 메모 창 하나에 할 일과 마감일, D-Day를 붙여 두고, 수업 시간에는 타이머·발표자 뽑기·자리 바꾸기·학급 투표 같은 교실 도구를 바로 꺼내 씁니다. 모든 기록은 선생님 PC에만 남습니다.</p>
           <div class="hero__actions">
             <a class="btn-gold hero__cta" href="__REL_URL__" data-dl="exe">
               <span class="btn-gold__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
@@ -349,6 +357,13 @@
       <!--CLASSROOM_GROUPS-->
       <div class="wrap">
         <p class="more-link"><a class="link-arrow" href="__BASE_PATH__features/#classroom">우리 교실 도구 모두 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+        <nav class="guide-links" aria-label="교실 도구별 자세한 안내">
+          <span>도구별 자세한 안내</span>
+          <a href="__BASE_PATH__guides/class-timer/">수업 타이머</a>
+          <a href="__BASE_PATH__guides/random-picker/">발표자 · 모둠 뽑기</a>
+          <a href="__BASE_PATH__guides/seating-chart/">자리 배치</a>
+          <a href="__BASE_PATH__guides/class-vote/">학급 투표 · 반장 선거</a>
+        </nav>
       </div>
     </section>
 

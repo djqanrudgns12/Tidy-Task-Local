@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>자리 배치 · 자리 바꾸기 프로그램 무료 — 짝 조건 · 가림막 공개 · 배치도 저장 | Tidy Task</title>
+  <meta name="description" content="떨어져 앉기 · 함께 앉기 조건을 지켜 반 자리를 랜덤으로 바꾸는 무료 자리 배치 프로그램. 가림막 · 순차 공개 · 1개씩 클릭으로 발표하고, 지난 자리 기록과 PNG 배치도 저장까지 Windows 앱 하나로." />
+  <link rel="canonical" href="__SITE_URL__guides/seating-chart/" />
+<!--PARTIAL:head-icons-->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Tidy Task" />
+  <meta property="og:title" content="조건은 지키고 공개는 두근거리게, 자리 바꾸기" />
+  <meta property="og:description" content="떨어져 앉기 · 함께 앉기 조건을 지켜 반 자리를 랜덤으로 바꾸는 무료 자리 배치 프로그램. 가림막 · 순차 공개 · 1개씩 클릭으로 발표하고, 지난 자리 기록과 PNG 배치도 저장까지 Windows 앱 하나로." />
+  <meta property="og:url" content="__SITE_URL__guides/seating-chart/" />
+  <meta property="og:image" content="__SITE_URL__og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "조건은 지키고, 공개는 두근거리게 — 자리 배치",
+        "description": "떨어져 앉기 · 함께 앉기 조건을 지켜 반 자리를 랜덤으로 바꾸는 무료 자리 배치 프로그램. 가림막 · 순차 공개 · 1개씩 클릭으로 발표하고, 지난 자리 기록과 PNG 배치도 저장까지 Windows 앱 하나로.",
+        "inLanguage": "ko-KR",
+        "url": "__SITE_URL__guides/seating-chart/",
+        "image": "__SITE_URL__img/demo/seating.webp",
+        "keywords": "자리 배치 프로그램, 자리 바꾸기, 짝 바꾸기, 좌석 배치, 교실 자리 배치도, 랜덤 자리 배치, 모둠 자리",
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Tidy Task",
+          "operatingSystem": "Windows 10, Windows 11",
+          "applicationCategory": "EducationalApplication"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "찰떡쌤"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "홈",
+            "item": "__SITE_URL__"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "사용 안내",
+            "item": "__SITE_URL__guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "자리 배치",
+            "item": "__SITE_URL__guides/seating-chart/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "서로 떨어뜨려야 하는 학생이 있어요.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "선생님 설정의 배치 조건에서 떨어져 앉기를 정하면 자리 재배치 때 그 조건을 지켜 배치합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "앞자리에 꼭 앉아야 하는 학생은요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "사전 지정으로 그 학생의 자리를 먼저 정하거나, 학생 자리의 자물쇠를 눌러 다음 재배치에서도 자리를 지키게 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "자리 배치도를 인쇄할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PNG 저장에서 학생 기준 · 교사 기준, 번호만 표시, 간단한 배치도 중에 골라 그림 파일로 내려받아 인쇄하면 됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "예전 자리를 다시 볼 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "완성된 배치는 자동으로 기록되어 지난 자리에서 날짜별로 살펴볼 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!--PARTIAL:icons-->
+<!--PARTIAL:sub-head-->
+  <main id="main-content">
+    <section class="sub-hero" data-band-tone="paper">
+      <div class="wrap">
+        <ol class="sub-hero__crumb"><li><a href="__BASE_PATH__">홈</a></li><li><a href="__BASE_PATH__guides/">사용 안내</a></li><li>자리 배치</li></ol>
+        <p class="sub-hero__k">교실 도구 안내 · 자리 바꾸기</p>
+        <h1>조건은 지키고,<br />공개는 두근거리게.</h1>
+        <p class="sub-hero__lead">자리 바꾸는 날의 실랑이를 줄이는 자리 배치 도구. 떨어져 앉을 학생과 함께 앉을 학생을 정해 두면 조건을 지켜 새 자리를 만들고, 가림막을 걷듯 한 명씩 공개합니다.</p>
+        <div class="cta-row">
+          <a class="btn-gold" href="__REL_URL__" data-dl="exe">
+            <span class="btn-gold__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span>Windows용 무료 받기</span>
+          </a>
+          <a class="link-arrow" href="__BASE_PATH__#classroom">설치 전에 브라우저에서 써 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-body" data-band-tone="paper">
+      <div class="wrap sub-layout">
+        <nav class="sub-toc" aria-label="목차">
+          <p>목차</p>
+          <a href="#order">가장 쉬운 순서</a>
+          <a href="#rules">배치 조건</a>
+          <a href="#reveal">공개 효과</a>
+          <a href="#save">기록 · 배치도 저장</a>
+          <a href="#faq">자주 묻는 질문</a>
+        </nav>
+        <div class="prose">
+          <figure><img src="__BASE_PATH__img/demo/seating.webp" width="1280" height="840" alt="Tidy Task 자리 배치 실제 화면: 교실 책상 배치와 학생 이름" loading="eager" /><figcaption>자리 배치 — 실제 앱 화면</figcaption></figure>
+          <section id="order">
+            <h2>우리 반 자리를 정하는 가장 쉬운 순서</h2>
+            <ol>
+            <li><b>학급 확인</b> — 학급 명단에 등록한 학급과 학생 수를 확인합니다.</li>
+            <li><b>교실 모양</b> — 앉는 모양과 가로 책상 수를 고르고, +/− 단추로 가로 · 세로 자리를 맞춥니다.</li>
+            <li><b>자리 재배치</b> — 지금 책상 대형과 빈칸 위치는 그대로 두고 학생만 새로 배정합니다.</li>
+            <li><b>필요한 자리만 수정</b> — 두 학생 자리를 차례로 누르거나 끌어서 바꿉니다.</li>
+            </ol>
+          </section>
+          <section id="rules">
+            <h2>배치 조건 — 떨어져 앉기 · 함께 앉기</h2>
+            <ul>
+            <li><b>떨어져 앉기 · 함께 앉기</b> — 선생님 설정의 배치 조건에서 정하면 재배치할 때 지켜집니다.</li>
+            <li><b>사전 지정</b> — 시력 · 청력 등으로 앞자리가 필요한 학생의 자리를 먼저 정해 둡니다.</li>
+            <li><b>자물쇠</b> — 학생 자리의 자물쇠를 누르면 다음 재배치에서도 그 자리를 지킵니다.</li>
+            </ul>
+            <p class="callout"><b>배치를 찾지 못했다면</b> — 서로 부딪치는 조건이 없는지, 앉을 수 있는 자리가 학생 수보다 적지 않은지 확인하세요.</p>
+          </section>
+          <section id="reveal">
+            <h2>공개 효과 네 가지</h2>
+            <div class="pp-table-wrap"><table class="pp-table"><thead><tr><th>공개 효과</th><th>보이는 방식</th></tr></thead><tbody>
+            <tr><td><b>효과 없음</b></td><td>새 자리를 한 번에 보여 줍니다.</td></tr>
+            <tr><td><b>가림막</b></td><td>선생님이 “새 자리 보여 주기”를 눌러 직접 엽니다.</td></tr>
+            <tr><td><b>순차적 공개</b></td><td>학생 자리를 자동으로 차례차례 보여 줍니다.</td></tr>
+            <tr><td><b>1개씩 클릭</b></td><td>이름 없는 실루엣을 눌러 한 명씩 공개합니다.</td></tr>
+            </tbody></table></div>
+            <p>3 · 2 · 1 애니메이션과 효과음은 따로 켜고 끌 수 있고, 공개 중에 <b>한 번에 보기</b>로 바로 끝낼 수도 있어요.</p>
+          </section>
+          <section id="save">
+            <h2>지난 자리 기록과 배치도 저장</h2>
+            <ul>
+            <li><b>자동 기록</b> — 완성된 배치는 날짜별로 저장되고 <b>지난 자리</b>에서 다시 볼 수 있습니다. 같은 날에는 마지막 결과를 남겨요.</li>
+            <li><b>PNG 저장</b> — 학생 기준 · 교사 기준, 번호만 표시, 간단한 배치도 중에 골라 그림으로 내려받아 인쇄하거나 게시합니다.</li>
+            <li><b>보는 방향</b> — 학생 기준 · 교사 기준으로 칠판 방향을 바꾸고, 간단히 보기로 이름과 자리만 볼 수 있어요.</li>
+            <li><b>되돌리기</b> — <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌리고 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>로 다시 합니다.</li>
+            </ul>
+          </section>
+          <section id="faq">
+            <h2>자주 묻는 질문</h2>
+            <div class="qa">
+              <details>
+                <summary>서로 떨어뜨려야 하는 학생이 있어요.</summary>
+                <p>선생님 설정의 배치 조건에서 떨어져 앉기를 정하면 자리 재배치 때 그 조건을 지켜 배치합니다.</p>
+              </details>
+              <details>
+                <summary>앞자리에 꼭 앉아야 하는 학생은요?</summary>
+                <p>사전 지정으로 그 학생의 자리를 먼저 정하거나, 학생 자리의 자물쇠를 눌러 다음 재배치에서도 자리를 지키게 합니다.</p>
+              </details>
+              <details>
+                <summary>자리 배치도를 인쇄할 수 있나요?</summary>
+                <p>PNG 저장에서 학생 기준 · 교사 기준, 번호만 표시, 간단한 배치도 중에 골라 그림 파일로 내려받아 인쇄하면 됩니다.</p>
+              </details>
+              <details>
+                <summary>예전 자리를 다시 볼 수 있나요?</summary>
+                <p>완성된 배치는 자동으로 기록되어 지난 자리에서 날짜별로 살펴볼 수 있습니다.</p>
+              </details>
+            </div>
+          </section>
+          <section id="more">
+            <h2>함께 보면 좋은 안내</h2>
+            <ul class="related">
+              <li><a href="__BASE_PATH__guides/random-picker/"><b>발표자 뽑기 · 모둠 뽑기</b><span>학급 명단으로 한 명 뽑기, 모둠 나누기, 주사위, 토너먼트.</span></a></li>
+              <li><a href="__BASE_PATH__guides/class-vote/"><b>학급 투표 · 반장 선거</b><span>숫자키 비밀 투표와 개표 방송, 찬반 투표, 결선 투표.</span></a></li>
+              <li><a href="__BASE_PATH__guides/classroom-toolkit/"><b>교실 도구 __TOOL_COUNT__가지 한눈에</b><span>학급 명단 하나로 이어지는 도구 전체 사용법.</span></a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!--PARTIAL:site-foot-->
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>

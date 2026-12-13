@@ -47,7 +47,8 @@ test('랜딩 문구에서 오래된 수치 및 금지어를 잡는다', () => {
 
 test('빌드된 모든 페이지의 수치가 앱과 같다(빌드 때 채운 마크업 포함)', () => {
   const pages = ['index.html', 'features/index.html', 'guides/index.html', 'guides/memo-dday/index.html',
-    'guides/classroom-toolkit/index.html', 'guides/install-update/index.html', 'guides/troubleshooting/index.html', 'privacy/index.html'];
+    'guides/classroom-toolkit/index.html', 'guides/install-update/index.html', 'guides/troubleshooting/index.html', 'privacy/index.html',
+    'guides/class-timer/index.html', 'guides/random-picker/index.html', 'guides/seating-chart/index.html', 'guides/class-vote/index.html',];
   for (const rel of pages) {
     const file = new URL(`../dist/${rel}`, import.meta.url);
     if (!existsSync(file)) return; // 빌드 전에는 건너뜀
