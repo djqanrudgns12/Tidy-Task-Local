@@ -34,3 +34,6 @@ dist-ssr
 *.sw?
 
 /.local-fixtures/
+
+# 랜딩페이지 빌드 시 자동 생성되는 웹폰트 서브셋 (CI에서 build-fonts.mjs가 재생성)
+/landing/src/generated/fonts/

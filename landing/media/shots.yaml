@@ -1,0 +1,119 @@
+# Tidy Task 공식 랜딩페이지 4K 스튜디오 12컷 (+ 히어로 라이트 1컷) 촬영·합성 명세
+# 모든 소스 이미지는 실제 Tidy Task 앱 캡처(public/images/update-*)만 사용하며,
+# 4K 마스터(output/landing-shots-4k/)와 웹 반응형 WebP(landing/public/img/shots/)를 생성합니다.
+
+canvas:
+  width: 3840
+  height: 2160
+  exportWidths: [1600, 960, 720]
+  webpQuality: 85
+
+backdrops:
+  dark-amber: output/landing-bg/studio-dark-amber.png
+  warm-paper: output/landing-bg/studio-warm-paper.png
+  deep-classroom: output/landing-bg/studio-deep-classroom.png
+
+shots:
+  - id: 01-hero-workspace
+    category: memo
+    title: 메모 · 달력 · D-Day · 교실 툴킷, 하나의 작업 공간
+    desc: 5단계 마감일 뱃지와 인셋 도크, 폴라로이드 D-Day 위젯, 전광판 타이머와 13가지 교실 도구가 한 책상 위에서 어우러집니다.
+    tip: 모든 창은 클릭 한 번으로 항상 위 고정 · 바탕화면 배치 가능
+    href: "#act-memo"
+    backdrop: dark-amber
+
+  - id: 01-hero-workspace-light
+    category: hidden
+    title: 따뜻한 페이퍼 작업 공간 미리보기
+    desc: 밝은 교실 햇살 톤에서도 또렷하게 읽히는 Tidy Task 라이트 테마 구성입니다.
+    tip: 헤더와 히어로 미리보기 톤이 즉시 전환됩니다
+    href: "#act-atelier"
+    backdrop: warm-paper
+
+  - id: 02-todo-badge-dock
+    category: memo
+    title: 5단계 마감일 뱃지 · 다중 선택 인셋 도크 · 6초 되돌리기
+    desc: 날짜만 고르면 지연·오늘·3일·7일·여유 색상이 자동 배정되고, 실수로 지워도 휴지통 친구가 6초 동안 복원을 기다립니다.
+    tip: 여러 항목을 체크하면 복사 보관 · 이동 보관 · 일괄 D-Day 고정 도크가 열립니다
+    href: "#act-memo"
+    backdrop: warm-paper
+
+  - id: 03-dday-studio
+    category: memo
+    title: D-Day 컨트롤 · 플립 캘린더 & 폴라로이드 바탕화면 위젯
+    desc: 할 일과 연동된 D-Day를 메모 상단 배너와 바탕화면 독립 위젯 두 가지 스킨으로 동시에 확인합니다.
+    tip: 21종 파스텔 스티커와 2열 그리드 · 대표 1개 배너 모드를 지원합니다
+    href: "#act-memo"
+    backdrop: warm-paper
+
+  - id: 04-themes-fonts-atelier
+    category: customize
+    title: 15종 테마(라이트/다크 30조합) · 72종 내장 글꼴 아틀리에
+    desc: 6개 카테고리 탭과 두께·시리즈 캡슐로 마우스를 올리는 순간 실시간 미리보기가 적용됩니다.
+    tip: 모던·클래식 헤더 스타일과 창 투명도까지 취향대로 저장됩니다
+    href: "#act-atelier"
+    backdrop: dark-amber
+
+  - id: 05-toolkit-dock-timers
+    category: toolkit
+    title: 13가지 교실 툴킷 독 & 4종 타이머
+    desc: 전광판 · 아날로그 · 모래시계 · 스톱워치 4종 타이머를 전자칠판 크기에 맞춰 한 번에 띄웁니다.
+    tip: 툴킷 6종 테마 · 가로/세로 전환 · 접기 모드를 지원합니다
+    href: "#act-toolkit"
+    backdrop: deep-classroom
+
+  - id: 06-picker-claw
+    category: class
+    title: 한 명 뽑기 · 인형 뽑기 & 학급 명단 연동
+    desc: 학급 명단을 한 번 등록해 두면 발표자 뽑기와 중복 제외, 결석생 제외가 클릭 한 번에 끝납니다.
+    tip: 클래식 · 인형 뽑기 · 풍선 다트 무대를 수업 분위기에 맞게 고릅니다
+    href: "#act-classroom"
+    backdrop: deep-classroom
+
+  - id: 07-group-picker-3
+    category: class
+    title: 모둠원 뽑기 · 모둠 열차 · 빙하 갈라지기 · 엘리베이터
+    desc: 모둠 수와 정원을 자동 추천하고, 3가지 애니메이션 무대로 뽑히는 즉시 실시간 현황판에 채워집니다.
+    tip: 스페이스바로 출발 · 성비/조건 균형 및 결석 제외를 지원합니다
+    href: "#act-classroom"
+    backdrop: warm-paper
+
+  - id: 08-smart-seating
+    category: class
+    title: 스마트 자리 배치 · 4가지 공개 연출
+    desc: 둘씩·혼자·모둠 배치와 앞자리 고정·떨어뜨리기 조건을 지키며 가림막과 3·2·1 카운트다운으로 공개합니다.
+    tip: 배치 완료 후에도 두 자리를 클릭해 바로 맞바꿀 수 있습니다
+    href: "#act-classroom"
+    backdrop: deep-classroom
+
+  - id: 09-class-vote-broadcast
+    category: class
+    title: 학급 비밀 투표 · 키보드 입력 & 개표 방송
+    desc: 숫자키만으로 화면 노출 없이 비밀 투표를 마치고, 실시간 레이스·개표 방송 연출로 결과를 확인합니다.
+    tip: 투표 내용과 학생 이름은 절대 외부 서버로 전송되지 않습니다
+    href: "#act-classroom"
+    backdrop: dark-amber
+
+  - id: 10-thermometer-scoreboard
+    category: toolkit
+    title: 학급 협동 온도계 & 3종 모둠 점수판
+    desc: 100도 목표 도장판과 6모둠 파스텔 점수판이 감쇠 스프링 모션으로 반응해 교실 분위기를 끌어올립니다.
+    tip: 되돌리기와 일괄 +1 버튼으로 수업 중 빠른 칭찬 기록이 가능합니다
+    href: "#act-toolkit"
+    backdrop: warm-paper
+
+  - id: 11-dice-bell-tournament
+    category: toolkit
+    title: 파스텔 주사위 · 집중벨 · 토너먼트 대진표
+    desc: 1~3개 주사위 합산(더블·트리플 판정), 4종 교실 집중벨, 4~32강 대진표까지 수업 활동이 한 창에 모입니다.
+    tip: 동작 줄이기 토글과 음량 조절을 각 도구에서 바로 설정합니다
+    href: "#act-toolkit"
+    backdrop: deep-classroom
+
+  - id: 12-notice-meal-roster
+    category: toolkit
+    title: 전자칠판 알림장 · NEIS 급식 · 학급 명단 허브
+    desc: 알림장 화이트보드 확대(50~300%), 알레르기·칼로리가 표시되는 오늘의 급식, PDF/XLSX/CSV/HWPX 명렬표 가져오기까지 하나로 연결됩니다.
+    tip: 한 번 등록한 학급 명단이 뽑기·모둠·자리·투표·온도계·토너먼트에 공유됩니다
+    href: "#act-toolkit"
+    backdrop: warm-paper

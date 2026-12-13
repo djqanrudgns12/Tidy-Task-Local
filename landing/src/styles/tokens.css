@@ -1,0 +1,96 @@
+/* Tidy Task 공식 랜딩페이지 디자인 토큰 (명시적 6자리 Hex 기반, light-dark() 미사용)
+ * 이중 밴드 리듬: Deep Studio Slate (#090c12) ↔ Warm Alabaster Paper (#fbf8f1)
+ * 브랜드 시드: Tidy Task 기본 샴페인 앰버 (#d97706 / #fbbf24) + 세이지 (#059669 / #34d399) + 페리윙클 (#4f46e5 / #a5b4fc) */
+
+:root {
+  color-scheme: dark light;
+
+  /* ── 다크 스튜디오 표면 ── */
+  --dark-bg: #090c12;
+  --dark-bg-1: #0e131d;
+  --dark-bg-2: #141b29;
+  --dark-surface: #182030;
+  --dark-line: rgba(255, 255, 255, 0.09);
+  --dark-line-strong: rgba(255, 255, 255, 0.18);
+  --dark-ink: #f5f6fa;
+  --dark-ink-2: rgba(245, 246, 250, 0.74);
+  --dark-ink-3: rgba(245, 246, 250, 0.54);
+
+  /* ── 라이트 알라바스터 / 따뜻한 페이퍼 표면 ── */
+  --paper-bg: #fbf8f1;
+  --paper-bg-warm: #f5efe1;
+  --paper-card: #ffffff;
+  --paper-soft: #f2ead9;
+  --paper-line: #e4dac5;
+  --paper-line-strong: #cfc0a3;
+  --paper-ink: #18181b;
+  --paper-ink-2: #4a4a55;
+  --paper-ink-3: #6e6c78;
+
+  /* ── 시그니처 브랜드 시드 ── */
+  --amber: #d97706;
+  --amber-bright: #fbbf24;
+  --amber-soft: #fef3c7;
+  --amber-deep: #92400e;
+  --sage: #059669;
+  --sage-bright: #34d399;
+  --sage-soft: #dcfce7;
+  --periwinkle: #4f46e5;
+  --periwinkle-bright: #a5b4fc;
+  --periwinkle-soft: #e5e8fa;
+  --rose: #e11d48;
+  --rose-bright: #fb7185;
+
+  /* ── 마감일 5단계 실제 앱 색상 (src/lib/todos/todoBadgeMetrics.js 단일 원천) ── */
+  --due-overdue: #9333ea;
+  --due-today: #ef4444;
+  --due-soon: #ea580c;
+  --due-week: #059669;
+  --due-later: #3b82f6;
+
+  /* ── 6-Voice 타이포 스택 ── */
+  --f-display: 'TidyPaperlogy', 'TidyFreesentation', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --f-body: 'TidyFreesentation', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --f-playful: 'TidyBMJUA', 'TidyCafe24Dongdong', 'TidyPaperlogy', sans-serif;
+  --f-hand: 'TidyCafe24Ssukssuk', 'TidyBMYeonsung', 'TidyFreesentation', cursive, sans-serif;
+  --f-serif: 'TidyRIDIBatang', 'TidyCafe24Danjunghae', Georgia, serif;
+  --f-mono: 'TidyIBMPlexMono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* ── 모션 이징 (앱 scores/motion.js 감쇠 스프링 + 키노트 큐빅) ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --ease-app-spring: linear(0, 0.068, 0.235, 0.453, 0.671, 0.852, 0.978, 1.049, 1.074, 1.066, 1.043, 1.017, 0.998, 0.989, 0.988, 0.992, 0.997, 1.001, 1.002, 1.002, 1.001, 1);
+
+  /* ── 레이아웃 치수 ── */
+  --container: 1220px;
+  --gutter: clamp(16px, 4vw, 36px);
+  --nav-h: 60px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}
+
+/* ── 모션 축소 모드 (html[data-motion="reduced"]) ── */
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* ── 저사양 성능 거버너 하향 등급 ── */
+html[data-perf='lite'] .nav__inner,
+html[data-perf='lite'] .glass-card,
+html[data-perf='lite'] .hero-chip {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-perf='lite'] .nav[data-nav-tone='dark'] .nav__inner {
+  background: rgba(12, 16, 24, 0.95);
+}
+html[data-perf='lite'] .nav[data-nav-tone='light'] .nav__inner {
+  background: rgba(251, 248, 241, 0.96);
+}

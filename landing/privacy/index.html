@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko" data-motion="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>개인정보 처리방침 및 출처·라이선스 — Tidy Task</title>
+  <meta name="description" content="Tidy Task Windows 앱 및 공식 홈페이지의 개인정보 처리방침(한국어/영문)과 웹 서체·음원·공공데이터 출처 및 라이선스 안내." />
+  <link rel="canonical" href="__SITE_URL__privacy/" />
+  <link rel="icon" type="image/svg+xml" href="__BASE_PATH__favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Tidy Task 홈", "item": "__SITE_URL__" },
+      { "@type": "ListItem", "position": 2, "name": "개인정보 처리방침 및 라이선스", "item": "__SITE_URL__privacy/" }
+    ]
+  }
+  </script>
+</head>
+<body class="subpage">
+  <header class="sub-nav">
+    <div class="sub-nav__in">
+      <a href="__BASE_PATH__" class="nav__brand" style="color:var(--paper-ink);">
+        <img src="__BASE_PATH__img/app-icon.png" alt="Tidy Task" width="26" height="26" />
+        <span>Tidy Task</span>
+      </a>
+      <div style="display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;">
+        <a href="__BASE_PATH__guides/" style="text-decoration:none;">사용 가이드</a>
+        <a href="__BASE_PATH__" style="text-decoration:none;color:var(--amber-deep);">← 메인으로</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sub-main">
+    <span class="eyebrow">PRIVACY POLICY &amp; LICENSES</span>
+    <h1 style="margin-top:12px;">개인정보 처리방침 및 라이선스</h1>
+    <p>Tidy Task는 교실과 선생님의 일상을 위해 만든 로컬 우선(Local-First) Windows 프로그램입니다. 최종 업데이트: 2026년 12월 13일</p>
+
+    <section class="sub-card">
+      <h2>1. 한국어 개인정보 처리방침</h2>
+      <h3>1) 절대 수집·전송하지 않는 정보</h3>
+      <ul>
+        <li>할 일 메모, 알림장 본문, D-Day 제목 및 사용자가 입력한 모든 텍스트</li>
+        <li>학급 명단의 학생 이름·번호·성별, 자리 배치표, 학급 비밀 투표 항목 및 개표 결과</li>
+        <li>사용자의 실명, 이메일, 계정 정보, 창 제목, 로컬 파일 경로</li>
+      </ul>
+
+      <h3>2) 로컬 기기 저장 원칙</h3>
+      <p>Tidy Task에서 작성한 모든 기록은 외부 서버가 아닌 선생님의 Windows PC 내부 로컬 폴더에만 저장됩니다. 이 공식 랜딩페이지 역시 쿠키나 광고·방문자 추적 스크립트를 전혀 사용하지 않습니다.</p>
+
+      <h3>3) 필요한 시점에만 이루어지는 네트워크 통신</h3>
+      <ul>
+        <li><strong>오늘의 급식 (NEIS):</strong> 사용자가 학교를 검색하거나 급식을 조회할 때만 교육부 나이스 교육정보 개방 포털 API에 학교 코드·날짜를 요청합니다.</li>
+        <li><strong>표준시 동기화 및 자동 업데이트:</strong> 시계 오차 보정(KRISS/NTP)과 GitHub Releases 최신 버전·전자서명 확인 시 통신합니다.</li>
+        <li><strong>익명 기능 사용 통계:</strong> 앱 품질 개선을 위해 PostHog(US)로 비식별 기능 사용 이벤트(도구 활성 분·버전 등)만 전송하며, 메모·학생 이름·투표 내용·파일 경로 등 사용자 콘텐츠는 일절 포함되지 않습니다.</li>
+      </ul>
+
+      <h3>4) 문의처</h3>
+      <p>개인정보 및 보안 관련 문의는 공식 지원 이메일 <a href="mailto:__SUPPORT_EMAIL__"><strong>__SUPPORT_EMAIL__</strong></a>로 연락해 주세요.</p>
+    </section>
+
+    <section class="sub-card" lang="en">
+      <h2>2. Privacy Policy (English)</h2>
+      <p><strong>Tidy Task</strong> is a local-first Windows desktop application created for teachers and classrooms.</p>
+      <ul>
+        <li><strong>Zero personal content collection:</strong> Notes, to-do lists, D-Day titles, student rosters, seating charts, and secret classroom vote results are stored strictly on your local Windows PC and are never uploaded to external servers.</li>
+        <li><strong>Network requests only when needed:</strong> School meal lookups (Korean Ministry of Education NEIS Open API), time synchronization, and signed update checks via GitHub Releases.</li>
+        <li><strong>Anonymous usage telemetry:</strong> Non-identifying feature usage counts are used solely to improve app reliability; personal text, student names, vote contents, and file paths are strictly excluded.</li>
+        <li><strong>Zero tracking on this website:</strong> This official landing page sets no tracking cookies and runs no third-party analytics scripts.</li>
+        <li><strong>Contact:</strong> <a href="mailto:__SUPPORT_EMAIL__">__SUPPORT_EMAIL__</a></li>
+      </ul>
+    </section>
+
+    <section id="licenses" class="sub-card">
+      <h2>3. 출처 및 서체 · 음원 · 데이터 라이선스</h2>
+      <ul>
+        <li><strong>공공 데이터:</strong> 오늘의 급식 — 교육부 나이스(NEIS) 교육정보 개방 포털 / 표준시 — 한국표준과학연구원(KRISS) · NTP</li>
+        <li><strong>랜딩페이지 웹 서체 (SIL Open Font License 1.1):</strong> Paperlogy, Freesentation, IBM Plex Mono, 배달의민족 주아·도현·을지로·연성(우아한형제들), Cafe24 동동·쑥쑥·단정해(카페24), 리디바탕(리디주식회사), 을유1945(을유문화사), 엘리스 DX 널리(엘리스)</li>
+        <li><strong>홍보 영상 배경음악 (BGM):</strong> 「South Wind」 — 作曲: FLASH☆BEAT (OpenTracks 제공, 크레딧 표기 조건 준수)</li>
+        <li><strong>인터랙션 · 영상 효과음 (SFX):</strong> 자체 합성 제작 음원 (저작권 문제 없음)</li>
+        <li><strong>앱 내장 서체 및 서드파티 라이브러리:</strong> Tidy Task 설치 폴더 내 라이선스 고지서 및 공식 저장소 문서를 따릅니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../landing";
 
 /* ── 1. 62종 내장 글꼴 (woff2 최적화 적용 · 기존 38종 무삭제 보존 + 신규 24종 추가) ── */
 
