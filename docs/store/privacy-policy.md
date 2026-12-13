@@ -1,5 +1,10 @@
 # Tidy Task 개인정보처리방침
 
+> [!IMPORTANT]
+> **2026-12-14부터 공식 처리방침은 `landing/privacy/index.html`(게시 주소 https://djqanrudgns12.github.io/Tidy-Task-Local/privacy/)입니다.**
+> 에듀집 필수기준 체크리스트가 그 페이지의 조 번호(제1조~제17조)를 근거로 삼으므로, 처리방침을 고칠 때는 그 페이지를 고치고
+> `docs/에듀집-등록-기록.md`의 조항 표와 맞추세요. 아래는 Microsoft Store 등록용으로 쓰던 옛 초안(역사 자료)입니다.
+
 > 시행일: 【게시일 입력, 예: 2026년 10월 ○일】 · 적용 버전: Tidy Task 5.6.3 이상
 > 게시 위치: Microsoft Store 등록정보의 "개인정보처리방침 URL"에 이 문서를 게시한 주소를 입력합니다.
 
