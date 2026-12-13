@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const landingRoot = fileURLToPath(new URL('../', import.meta.url));
 const repoRoot = path.resolve(landingRoot, '..');
 const distDir = path.join(landingRoot, 'dist');
-const shotsDir = path.join(landingRoot, 'public/img/shots');
+// 실제 앱 화면 그림(체험 포스터 · 첫 화면 책상 · 설치 실촬영)
+const realShotDirs = ['public/img/demo', 'public/img/desk', 'public/img/install'].map((d) => path.join(landingRoot, d));
 
 async function walkFiles(dir, skip = new Set()) {
   const out = [];
@@ -29,7 +30,7 @@ async function walkFiles(dir, skip = new Set()) {
 
 test('공개 저장소 랜딩·워크플로 소스에 절대 경로 및 금지어가 없다', async () => {
   const files = [
-    ...await walkFiles(landingRoot, new Set(['node_modules', 'dist', 'generated', 'public'])),
+    ...await walkFiles(landingRoot, new Set(['node_modules', 'dist', 'generated', 'public', '.web-demo'])),
     path.join(repoRoot, '.github/workflows/pages-deploy.yml'),
     path.join(repoRoot, '.github/workflows/release-trigger-pages.yml'),
   ];
@@ -44,7 +45,7 @@ test('공개 저장소 랜딩·워크플로 소스에 절대 경로 및 금지�
   }
 });
 
-test('빌드 산출물과 스튜디오 샷 용량이 성능 예산을 지킨다', async () => {
+test('빌드 산출물과 실제 화면 그림 용량이 성능 예산을 지킨다', async () => {
   try {
     await fs.access(distDir);
   } catch {
@@ -55,6 +56,10 @@ test('빌드 산출물과 스튜디오 샷 용량이 성능 예산을 지킨다'
     'index.html', '404.html', 'robots.txt', 'sitemap.xml',
     'privacy/index.html', 'guides/index.html',
     'guides/memo-dday/index.html', 'guides/classroom-toolkit/index.html', 'guides/install-update/index.html',
+    'guides/troubleshooting/index.html', 'features/index.html',
+    'favicon.ico', 'apple-touch-icon.png', 'manifest.webmanifest',
+    // 브라우저 체험판(앱 web-demo 빌드)
+    'demo/index.html',
   ]) {
     await assert.doesNotReject(fs.access(path.join(distDir, req)), `필수 페이지 누락: ${req}`);
   }
@@ -69,18 +74,17 @@ test('빌드 산출물과 스튜디오 샷 용량이 성능 예산을 지킨다'
       assert.ok(gzKb <= 15, `초기 JS 청크 예산 초과: ${base} (${gzKb.toFixed(1)} KB gz)`);
     } else if (base.startsWith('motion-gsap-')) {
       assert.ok(gzKb <= 55, `모션 청크 예산 초과: ${base} (${gzKb.toFixed(1)} KB gz)`);
-    } else if (/Island-/.test(base)) {
-      assert.ok(gzKb <= 35, `아일랜드 청크 예산 초과: ${base} (${gzKb.toFixed(1)} KB gz)`);
     }
   }
 
-  const shotFiles = (await walkFiles(shotsDir)).filter((f) => f.endsWith('.webp'));
-  if (shotFiles.length) {
-    let totalBytes = 0;
-    for (const f of shotFiles) {
-      totalBytes += (await fs.stat(f)).size;
-    }
-    const totalMb = totalBytes / (1024 * 1024);
-    assert.ok(totalMb <= 8.0, `스튜디오 WebP 총합 8MB 초과: ${totalMb.toFixed(2)} MB`);
+  // 체험판은 검색에 잡히지 않아야 한다(홈페이지의 일부일 뿐 독립 페이지가 아님)
+  const demoHtml = await fs.readFile(path.join(distDir, 'demo/index.html'), 'utf8');
+  assert.match(demoHtml, /<meta name="robots" content="noindex"\s*\/?>/, '체험판에 noindex가 없음');
+
+  let totalBytes = 0;
+  for (const dir of realShotDirs) {
+    for (const f of await walkFiles(dir)) if (f.endsWith('.webp')) totalBytes += (await fs.stat(f)).size;
   }
+  const totalMb = totalBytes / (1024 * 1024);
+  assert.ok(totalMb <= 8.0, `실제 화면 WebP 총합 8MB 초과: ${totalMb.toFixed(2)} MB`);
 });

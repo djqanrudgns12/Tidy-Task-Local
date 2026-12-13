@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>문제 해결 길잡이 — 내려받기 경고 · 실행 단추 · 백신 · 창이 안 보일 때 | Tidy Task</title>
+  <meta name="description" content="Tidy Task를 설치하거나 쓰다가 막혔을 때: Edge 다운로드 경고, Windows의 PC 보호 창, 백신 오탐, 창이 안 보일 때, 업데이트·백업·자동 실행·소리 문제까지 11가지 갈래로 정리했습니다." />
+  <link rel="canonical" href="__SITE_URL__guides/troubleshooting/" />
+<!--PARTIAL:head-icons-->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="Tidy Task 문제 해결 길잡이" />
+  <meta property="og:description" content="설치 경고부터 백업까지, 막힌 곳별로 해결 방법을 정리했습니다." />
+  <meta property="og:url" content="__SITE_URL__guides/troubleshooting/" />
+  <meta property="og:image" content="__SITE_URL__og.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "TechArticle", "headline": "Tidy Task 문제 해결 길잡이", "inLanguage": "ko-KR", "author": { "@type": "Person", "name": "찰떡쌤" } },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "__SITE_URL__" },
+          { "@type": "ListItem", "position": 2, "name": "사용 안내", "item": "__SITE_URL__guides/" },
+          { "@type": "ListItem", "position": 3, "name": "문제 해결", "item": "__SITE_URL__guides/troubleshooting/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!--PARTIAL:icons-->
+<!--PARTIAL:sub-head-->
+  <main id="main-content">
+    <section class="sub-hero" data-band-tone="paper">
+      <div class="wrap">
+        <ol class="sub-hero__crumb"><li><a href="__BASE_PATH__">홈</a></li><li><a href="__BASE_PATH__guides/">사용 안내</a></li><li>문제 해결</li></ol>
+        <p class="sub-hero__k">문제 해결 길잡이</p>
+        <h1>어디에서 막혔나요?</h1>
+        <p class="sub-hero__lead">막힌 곳을 고르면 원인과 해결 방법이 펼쳐집니다. 설치 경고 화면은 Windows 11에서 실제로 찍은 화면을 기준으로 썼어요.</p>
+      </div>
+    </section>
+
+    <section class="sub-body" data-band-tone="paper">
+      <div class="wrap sub-layout">
+        <nav class="sub-toc" aria-label="갈래 목록">
+          <p>설치할 때</p>
+          <a href="#a">A. 내려받기가 막혀요</a>
+          <a href="#b">B. [실행] 단추가 없어요</a>
+          <a href="#c">C. 백신이 지웠어요</a>
+          <a href="#d">D. 설치 중 오류</a>
+          <p>쓰다가</p>
+          <a href="#e">E. 창이 안 보여요</a>
+          <a href="#f">F. 불러오는 중에서 멈춰요</a>
+          <a href="#g">G. 업데이트가 안 돼요</a>
+          <a href="#h">H. 백업하고 옮기기</a>
+          <a href="#i">I. 자동으로 안 켜져요</a>
+          <a href="#j">J. 소리가 안 나요</a>
+          <a href="#k">K. Mac·휴대폰</a>
+        </nav>
+
+        <div>
+          <div class="trouble">
+            <details id="a">
+              <summary><span>A</span><span>내려받기가 막혀요</span></summary>
+              <div class="trouble__body">
+                <h3>Edge에서 “일반적으로 다운로드되지 않습니다”가 떠요</h3>
+                <ol>
+                  <li>다운로드 목록의 파일 줄에 마우스를 올리면 휴지통과 <b>⋯</b> 단추가 나타납니다.</li>
+                  <li><b>⋯ → 유지</b>를 누릅니다.</li>
+                  <li>“열기 전에 … 신뢰할 수 있는지 확인합니다” 창에서 파란 <b>삭제</b> 단추 오른쪽의 <b>∨</b>를 열고 <b>그래도 계속</b>을 고릅니다.</li>
+                </ol>
+                <figure><img src="__BASE_PATH__img/install/edge-keep-anyway-crop.webp" width="540" height="620" alt="Edge 확인 창에서 [삭제] 오른쪽 ∨를 열면 [그래도 계속]이 보이는 실제 화면" loading="lazy" /><figcaption>Windows 11 · Edge 159에서 찍은 화면</figcaption></figure>
+                <h3>Chrome은요?</h3>
+                <p>Chrome에서는 대개 경고 없이 바로 내려받아집니다. 파일을 열 때 B의 파란 창이 뜰 수 있어요.</p>
+                <h3>학교망이 GitHub 파일을 막아요</h3>
+                <p>휴대폰 테더링처럼 다른 네트워크에서 받은 파일을 USB로 옮겨도 됩니다. 옮긴 뒤 <a href="__BASE_PATH__#verify">파일 확인</a>으로 공식 파일과 같은지 확인하세요.</p>
+              </div>
+            </details>
+
+            <details id="b">
+              <summary><span>B</span><span>[실행] 단추가 없어요</span></summary>
+              <div class="trouble__body">
+                <h3>파란 “Windows의 PC 보호” 창</h3>
+                <p>처음에는 <b>실행 안 함</b>만 보입니다. 본문 아래 글자 <b>추가 정보</b>를 누르면 앱 이름, “알 수 없는 게시자”와 함께 <b>실행</b> 단추가 나타나요.</p>
+                <figure><img src="__BASE_PATH__img/install/smartscreen-2-crop.webp" width="590" height="583" alt="Windows의 PC 보호 창에서 추가 정보를 누른 뒤 [실행] 단추가 나타난 실제 화면" loading="lazy" /></figure>
+                <h3>[추가 정보]를 눌러도 [실행]이 없어요</h3>
+                <ul>
+                  <li>학교·회사 PC는 관리 정책으로 처음 보는 프로그램 실행을 막아 둔 경우가 많습니다. 정보 담당 선생님께 “Tidy Task(공식 GitHub 배포, 무료) 설치 허용”을 요청해 주세요.</li>
+                  <li>Windows 11의 <b>스마트 앱 컨트롤</b>이 켜져 있으면 서명 인증서가 없는 설치 파일이 [실행] 단추 없이 막힐 수 있어요. 보안 기능을 끄는 방법은 권하지 않습니다. PC 관리자와 상의해 주세요.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details id="c">
+              <summary><span>C</span><span>백신이 설치 파일을 지웠어요</span></summary>
+              <div class="trouble__body">
+                <p>서명 인증서가 없는 새 프로그램은 Windows 보안이나 V3·알약 같은 백신이 의심 파일로 보는 일이 있습니다.</p>
+                <ol>
+                  <li>먼저 <a href="__BASE_PATH__#verify">파일 확인</a>으로 공식 값과 같은지 봅니다. 다르면 그 파일은 지우고 공식 페이지에서 다시 받으세요.</li>
+                  <li>같다면 백신의 “오탐 신고”로 알려 주세요. 신고가 쌓이면 다음부터 줄어듭니다.</li>
+                  <li>예외 등록은 PC 관리자의 판단에 맡겨 주세요.</li>
+                </ol>
+              </div>
+            </details>
+
+            <details id="d">
+              <summary><span>D</span><span>설치 중 오류가 나요</span></summary>
+              <div class="trouble__body">
+                <ul>
+                  <li><b>이전 버전이 켜져 있어요:</b> 화면 오른쪽 아래 Tidy Task 아이콘을 오른쪽 단추로 누르고 <b>종료 (Quit)</b>를 고른 뒤 다시 설치하세요.</li>
+                  <li><b>WebView2가 없어요:</b> Tidy Task는 Windows에 들어 있는 Microsoft Edge WebView2로 화면을 그립니다. 지운 PC라면 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft 공식 WebView2 런타임</a>을 설치해 주세요.</li>
+                  <li><b>디스크 공간:</b> 설치 파일(약 <span data-rel-size>__REL_SIZE__</span>)과 설치 공간이 필요합니다.</li>
+                </ul>
+                <p>설치 창은 영어로 나옵니다. <b>Next &gt;</b>로 진행하면 내 계정의 앱 폴더에 설치되어 관리자 비밀번호를 묻지 않아요.</p>
+              </div>
+            </details>
+
+            <details id="e">
+              <summary><span>E</span><span>설치했는데 창이 안 보여요</span></summary>
+              <div class="trouble__body">
+                <ol>
+                  <li>화면 오른쪽 아래 시계 근처(숨은 아이콘 ˄ 안일 수도 있어요)에서 Tidy Task 아이콘을 찾습니다.</li>
+                  <li>오른쪽 단추로 눌러 <b>좌표 초기화</b>를 고르면 모든 창이 주 모니터 안으로 모입니다.</li>
+                  <li><b>열기 (Open)</b>로 메모 창을, <b>Tidy 툴킷 열기</b>로 툴킷 막대를 엽니다.</li>
+                </ol>
+                <p>모니터를 떼었거나 배율이 다른 모니터(예: 4K 200% + FHD 100%)를 함께 쓰면 창이 화면 밖으로 나갈 수 있어요. 앱도 시작할 때 화면 밖 창을 되돌리지만, 그래도 안 보이면 좌표 초기화를 쓰세요.</p>
+              </div>
+            </details>
+
+            <details id="f">
+              <summary><span>F</span><span>“내용을 불러오는 중...”에서 멈춰요</span></summary>
+              <div class="trouble__body">
+                <p>6.1.1부터는 불러오기가 오래 걸리면 창 안에 <b>다시 불러오기</b>와 <b>창 닫기</b> 단추가 나타납니다. 그 전 버전이라면 최신판으로 업데이트해 주세요. 할 일과 메모는 그대로 남아요.</p>
+              </div>
+            </details>
+
+            <details id="g">
+              <summary><span>G</span><span>업데이트가 안 돼요</span></summary>
+              <div class="trouble__body">
+                <p>보통은 앱 안의 <b>설정 → 관리 → 앱 업데이트</b>에서 올립니다. 이 방법이 막히면:</p>
+                <ol>
+                  <li>이 사이트에서 최신 설치 파일(<span data-rel-version>__REL_TAG__</span>)을 받습니다.</li>
+                  <li>그대로 실행하면 같은 자리에 덮어 설치됩니다. 쓰던 자료는 앱 데이터 폴더에 따로 있어서 지워지지 않아요.</li>
+                </ol>
+                <p>학교망이 GitHub 접속을 막으면 앱 안 업데이트 확인도 실패할 수 있습니다. A의 다른 네트워크 방법을 써 보세요.</p>
+              </div>
+            </details>
+
+            <details id="h">
+              <summary><span>H</span><span>백업하거나 새 PC로 옮기고 싶어요</span></summary>
+              <div class="trouble__body">
+                <ul>
+                  <li>앱 자료는 <code>%APPDATA%\com.tidy.task</code> 폴더에 있습니다. 파일 탐색기 주소창에 그대로 붙여 넣으면 열려요.</li>
+                  <li>앱은 시작할 때마다 메모 자료의 자동 백업(<code>.backup.json</code>, <code>.backup-prev.json</code>)을 만들고, 앱 안 업데이트 직전에도 사본을 남깁니다.</li>
+                  <li><b>학급 명단 → 데이터 내보내기</b>로 학급 자료를 파일로 남기고, 새 PC에서는 같은 창의 <b>백업 복원</b>으로 불러옵니다. 복원은 지금 학급 자료를 파일 내용으로 바꿉니다.</li>
+                  <li>메모 창의 <b>내보내기</b>로 할 일과 메모를 TXT 파일로 남길 수 있어요.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details id="i">
+              <summary><span>I</span><span>컴퓨터를 켤 때 자동으로 안 떠요</span></summary>
+              <div class="trouble__body">
+                <p><b>설정 → 동작 → 컴퓨터를 켜면 자동 실행</b>이 켜져 있는지 보세요(처음에는 켜져 있어요). 켜져 있는데도 안 뜨면 Windows <b>설정 → 앱 → 시작 프로그램</b>에서 Tidy Task가 꺼져 있지 않은지 확인합니다.</p>
+              </div>
+            </details>
+
+            <details id="j">
+              <summary><span>J</span><span>소리가 안 나요</span></summary>
+              <div class="trouble__body">
+                <ul>
+                  <li>메모 창 <b>설정 → 동작 → 알림과 소리</b>에서 <b>전체 무음 모드</b>가 꺼져 있는지 봅니다.</li>
+                  <li>타이머는 설정에서 시계음·종료 경고음·종료음을 따로 고를 수 있어요.</li>
+                  <li>Windows 작업 표시줄 소리 아이콘의 <b>볼륨 믹서</b>에서 Tidy Task 소리가 줄어 있지 않은지 확인하세요.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details id="k">
+              <summary><span>K</span><span>Mac이나 휴대폰에서도 되나요?</span></summary>
+              <div class="trouble__body">
+                <p>Windows 10·11(64비트) 전용입니다. 휴대폰에서는 이 사이트를 둘러본 뒤 <b>PC로 보내기</b>로 학교 PC에 주소를 보내 설치하세요.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="still">
+            <h2>그래도 안 되면 알려 주세요</h2>
+            <p>아래 정보를 함께 보내 주시면 더 빨리 찾을 수 있어요.</p>
+            <ul>
+              <li>Windows 버전(10/11)과 브라우저</li>
+              <li>어느 단계에서 멈췄는지, 보이는 문구 그대로</li>
+              <li>가능하면 화면 캡처(학생 이름이 보이지 않게)</li>
+            </ul>
+            <div class="still__actions">
+              <button type="button" class="btn-quiet" data-copy-email><svg class="ico ico--sm" aria-hidden="true"><use href="#i-mail"/></svg>__SUPPORT_EMAIL__ 복사</button>
+              <a class="btn-quiet" href="https://github.com/djqanrudgns12/Tidy-Task-Local/issues" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-gh"/></svg>GitHub Issues</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!--PARTIAL:site-foot-->
+
+  <script type="module" src="/src/subpage.js"></script>
+</body>
+</html>

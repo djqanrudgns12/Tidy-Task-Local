@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import subsetFont from 'subset-font';
+import { renderHomeMarkup } from './home-markup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const landingRoot = path.resolve(__dirname, '..');
@@ -36,20 +37,9 @@ const CLASSROOM_COMMON_KO =
   '파팍판팔팜팝팟팡패팩팬퍼퍽펀펄펌펍페펴편펼평폐포폭폰폴폼퐁표푸푹푼풀품풍퓨프플픔피픽핀필핌핑' +
   '하학한할함합핫항해핵핸햄햇행향허헌헐험헛헤혀혁현혈혐협형혜호혹혼홀홈홉홍화확환활황회획횟효후훅훈훌훔훗훙훤훼휘휴흉흐흑흔흘흙흠흡흥흩희흰히힘';
 
-const FLAP_TEXT =
-  '메모할일수업교실하루타이머뽑기투표자리급식알림장책상글꼴테마도구온도계점수판주사위집중벨시계토너먼트' +
-  '선생님의하루에작은여유를가나다라마바사아자차카타파하0123456789TidyTaskD-Day!·?';
-
-const PLAYFUL_SEED =
-  '선생님 교실 수업 할 일 메모 타이머 뽑기 투표 자리 배치 급식 알림장 학급 온도계 점수판 주사위 집중벨 시계 토너먼트 ' +
-  '모둠 열차 빙하 갈라지기 엘리베이터 인형 뽑기 풍선 다트 개표 방송 실시간 레이스 가림막 순차 공개 ' +
-  '휴지통 친구 되돌리기 6초 안에 복원 완료 복사해서 보관 옮겨서 보관 다중 선택 말랑 도크 ' +
-  '지연 오늘 임박 여유 플립 캘린더 폴라로이드 스티커 21종 15종 테마 72종 글꼴 13가지 도구 ' +
-  '클릭 한 번이면 전자칠판 꽉! 선생님의 하루에 작은 여유를 찰떡쌤 무료 다운로드 체험판 미리보기 ' +
-  '김하늘 이서준 박지유 최도윤 정하린 강시우 윤서아 장민준 임채원 한예준 오지안 서윤호 ' +
-  '학부모 상담 안내장 현장체험학습 동의서 수학 단원평가 채점 학예발표회 음원 점검 교실 화분 물 주기 ' +
-  '준비물 체육복 색연필 가위 풀 독서록 우유 대두 밀 쇠고기 돼지고기 닭고기 알레르기 주의 ' +
-  '더블 트리플 우승 축하 목표 달성 약속 지킴 도장 쾅 1모둠 2모둠 3모둠 4모둠';
+// 손글씨 포인트(카페24 쑥쑥)는 class="t-hand" 요소의 글자만 담는다(페이지 다섯 곳 이하 · 수 KB).
+// CSS content로 넣는 손글씨 문구(home.css의 .tasks.is-all-done::after)도 여기 적어 글자가 빠지지 않게 한다.
+const HAND_SEED = '찰떡쌤직접눌러보세요여기를오늘도수고했어요0123456789!?.,~♥ ' + '다 해 보셨어요. 이제 PC에서 설치해 보세요!';
 
 async function collectLandingChars() {
   const dirs = [
@@ -58,7 +48,7 @@ async function collectLandingChars() {
     path.join(landingRoot, 'privacy'),
     path.join(landingRoot, 'guides'),
   ];
-  const chars = new Set([...CORE_ASCII, ...CLASSROOM_COMMON_KO, ...PLAYFUL_SEED]);
+  const chars = new Set([...CORE_ASCII, ...CLASSROOM_COMMON_KO]);
 
   async function walk(dir) {
     let entries = [];
@@ -68,7 +58,8 @@ async function collectLandingChars() {
       return;
     }
     for (const ent of entries) {
-      if (ent.name === 'node_modules' || ent.name === 'dist' || ent.name === 'generated' || ent.name === 'public') continue;
+      // .web-demo(체험판 빌드 결과) 같은 숨은 폴더는 앱 번들이라 훑지 않는다
+      if (ent.name.startsWith('.') || ent.name === 'node_modules' || ent.name === 'dist' || ent.name === 'generated' || ent.name === 'public') continue;
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) {
         await walk(full);
@@ -79,6 +70,32 @@ async function collectLandingChars() {
     }
   }
   for (const d of dirs) await walk(d);
+  // 빌드 때 앱 자료에서 만드는 마크업(테마 이름 · 글꼴 이름 · 교실 도구 설명 · 설치 단계)의 글자도 담는다
+  for (const markup of Object.values(renderHomeMarkup())) {
+    for (const ch of markup) chars.add(ch);
+  }
+  return [...chars].join('');
+}
+
+async function collectHandChars() {
+  const chars = new Set([...HAND_SEED]);
+  const files = [
+    'index.html', '404.html', 'privacy/index.html', 'features/index.html', 'guides/index.html',
+    'guides/memo-dday/index.html', 'guides/classroom-toolkit/index.html', 'guides/install-update/index.html',
+    'guides/troubleshooting/index.html',
+  ];
+  for (const rel of files) {
+    let html = '';
+    try {
+      html = await fs.readFile(path.join(landingRoot, rel), 'utf8');
+    } catch {
+      continue;
+    }
+    // 손글씨 요소 안에 <br> 같은 태그가 있어도 닫는 태그까지의 글자를 모두 모은다
+    for (const m of html.matchAll(/class="[^"]*\bt-hand\b[^"]*"[^>]*>([\s\S]*?)<\/(?:p|div|span|b|strong)>/g)) {
+      for (const ch of m[1].replace(/<[^>]+>/g, '')) chars.add(ch);
+    }
+  }
   return [...chars].join('');
 }
 
@@ -93,45 +110,21 @@ async function buildSubset(srcPath, destName, text) {
 async function main() {
   await fs.mkdir(outDir, { recursive: true });
   const allChars = await collectLandingChars();
-  const playfulChars = [...new Set([...CORE_ASCII, ...CLASSROOM_COMMON_KO.slice(0, 900), ...PLAYFUL_SEED])].join('');
-  const flapChars = [...new Set([...FLAP_TEXT, ...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ·-!'])].join('');
+  const handChars = await collectHandChars();
 
-  // IBMPlexMono (이미 15KB OFL 서브셋) 그대로 복사
+  // IBM Plex Mono(이미 숫자·영문 서브셋, SIL OFL 1.1) 그대로 복사
   await fs.copyFile(
     path.join(localFontsDir, 'IBMPlexMono-500.woff2'),
     path.join(outDir, 'IBMPlexMono-500.woff2'),
   );
 
-  // 전부 SIL OFL 1.1 검증 서체만 서브셋 (landing/FONT-LICENSES.md Tier A 준수)
+  // 목소리 넷 — 모두 SIL OFL 1.1(수정·서브셋·웹 배포 허용, 판매 금지). FONT-LICENSES.md 참고.
   const jobs = [
-    // V1 디스플레이
     [path.join(appFontsDir, 'Paperlogy-7Bold.woff2'), 'Paperlogy-7Bold.woff2', allChars],
     [path.join(appFontsDir, 'Paperlogy-8ExtraBold.woff2'), 'Paperlogy-8ExtraBold.woff2', allChars],
-    // V2 본문
     [path.join(appFontsDir, 'Freesentation-4Regular.woff2'), 'Freesentation-4Regular.woff2', allChars],
     [path.join(appFontsDir, 'Freesentation-6SemiBold.woff2'), 'Freesentation-6SemiBold.woff2', allChars],
-    // V3 아기자기 교실 포인트
-    [path.join(appFontsDir, 'BMJUA.woff2'), 'playful-bmjua.woff2', playfulChars],
-    [path.join(appFontsDir, 'Cafe24Dongdong.woff2'), 'playful-dongdong.woff2', playfulChars],
-    [path.join(appFontsDir, 'BMDOHYEON.woff2'), 'playful-dohyeon.woff2', playfulChars],
-    // V4 선생님 손글씨
-    [path.join(appFontsDir, 'Cafe24Ssukssuk.woff2'), 'hand-ssukssuk.woff2', playfulChars],
-    [path.join(appFontsDir, 'BMYEONSUNG_ttf.woff2'), 'hand-yeonsung.woff2', playfulChars],
-    // V5 에디토리얼 명조
-    [path.join(appFontsDir, 'RIDIBatang.woff2'), 'serif-ridibatang.woff2', playfulChars],
-    [path.join(appFontsDir, 'Cafe24Danjunghae-v2.0.woff2'), 'serif-danjunghae.woff2', playfulChars],
-    // 히어로 글꼴 스플릿 플랩 11종 (각 2~6KB 극초경량)
-    [path.join(appFontsDir, 'Paperlogy-8ExtraBold.woff2'), 'flap-paperlogy.woff2', flapChars],
-    [path.join(appFontsDir, 'BMJUA.woff2'), 'flap-bmjua.woff2', flapChars],
-    [path.join(appFontsDir, 'BMDOHYEON.woff2'), 'flap-bmdohyeon.woff2', flapChars],
-    [path.join(appFontsDir, 'BMEULJIROTTF.woff2'), 'flap-bmeuljiro.woff2', flapChars],
-    [path.join(appFontsDir, 'BMYEONSUNG_ttf.woff2'), 'flap-bmyeonsung.woff2', flapChars],
-    [path.join(appFontsDir, 'Cafe24Dongdong.woff2'), 'flap-dongdong.woff2', flapChars],
-    [path.join(appFontsDir, 'Cafe24Ssukssuk.woff2'), 'flap-ssukssuk.woff2', flapChars],
-    [path.join(appFontsDir, 'Cafe24Danjunghae-v2.0.woff2'), 'flap-danjunghae.woff2', flapChars],
-    [path.join(appFontsDir, 'RIDIBatang.woff2'), 'flap-ridi.woff2', flapChars],
-    [path.join(appFontsDir, 'Eulyoo1945-SemiBold.woff2'), 'flap-eulyoo.woff2', flapChars],
-    [path.join(appFontsDir, 'EliceDXNeolliM.woff2'), 'flap-elice.woff2', flapChars],
+    [path.join(appFontsDir, 'Cafe24Ssukssuk.woff2'), 'hand-ssukssuk.woff2', handChars],
   ];
 
   const results = [];

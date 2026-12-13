@@ -1,69 +1,106 @@
 <!doctype html>
-<html lang="ko" data-motion="auto">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Windows 설치 · SmartScreen · 자동 업데이트 가이드 — Tidy Task</title>
-  <meta name="description" content="Tidy Task Windows 최신판 설치 방법, Edge/SmartScreen 경고 통과 2단계, SHA-256 해시 검증, 무손실 자동 업데이트 안내." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Windows 설치와 업데이트 — 실제 화면으로 보는 경고 창 넘기기 | Tidy Task</title>
+  <meta name="description" content="Tidy Task 설치 방법: Edge 다운로드 경고 [유지 → 그래도 계속], Windows의 PC 보호 [추가 정보 → 실행], 설치 창 [Next], SHA-256 파일 확인, 자료를 지키는 앱 안 업데이트." />
   <link rel="canonical" href="__SITE_URL__guides/install-update/" />
-  <link rel="icon" type="image/svg+xml" href="__BASE_PATH__favicon.svg" />
+<!--PARTIAL:head-icons-->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="Tidy Task 설치와 업데이트" />
+  <meta property="og:description" content="Tidy Task 설치 방법: Edge 다운로드 경고 [유지 → 그래도 계속], Windows의 PC 보호 [추가 정보 → 실행], 설치 창 [Next], SHA-256 파일 확인, 자료를 지키는 앱 안 업데이트." />
+  <meta property="og:url" content="__SITE_URL__guides/install-update/" />
+  <meta property="og:image" content="__SITE_URL__og.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "TechArticle",
-        "headline": "Tidy Task Windows 설치 및 안전한 자동 업데이트 가이드",
-        "inLanguage": "ko-KR",
-        "author": { "@type": "Person", "name": "찰떡쌤" }
-      },
+      { "@type": "TechArticle", "headline": "Tidy Task Windows 설치와 업데이트", "inLanguage": "ko-KR", "author": { "@type": "Person", "name": "찰떡쌤" } },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "홈", "item": "__SITE_URL__" },
-          { "@type": "ListItem", "position": 2, "name": "가이드", "item": "__SITE_URL__guides/" },
-          { "@type": "ListItem", "position": 3, "name": "설치 · 업데이트", "item": "__SITE_URL__guides/install-update/" }
+          { "@type": "ListItem", "position": 2, "name": "사용 안내", "item": "__SITE_URL__guides/" },
+          { "@type": "ListItem", "position": 3, "name": "설치와 업데이트", "item": "__SITE_URL__guides/install-update/" }
         ]
       }
     ]
   }
   </script>
 </head>
-<body class="subpage">
-  <header class="sub-nav">
-    <div class="sub-nav__in">
-      <a href="__BASE_PATH__" class="nav__brand" style="color:var(--paper-ink);">
-        <img src="__BASE_PATH__img/app-icon.png" alt="Tidy Task" width="26" height="26" />
-        <span>Tidy Task</span>
-      </a>
-      <a href="__BASE_PATH__guides/" style="text-decoration:none;font-weight:700;color:var(--amber-deep);">← 가이드 목록</a>
-    </div>
-  </header>
+<body>
+<!--PARTIAL:icons-->
+<!--PARTIAL:sub-head-->
+  <main id="main-content">
+    <section class="sub-hero" data-band-tone="paper">
+      <div class="wrap">
+        <ol class="sub-hero__crumb"><li><a href="__BASE_PATH__">홈</a></li><li><a href="__BASE_PATH__guides/">사용 안내</a></li><li>설치와 업데이트</li></ol>
+        <p class="sub-hero__k">사용 안내 03</p>
+        <h1>설치와 업데이트</h1>
+        <p class="sub-hero__lead">Windows 11에서 실제로 찍은 화면으로 설명합니다. 서명 인증서가 없는 무료 앱이라 처음 한 번은 경고 창이 떠요.</p>
+      </div>
+    </section>
 
-  <main class="sub-main">
-    <span class="eyebrow">GUIDE 03 · INSTALL &amp; UPDATE</span>
-    <h1 style="margin-top:12px;">Windows 설치 &amp; 무손실 자동 업데이트</h1>
-
-    <article class="sub-card">
-      <h2>1. 최신 설치 파일 다운로드</h2>
-      <p>Windows 10·11 (64비트) 환경에서 공식 최신판(<strong data-rel-version>__REL_TAG__</strong> · <span data-rel-size>__REL_SIZE__</span>)을 내려받아 실행합니다.</p>
-      <p><a class="btn-hero" href="__REL_URL__" data-dl="exe">최신 설치 파일 바로 받기 (.exe)</a></p>
-
-      <h2>2. Edge 및 Windows 보호 창(SmartScreen) 안내</h2>
-      <ol>
-        <li><strong>Edge 브라우저:</strong> 다운로드 목록에 경고가 뜨면 파일 오른쪽 <strong>[⋯] → [유지] → [더 보기] → [그래도 유지]</strong>를 누릅니다.</li>
-        <li><strong>Windows의 PC 보호 창:</strong> 파란 안내 창이 나타나면 <strong>[추가 정보] → [실행]</strong>을 클릭해 설치를 완료합니다.</li>
-      </ol>
-
-      <h2>3. 파일 무결성(SHA-256) 직접 검증</h2>
-      <p>PowerShell에서 아래 명령으로 공식 배포 파일과 해시가 일치하는지 확인할 수 있습니다.</p>
-      <p><code class="t-mono" style="display:block;padding:12px;border-radius:10px;background:var(--paper-soft);word-break:break-all;" data-rel-sha256>로딩 중…</code></p>
-      <button type="button" class="contact-pill" data-copy-hash>PowerShell 검증 명령 복사</button>
-
-      <h2>4. 기존 자료를 지키는 앱 내 자동 업데이트</h2>
-      <p>설치 후에는 <strong>[설정 → 관리 → 앱 업데이트 → 업데이트 확인]</strong>에서 새 버전으로 간편하게 올릴 수 있습니다. 기존 할 일, 메모, D-Day, 학급 명단과 툴킷 설정은 그대로 보존됩니다.</p>
-    </article>
+    <section class="sub-body" data-band-tone="paper">
+      <div class="wrap sub-layout">
+        <nav class="sub-toc" aria-label="목차">
+          <p>목차</p>
+          <a href="#download">1. 내려받기</a>
+          <a href="#smartscreen">2. 경고 창 넘기기</a>
+          <a href="#setup">3. 설치</a>
+          <a href="#hash">파일 확인</a>
+          <a href="#update">업데이트</a>
+        </nav>
+        <div class="prose">
+          <section id="download">
+            <h2>1. 내려받기</h2>
+            <p>Windows 10·11(64비트)용 최신판 <b data-rel-version>__REL_TAG__</b>(<span data-rel-size>__REL_SIZE__</span>)을 받습니다.</p>
+            <p><a class="btn-gold btn-gold--sm" href="__REL_URL__" data-dl="exe"><span class="btn-gold__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>설치 파일 받기</span></a></p>
+            <p><b>Edge</b>에서 “일반적으로 다운로드되지 않습니다”가 뜨면 파일 줄에 마우스를 올리고 <b>⋯ → 유지</b>를 누릅니다.</p>
+            <figure><img src="__BASE_PATH__img/install/edge-keep-menu-crop.webp" width="540" height="400" alt="Edge 다운로드 목록의 ⋯ 메뉴에서 [유지] 항목이 보이는 실제 화면" loading="lazy" /></figure>
+            <p>확인 창이 뜨면 파란 <b>삭제</b> 단추 오른쪽의 <b>∨</b>를 열고 <b>그래도 계속</b>을 고릅니다.</p>
+            <figure><img src="__BASE_PATH__img/install/edge-keep-anyway-crop.webp" width="540" height="620" alt="Edge 확인 창의 [삭제] 옆 ∨를 열어 [그래도 계속]이 보이는 실제 화면" loading="lazy" /></figure>
+            <p class="callout"><b>Chrome</b>에서는 대개 경고 없이 바로 내려받아지고, 파일을 열 때 2단계의 파란 창이 뜹니다.</p>
+          </section>
+          <section id="smartscreen">
+            <h2>2. 경고 창 넘기기</h2>
+            <p>파란 <b>Windows의 PC 보호</b> 창에는 처음에 <b>실행 안 함</b>만 보입니다. 글자 <b>추가 정보</b>를 누르세요.</p>
+            <figure><img src="__BASE_PATH__img/install/smartscreen-1-crop.webp" width="590" height="583" alt="Windows의 PC 보호 창 첫 화면: 추가 정보 링크와 실행 안 함 단추" loading="lazy" /></figure>
+            <p>앱 이름과 “알 수 없는 게시자”가 나타나고 <b>실행</b> 단추가 생깁니다.</p>
+            <figure><img src="__BASE_PATH__img/install/smartscreen-2-crop.webp" width="590" height="583" alt="추가 정보를 누른 뒤 [실행] 단추가 나타난 Windows의 PC 보호 창" loading="lazy" /></figure>
+            <p class="callout">[실행] 단추가 끝내 보이지 않으면 <a href="__BASE_PATH__guides/troubleshooting/#b">문제 해결 B</a>를 보세요.</p>
+          </section>
+          <section id="setup">
+            <h2>3. 설치</h2>
+            <p>설치 창은 영어로 나옵니다. <b>Next &gt;</b>로 진행하면 내 계정의 앱 폴더(<code>%LOCALAPPDATA%\Tidy Task</code>)에 설치되어 관리자 비밀번호를 묻지 않아요. 설치가 끝나면 Tidy Task가 열립니다.</p>
+            <figure><img src="__BASE_PATH__img/install/installer-1-crop.webp" width="537" height="431" alt="Tidy Task Setup 설치 창 첫 화면과 Next 단추" loading="lazy" /></figure>
+            <p>화면 오른쪽 아래 시계 근처에 Tidy Task 아이콘이 생깁니다. 오른쪽 단추로 누르면 <b>열기 (Open) · 새 Tidy Task · 새 Tiny Note · 좌표 초기화 · Tidy 툴킷 열기 · 오늘의 급식 · 종료 (Quit)</b> 메뉴가 나와요.</p>
+          </section>
+          <section id="hash">
+            <h2>파일 확인 (SHA-256)</h2>
+            <p>내려받은 폴더에서 PowerShell을 열고 아래 명령을 실행하세요.</p>
+            <code class="code-block">Get-FileHash -Algorithm SHA256 '.\<span data-rel-file>__REL_FILE__</span>'</code>
+            <p>나온 값이 아래 공식 값과 같으면 공식 릴리스 파일입니다. 첫 페이지의 <a href="__BASE_PATH__#verify">파일 확인</a> 칸에 붙여 넣으면 바로 비교해 줘요.</p>
+            <code class="code-block" data-rel-sha256>릴리스 정보를 불러오는 중…</code>
+            <p><button type="button" class="btn-quiet" data-copy-hash><svg class="ico ico--sm" aria-hidden="true"><use href="#i-copy"/></svg>명령 복사</button></p>
+          </section>
+          <section id="update">
+            <h2>업데이트</h2>
+            <p>한 번 설치한 뒤에는 앱 안의 <b>설정 → 관리 → 앱 업데이트</b>에서 올립니다.</p>
+            <ol>
+              <li>공식 GitHub 릴리스에서 새 버전을 찾고, 업데이트 파일의 서명을 확인합니다.</li>
+              <li>모든 창의 입력을 저장하고, 설치 직전 사본을 남깁니다.</li>
+              <li>새 버전으로 바뀐 뒤 쓰던 할 일 · 메모 · D-Day · 학급 명단 · 툴킷 자료를 그대로 씁니다.</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
   </main>
+
+<!--PARTIAL:site-foot-->
 
   <script type="module" src="/src/subpage.js"></script>
 </body>

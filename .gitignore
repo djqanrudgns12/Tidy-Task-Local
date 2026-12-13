@@ -37,3 +37,6 @@ dist-ssr
 
 # 랜딩페이지 빌드 시 자동 생성되는 웹폰트 서브셋 (CI에서 build-fonts.mjs가 재생성)
 /landing/src/generated/fonts/
+
+# 랜딩페이지 체험판 빌드 결과물(npm --prefix landing run build가 다시 만듦)
+/landing/.web-demo/

@@ -4,9 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { computeSiteFacts } from './scripts/site-facts.mjs';
+import { renderHomeMarkup } from './scripts/home-markup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
+// 체험판(앱을 web-demo 모드로 빌드한 결과)이 놓이는 곳. 배포 때 dist/demo/로 복사한다.
+const WEB_DEMO_OUT = path.join(__dirname, '.web-demo');
+// 개발 중에는 앱 저장소에서 `npx vite --mode web-demo --port 5192`로 띄운 체험판에 넘긴다.
+const WEB_DEMO_DEV_PORT = Number(process.env.WEB_DEMO_DEV_PORT || 5192);
 
 function normalizeBase(raw) {
   let b = (raw || '/Tidy-Task-Local/').trim();
@@ -62,8 +67,15 @@ function tidyFactsHtmlPlugin() {
         '__REL_URL__': snap.url,
         '__REL_SIZE__': snap.sizeLabel,
         '__REL_DATE__': snap.dateLabel,
+        '__REL_FILE__': snap.url.split('/').pop().endsWith('.exe') ? snap.url.split('/').pop() : `Tidy.Task_${snap.version}_x64-setup.exe`,
       };
       let out = html;
+      // 본 페이지의 앱 자료 마크업(테마·글꼴·교실 도구·설치 화면)을 먼저 채운다 — 그 안에도 __BASE_PATH__가 있어서
+      if (out.includes('<!--')) {
+        for (const [marker, markup] of Object.entries(renderHomeMarkup())) {
+          out = out.split(marker).join(markup);
+        }
+      }
       for (const [k, v] of Object.entries(map)) {
         out = out.split(k).join(v);
       }
@@ -72,14 +84,31 @@ function tidyFactsHtmlPlugin() {
   };
 }
 
+/** 배포 빌드 끝에 체험판을 dist/demo/로 복사한다. 체험판이 없으면 빌드를 멈춘다(빈 iframe 배포 방지). */
+function copyWebDemoPlugin() {
+  return {
+    name: 'tidy-copy-web-demo',
+    apply: 'build',
+    closeBundle() {
+      if (!fs.existsSync(path.join(WEB_DEMO_OUT, 'index.html'))) {
+        throw new Error('체험판 빌드가 없습니다. 먼저 `node scripts/build-web-demo.mjs`를 실행하세요.');
+      }
+      fs.cpSync(WEB_DEMO_OUT, path.join(__dirname, 'dist/demo'), { recursive: true });
+    },
+  };
+}
+
 export default defineConfig({
   root: __dirname,
   base: BASE_PATH,
-  plugins: [svelte(), tidyFactsHtmlPlugin()],
+  plugins: [svelte(), tidyFactsHtmlPlugin(), copyWebDemoPlugin()],
   server: {
     port: 5179,
     fs: {
       allow: [__dirname, path.join(repoRoot, 'src/lib')],
+    },
+    proxy: {
+      [`${BASE_PATH}demo/`]: { target: `http://localhost:${WEB_DEMO_DEV_PORT}`, ws: true },
     },
   },
   build: {
@@ -95,6 +124,8 @@ export default defineConfig({
         guideMemo: path.resolve(__dirname, 'guides/memo-dday/index.html'),
         guideToolkit: path.resolve(__dirname, 'guides/classroom-toolkit/index.html'),
         guideInstall: path.resolve(__dirname, 'guides/install-update/index.html'),
+        guideTrouble: path.resolve(__dirname, 'guides/troubleshooting/index.html'),
+        features: path.resolve(__dirname, 'features/index.html'),
         notFound: path.resolve(__dirname, '404.html'),
       },
       output: {

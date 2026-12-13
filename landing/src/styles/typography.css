@@ -1,9 +1,7 @@
-/* 6-Voice 다중 웹폰트 오케스트레이션 (전부 SIL OFL 1.1 검증 서체 · 서브셋 생성본)
- * 규칙: V1(Paperlogy) + V2(Freesentation) + V6(IBMPlexMono)로 키노트 골격을 세우고,
- * V3(BMJUA · Cafe24Dongdong · BMDOHYEON) · V4(Cafe24Ssukssuk · BMYeonsung) · V5(RIDIBatang)로
- * 아기자기한 교실 문구 포인트·손글씨 주석·신뢰 인용문을 섹션당 절제 배치한다. */
+/* 랜딩 글꼴은 목소리 넷으로 줄였다(v2의 11가족 → 4가족).
+ * 모두 수정·재배포가 허용된 SIL OFL 1.1 서체이고, 이 페이지에 쓰인 글자만 남긴 서브셋이다(scripts/build-fonts.mjs).
+ * 앱 화면의 글꼴(메이플스토리 등)은 랜딩이 흉내 내지 않는다 — 체험판(iframe)이 앱 원본 글꼴 파일을 그대로 쓴다. */
 
-/* V1: 키노트 디스플레이 (Paperlogy · SIL OFL 1.1) */
 @font-face {
   font-family: 'TidyPaperlogy';
   font-weight: 700;
@@ -24,8 +22,6 @@
   descent-override: 22.57%;
   line-gap-override: 0%;
 }
-
-/* V2: 정갈한 UI 본문 (Freesentation · SIL OFL 1.1) */
 @font-face {
   font-family: 'TidyFreesentation';
   font-weight: 400;
@@ -46,130 +42,54 @@
   descent-override: 21.69%;
   line-gap-override: 0%;
 }
-
-/* V6: 수치 · 버전 · 키캡 (IBM Plex Mono · SIL OFL 1.1) */
 @font-face {
-  font-family: 'TidyIBMPlexMono';
+  font-family: 'TidyPlexMono';
   font-weight: 500;
   font-display: swap;
   src: url('../generated/fonts/IBMPlexMono-500.woff2') format('woff2');
 }
-
-/* V3: 아기자기 교실 포인트 (SIL OFL 1.1 · 초경량 페이지 서브셋) */
+/* 손글씨 포인트: 카페24 쑥쑥(SIL OFL 1.1). 페이지 전체 다섯 곳 이하에만 쓴다. */
 @font-face {
-  font-family: 'TidyBMJUA';
-  font-weight: 400;
-  font-display: swap;
-  src: url('../generated/fonts/playful-bmjua.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'TidyCafe24Dongdong';
-  font-weight: 400;
-  font-display: swap;
-  src: url('../generated/fonts/playful-dongdong.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'TidyBMDOHYEON';
-  font-weight: 400;
-  font-display: swap;
-  src: url('../generated/fonts/playful-dohyeon.woff2') format('woff2');
-}
-
-/* V4: 선생님 손글씨 · 포스트잇 감성 (SIL OFL 1.1 · 초경량 서브셋) */
-@font-face {
-  font-family: 'TidyCafe24Ssukssuk';
+  font-family: 'TidyHand';
   font-weight: 400;
   font-display: swap;
   src: url('../generated/fonts/hand-ssukssuk.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'TidyBMYeonsung';
-  font-weight: 400;
-  font-display: swap;
-  src: url('../generated/fonts/hand-yeonsung.woff2') format('woff2');
-}
 
-/* V5: 에디토리얼 명조 (SIL OFL 1.1 · 초경량 서브셋) */
-@font-face {
-  font-family: 'TidyRIDIBatang';
-  font-weight: 400;
-  font-display: swap;
-  src: url('../generated/fonts/serif-ridibatang.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'TidyCafe24Danjunghae';
-  font-weight: 400;
-  font-display: swap;
-  src: url('../generated/fonts/serif-danjunghae.woff2') format('woff2');
-}
-
-/* 히어로 스플릿 플랩 전용 2~4글자 초경량 서체 11종 (각 2~4KB, SIL OFL 1.1) */
-@font-face { font-family: 'Flap-Paperlogy'; font-display: swap; src: url('../generated/fonts/flap-paperlogy.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-BMJUA'; font-display: swap; src: url('../generated/fonts/flap-bmjua.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-BMDOHYEON'; font-display: swap; src: url('../generated/fonts/flap-bmdohyeon.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-BMEULJIRO'; font-display: swap; src: url('../generated/fonts/flap-bmeuljiro.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-BMYEONSUNG'; font-display: swap; src: url('../generated/fonts/flap-bmyeonsung.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-Dongdong'; font-display: swap; src: url('../generated/fonts/flap-dongdong.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-Ssukssuk'; font-display: swap; src: url('../generated/fonts/flap-ssukssuk.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-Danjunghae'; font-display: swap; src: url('../generated/fonts/flap-danjunghae.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-RIDI'; font-display: swap; src: url('../generated/fonts/flap-ridi.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-Eulyoo'; font-display: swap; src: url('../generated/fonts/flap-eulyoo.woff2') format('woff2'); }
-@font-face { font-family: 'Flap-Elice'; font-display: swap; src: url('../generated/fonts/flap-elice.woff2') format('woff2'); }
-
-/* 아기자기 문구 · 손글씨 유틸리티 */
-.t-hand {
-  font-family: var(--f-hand);
-  letter-spacing: 0.01em;
-}
-.t-playful {
-  font-family: var(--f-playful);
+html {
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
   letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
 }
-.t-serif {
-  font-family: var(--f-serif);
-  letter-spacing: -0.015em;
+
+/* 한글 줄바꿈 위생: 어절 단위로 끊고, 제목은 균형 있게, 본문은 마지막 줄이 짧지 않게 */
+h1, h2, h3, h4, p, li, dd, dt, figcaption, summary, blockquote, label, .t-keep {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
-.t-mono {
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  text-wrap: balance;
+  margin: 0;
+}
+p, li, dd { text-wrap: pretty; }
+
+.t-mono, code, kbd, samp {
   font-family: var(--f-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
-
-/* 손글씨 여백 주석 (미세 회전 + 핸드드로잉 SVG 곡선 화살표와 함께 사용) */
-.margin-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.t-num { font-variant-numeric: tabular-nums; }
+.t-hand {
   font-family: var(--f-hand);
-  font-size: 16px;
-  line-height: 1.35;
-  color: var(--amber-deep);
-  transform: rotate(-1.6deg);
+  font-weight: 400;
+  letter-spacing: 0;
 }
-.band--dark .margin-note {
-  color: var(--amber-bright);
-}
-
-/* 아기자기 파스텔 스티커 뱃지 */
-.sticker-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: var(--f-playful);
-  font-size: 13.5px;
-  line-height: 1;
-  background: var(--amber-soft);
-  color: var(--amber-deep);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 1.5px rgba(217, 119, 6, 0.24), 0 4px 12px rgba(217, 119, 6, 0.12);
-}
-.sticker-tag--mint {
-  background: var(--sage-soft);
-  color: #065f46;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 1.5px rgba(5, 150, 105, 0.24), 0 4px 12px rgba(5, 150, 105, 0.12);
-}
-.sticker-tag--peri {
-  background: var(--periwinkle-soft);
-  color: #3730a3;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 1.5px rgba(79, 70, 229, 0.24), 0 4px 12px rgba(79, 70, 229, 0.12);
-}
+.nowrap { white-space: nowrap; }

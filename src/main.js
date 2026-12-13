@@ -15,6 +15,12 @@ const label = isTauri()
 async function start() {
   const target = document.getElementById("app");
   if (!target) throw new Error("Application root is missing");
+  // 랜딩페이지 체험판 빌드(vite build --mode web-demo)에서만 살아나는 분기입니다.
+  // 앱 배포 빌드는 MODE가 'production'이라 이 조건이 빌드 때 거짓으로 굳어 체험판 코드가 통째로 빠집니다.
+  if (import.meta.env.MODE === "web-demo" && !isTauri()) {
+    const { startWebDemo } = await import("./demo/webDemo.js");
+    return startWebDemo(target);
+  }
   // 메모 창 세로 배치 확인 화면(개발 전용): 실제 몸통(MemoBody)과 배치 컨트롤러로 테두리·스플리터 끌기를 흉내 냅니다.
   if (!isTauri() && import.meta.env.DEV && new URLSearchParams(location.search).has('memo-layout-preview')) {
     const { default: MemoLayoutPreview } = await import('./dev/MemoLayoutPreview.svelte');

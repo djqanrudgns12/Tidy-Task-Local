@@ -1,0 +1,271 @@
+[
+  {
+    "id": "edge-download",
+    "file_full": "edge-download-full.webp",
+    "file_crop": "edge-download-crop.webp",
+    "captured_at": "2026-12-14T00:42:28+09:00",
+    "browser_version": "Microsoft Edge 159.0.4402.55 (게스트 창)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "다운로드 — Tidy.Task_6.1.1_x64-setup.exe은(는) 일반적으로 다운로드되지 않습니다. 열기 전에 Tidy.Task_6.1.1_x64-setup.exe을(를) 신뢰하는지 확인합니다.",
+    "buttons": [
+      {
+        "label": "다운로드, 파일 경고",
+        "x": 387,
+        "y": 14,
+        "w": 32,
+        "h": 32
+      }
+    ],
+    "appeared": true,
+    "note": "내려받기 3초 뒤 경고로 바뀜. 툴바 다운로드 아이콘에 경고 표시가 붙음(아이콘 단추 — label은 접근성 이름). 삭제·⋯ 단추는 항목에 마우스를 올려야 보임. 자동 로그인 계정·즐겨찾기가 화면에 나오지 않게 Edge 게스트 창으로 찍어 오른쪽 위에 \"게스트\"가 보임."
+  },
+  {
+    "id": "edge-keep-menu",
+    "file_full": "edge-keep-menu-full.webp",
+    "file_crop": "edge-keep-menu-crop.webp",
+    "captured_at": "2026-12-14T00:45:00+09:00",
+    "browser_version": "Microsoft Edge 159.0.4402.55 (게스트 창)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "항목 ⋯(추가 작업) 메뉴: 삭제 / 유지 / 이 파일을 안전한 것으로 보고 / 자세히 알아보기 / 다운로드 링크 복사",
+    "buttons": [
+      {
+        "label": "추가 작업",
+        "x": 456,
+        "y": 136,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "label": "유지",
+        "x": 290,
+        "y": 188,
+        "w": 250,
+        "h": 32
+      }
+    ],
+    "appeared": true,
+    "note": "항목에 마우스를 올리면 휴지통(삭제)과 ⋯(추가 작업, 아이콘 단추) 단추가 나타나고, ⋯를 누르면 이 메뉴가 열림."
+  },
+  {
+    "id": "edge-keep-confirm",
+    "file_full": "edge-keep-confirm-full.webp",
+    "file_crop": "edge-keep-confirm-crop.webp",
+    "captured_at": "2026-12-14T00:45:14+09:00",
+    "browser_version": "Microsoft Edge 159.0.4402.55 (게스트 창)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "열기 전에 Tidy.Task_6.1.1_x64-setup.exe을(를) 신뢰할 수 있는지 확인합니다. / 이 파일이 일반적으로 다운로드되지 않기 때문에 Microsoft Defender SmartScreen은 이 파일이 안전한지 확인할 수 없습니다. 다운로드 중인 파일이나 파일을 열기 전에 출처를 신뢰할 수 있는지 확인합니다. / 이름: Tidy.Task_6.1.1_x64-setup.exe / 게시자: 알 수 없음",
+    "buttons": [
+      {
+        "label": "취소",
+        "x": 350,
+        "y": 480,
+        "w": 47,
+        "h": 32
+      },
+      {
+        "label": "삭제",
+        "x": 404,
+        "y": 480,
+        "w": 42,
+        "h": 32
+      },
+      {
+        "label": "Open menu",
+        "x": 444,
+        "y": 480,
+        "w": 32,
+        "h": 32
+      },
+      {
+        "label": "닫기",
+        "x": 458,
+        "y": 100,
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "appeared": true,
+    "note": "\"유지\"를 누른 직후의 확인 창. \"그래도 유지/계속\"은 바로 보이지 않고 파란 [삭제] 단추 오른쪽의 ∨(접근성 이름 \"Open menu\") 안에 있음. 링크: \"이 앱을 안전한 것으로 보고\", \"자세히 알아보기\"(접근성 이름: Microsoft Defender SmartScreen에 대한 자세한 정보)."
+  },
+  {
+    "id": "edge-keep-anyway",
+    "file_full": "edge-keep-anyway-full.webp",
+    "file_crop": "edge-keep-anyway-crop.webp",
+    "captured_at": "2026-12-14T00:45:31+09:00",
+    "browser_version": "Microsoft Edge 159.0.4402.55 (게스트 창)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "열기 전에 Tidy.Task_6.1.1_x64-setup.exe을(를) 신뢰할 수 있는지 확인합니다. (∨ 펼침: 그래도 계속)",
+    "buttons": [
+      {
+        "label": "그래도 계속",
+        "x": 398,
+        "y": 514,
+        "w": 100,
+        "h": 32
+      },
+      {
+        "label": "삭제",
+        "x": 404,
+        "y": 480,
+        "w": 42,
+        "h": 32
+      },
+      {
+        "label": "취소",
+        "x": 350,
+        "y": 480,
+        "w": 47,
+        "h": 32
+      }
+    ],
+    "appeared": true,
+    "note": "[삭제] 옆 ∨를 펼치면 \"그래도 계속\" 하나가 나옴(이 판에서는 \"그래도 유지\"가 아니라 \"그래도 계속\")."
+  },
+  {
+    "id": "edge-keep-done",
+    "file_full": "edge-keep-done-full.webp",
+    "file_crop": "edge-keep-done-crop.webp",
+    "captured_at": "2026-12-14T00:45:45+09:00",
+    "browser_version": "Microsoft Edge 159.0.4402.55 (게스트 창)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "다운로드 — Tidy.Task_6.1.1_x64-setup.exe / 파일 열기",
+    "buttons": [
+      {
+        "label": "파일 열기",
+        "x": 180,
+        "y": 132,
+        "w": 54,
+        "h": 16
+      }
+    ],
+    "appeared": true,
+    "note": "\"그래도 계속\" 뒤 파일이 다운로드 폴더에 저장되고 \"파일 열기\" 링크가 생김(단추 사각형은 \"파일 열기\" 글자 폭 기준)."
+  },
+  {
+    "id": "smartscreen-1",
+    "file_full": "smartscreen-1-full.webp",
+    "file_crop": "smartscreen-1-crop.webp",
+    "captured_at": "2026-12-14T00:50:20+09:00",
+    "browser_version": "Google Chrome 158.0.8127.108 (새 임시 프로필)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "Windows의 PC 보호 / Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다. / 추가 정보",
+    "buttons": [
+      {
+        "label": "추가 정보",
+        "x": 44,
+        "y": 141,
+        "w": 68,
+        "h": 21
+      },
+      {
+        "label": "실행 안 함",
+        "x": 444,
+        "y": 499,
+        "w": 94,
+        "h": 35
+      },
+      {
+        "label": "닫기",
+        "x": 520,
+        "y": 24,
+        "w": 46,
+        "h": 32
+      }
+    ],
+    "appeared": true,
+    "note": "Chrome으로 받은 파일(Zone.Identifier ZoneId=3)을 Chrome 다운로드 패널에서 열었을 때. 같은 PC에서 Edge 게스트 창으로 받은 파일에는 Zone.Identifier가 붙지 않아 이 창 없이 바로 설치 프로그램이 떴음(facts.json 참고)."
+  },
+  {
+    "id": "smartscreen-2",
+    "file_full": "smartscreen-2-full.webp",
+    "file_crop": "smartscreen-2-crop.webp",
+    "captured_at": "2026-12-14T00:50:33+09:00",
+    "browser_version": "Google Chrome 158.0.8127.108 (새 임시 프로필)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "Windows의 PC 보호 / Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. 이 앱을 실행하면 PC가 위험에 노출될 수 있습니다. / 앱: Tidy.Task_6.1.1_x64-setup.exe / 게시자: 알 수 없는 게시자",
+    "buttons": [
+      {
+        "label": "실행",
+        "x": 364,
+        "y": 499,
+        "w": 60,
+        "h": 35
+      },
+      {
+        "label": "실행 안 함",
+        "x": 444,
+        "y": 499,
+        "w": 94,
+        "h": 35
+      }
+    ],
+    "appeared": true,
+    "note": "\"추가 정보\"를 누르면 앱·게시자 줄과 [실행] 단추가 나타남."
+  },
+  {
+    "id": "installer-1",
+    "file_full": "installer-1-full.webp",
+    "file_crop": "installer-1-crop.webp",
+    "captured_at": "2026-12-14T00:51:05+09:00",
+    "browser_version": "Google Chrome 158.0.8127.108 (새 임시 프로필)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "Tidy Task Setup / Welcome to Tidy Task Setup / Setup will guide you through the installation of Tidy Task. It is recommended that you close all other applications before starting Setup. This will make it possible to update relevant system files without having to reboot your computer. Click Next to continue.",
+    "buttons": [
+      {
+        "label": "Next >",
+        "x": 344,
+        "y": 377,
+        "w": 75,
+        "h": 23
+      },
+      {
+        "label": "Cancel",
+        "x": 430,
+        "y": 377,
+        "w": 75,
+        "h": 23
+      }
+    ],
+    "appeared": true,
+    "note": "SmartScreen [실행] 뒤 1.5초 만에 뜸. UAC(관리자 권한) 창은 뜨지 않음(consent.exe 실행 없음, 설치 프로세스 토큰 elevated=0). 설치 프로그램은 영어. 처음에 주 모니터(200%)에 떠서 촬영용으로 보조 모니터(100%)로 창 위치만 옮겨 찍음. Edge 경로(p10)에서도 같은 화면. [Cancel]로 바로 종료(확인 창 없음), 설치하지 않음."
+  },
+  {
+    "id": "chrome-download",
+    "file_full": "chrome-download-full.webp",
+    "file_crop": "chrome-download-crop.webp",
+    "captured_at": "2026-12-14T00:50:16+09:00",
+    "browser_version": "Google Chrome 158.0.8127.108 (새 임시 프로필)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": "최근 다운로드 기록 — Tidy.Task_6.1.1_x64-setup.exe / 91.0MB • 완료",
+    "buttons": [
+      {
+        "label": "Tidy.Task_6.1.1_x64-setup.exe 91.0MB • 완료",
+        "x": 103,
+        "y": 59,
+        "w": 320,
+        "h": 52
+      },
+      {
+        "label": "새 다운로드 사용 가능",
+        "x": 390,
+        "y": 16,
+        "w": 34,
+        "h": 34
+      }
+    ],
+    "appeared": false,
+    "note": "Chrome(표준 보호)에서는 다운로드 경고가 나타나지 않음 — 이 이미지는 경고 없이 완료된 패널. 항목을 누르면 바로 파일이 열리고 Windows SmartScreen(smartscreen-1)이 뜸. 툴바 다운로드 단추는 아이콘(label은 접근성 이름)."
+  },
+  {
+    "id": "smartscreen-edge",
+    "file_full": null,
+    "file_crop": null,
+    "captured_at": "2026-12-14T00:47:12+09:00",
+    "browser_version": "Microsoft Edge 159.0.4402.55 (게스트 창)",
+    "windows_build": "Windows 11 Pro 26H2 빌드 26300.10251",
+    "title_text": null,
+    "buttons": [],
+    "appeared": false,
+    "note": "Edge 게스트 창에서 받은 파일을 \"파일 열기\"로 열었을 때 Windows SmartScreen 창이 나타나지 않고 곧바로 설치 프로그램(installer-1과 같은 화면)이 뜸. 그 파일에는 Zone.Identifier(인터넷 출처 표시)가 없었음. 같은 PC의 예전 다운로드(일반 프로필)에는 ZoneId=3이 붙어 있으므로 일반 Edge 창에서는 SmartScreen이 뜰 가능성이 높으나 이번에는 확인하지 못함(자동 로그인 때문에 일반 프로필은 쓰지 않음)."
+  }
+]

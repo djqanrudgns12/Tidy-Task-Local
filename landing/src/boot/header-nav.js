@@ -4,6 +4,8 @@
 export function initHeaderNav() {
   const header = document.querySelector('[data-nav]');
   const progressBar = document.querySelector('[data-progress-bar]');
+  // 장마다 한 칸씩 채워지는 진행 막대(01 내 책상 ~ 04 설치 안내)
+  const chapterFills = [...document.querySelectorAll('[data-ch-fill]')];
   const spyLinks = [...document.querySelectorAll('[data-spy]')];
   const drawer = document.querySelector('[data-nav-drawer]');
   const menuBtn = document.querySelector('[data-nav-toggle]');
@@ -51,7 +53,7 @@ export function initHeaderNav() {
     for (let i = 0; i < bands.length; i++) {
       if (y >= bands[i].top && y < bands[i].bottom) return bands[i];
     }
-    return bands[bands.length - 1] || { tone: 'dark', isHero: false };
+    return bands[bands.length - 1] || { tone: 'paper', isHero: false };
   }
 
   function chapterAt(y) {
@@ -69,6 +71,14 @@ export function initHeaderNav() {
 
     if (progressBar) {
       progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    const probe = y + window.innerHeight * 0.35;
+    for (const el of chapterFills) {
+      const ch = chapters.find((c) => c.id === el.dataset.chFill);
+      if (!ch) continue;
+      const p = Math.min(1, Math.max(0, (probe - ch.top) / Math.max(1, ch.bottom - ch.top)));
+      el.style.setProperty('--p', p.toFixed(3));
     }
 
     header.classList.toggle('is-scrolled', y > 24);
@@ -175,7 +185,7 @@ export function initHeaderNav() {
     const msg = toastEl.querySelector('[data-dl-toast-msg]');
     const fileName = e.detail?.fileName || (e.detail?.url ? e.detail.url.split('/').pop() : '');
     if (msg && fileName) {
-      msg.textContent = `${fileName} — 곧 다운로드가 시작돼요. Edge 경고가 뜨면 [⋯ → 유지 → 그래도 유지], Windows 보호 창은 [추가 정보 → 실행]을 눌러 주세요.`;
+      msg.textContent = `${fileName} — 곧 다운로드가 시작돼요. Edge 경고가 뜨면 [⋯ → 유지 → ∨ → 그래도 계속], Windows 보호 창은 [추가 정보 → 실행]을 눌러 주세요.`;
     }
     toastEl.hidden = false;
     toastEl.classList.add('is-show');

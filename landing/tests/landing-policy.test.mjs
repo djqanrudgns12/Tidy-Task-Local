@@ -1,0 +1,84 @@
+// 랜딩 v3 정책 시험: 사용자 결정(2026-12-14)과 "AI 슬롭 걷어내기" 원칙이 소스에서 지켜지는지 본다.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const landingRoot = fileURLToPath(new URL('../', import.meta.url));
+const repoRoot = path.resolve(landingRoot, '..');
+const read = (rel) => fs.readFileSync(path.join(landingRoot, rel), 'utf8');
+
+const PAGES = [
+  'index.html', '404.html', 'privacy/index.html', 'features/index.html', 'guides/index.html',
+  'guides/memo-dday/index.html', 'guides/classroom-toolkit/index.html', 'guides/install-update/index.html',
+  'guides/troubleshooting/index.html',
+];
+
+function walk(dir, exts) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(full, exts));
+    else if (exts.some((x) => e.name.endsWith(x))) out.push(full);
+  }
+  return out;
+}
+
+test('움직임 줄이기 분기가 없다(OS 설정 · 페이지 스위치 모두 기각)', () => {
+  const files = [...walk(path.join(landingRoot, 'src'), ['.js', '.css', '.svelte']), ...PAGES.map((p) => path.join(landingRoot, p))]
+    .filter((f) => !f.includes(`${path.sep}generated${path.sep}`));
+  for (const f of files) {
+    const text = fs.readFileSync(f, 'utf8');
+    assert.doesNotMatch(text, /prefers-reduced-motion/, `움직임 줄이기 분기: ${path.relative(landingRoot, f)}`);
+    assert.doesNotMatch(text, /data-motion/, `움직임 스위치 흔적: ${path.relative(landingRoot, f)}`);
+  }
+});
+
+test('페이지 문구에 그림 문자(이모지)를 쓰지 않는다', () => {
+  // 아이콘은 SVG로 그린다. 그림 문자는 글꼴마다 모양이 달라 "AI가 만든 페이지" 같은 인상을 준다.
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
+  for (const rel of [...PAGES, ...fs.readdirSync(path.join(landingRoot, 'partials')).map((f) => `partials/${f}`)]) {
+    const text = read(rel).replace(/<script[\s\S]*?<\/script>/g, '');
+    const hit = text.match(emoji);
+    assert.equal(hit, null, `${rel}: 그림 문자 ${hit?.[0]}`);
+  }
+});
+
+test('모든 페이지가 공식 앱 아이콘을 쓴다', () => {
+  assert.ok(fs.existsSync(path.join(landingRoot, 'public/favicon.ico')));
+  const officialIco = fs.readFileSync(path.join(repoRoot, 'src-tauri/icons/icon.ico'));
+  assert.ok(fs.readFileSync(path.join(landingRoot, 'public/favicon.ico')).equals(officialIco), 'favicon.ico가 앱 공식 아이콘과 다름');
+  for (const rel of PAGES) {
+    const html = read(rel);
+    assert.ok(/favicon\.ico|PARTIAL:head-icons/.test(html), `${rel}: 공식 아이콘 연결 없음`);
+    assert.doesNotMatch(html, /favicon\.svg/, `${rel}: 예전 Vite 기본 아이콘`);
+  }
+});
+
+test('모둠원 뽑기 무대 이름은 앱과 같은 "북극 분열"이다', () => {
+  for (const rel of PAGES) assert.doesNotMatch(read(rel), /빙하 갈라지기/, rel);
+  const releaseNews = fs.readFileSync(path.join(repoRoot, 'src/components/ReleaseNews.svelte'), 'utf8');
+  assert.doesNotMatch(releaseNews, /빙하 갈라지기/);
+  const picker = fs.readFileSync(path.join(repoRoot, 'src/components/group-picker/GroupPickerApp.svelte'), 'utf8');
+  assert.match(picker, /label: '북극 분열'/);
+});
+
+test('설치 안내는 실제 촬영한 화면과 문구를 따른다', () => {
+  const manifest = JSON.parse(read('content/install-capture/manifest.json'));
+  for (const shot of manifest.filter((s) => s.file_crop)) {
+    assert.ok(fs.existsSync(path.join(landingRoot, 'public/img/install', shot.file_crop)), `촬영 그림 없음: ${shot.file_crop}`);
+  }
+  // Edge 159의 실제 단추 이름은 "그래도 계속"이다(예전 문구 "그래도 유지"는 화면에 없음)
+  const anyway = manifest.find((s) => s.id === 'edge-keep-anyway');
+  assert.ok(anyway.buttons.some((b) => b.label === '그래도 계속'));
+  for (const rel of [...PAGES, 'src/boot/header-nav.js', 'partials/site-foot.html']) {
+    assert.doesNotMatch(read(rel), /그래도 유지/, rel);
+  }
+});
+
+test('체험판 분기는 web-demo 모드에서만 살아난다', () => {
+  const main = fs.readFileSync(path.join(repoRoot, 'src/main.js'), 'utf8');
+  assert.match(main, /import\.meta\.env\.MODE === "web-demo" && !isTauri\(\)/);
+  assert.match(main, /await import\("\.\/demo\/webDemo\.js"\)/);
+});

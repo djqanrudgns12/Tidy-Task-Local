@@ -107,7 +107,7 @@ try {
     await page.getByRole('button', { name: '목록 적용' }).click();
     await page.waitForTimeout(900);
     // 첫 장은 왼쪽 설정 · 오른쪽 현황판까지 보이게 창 전체, 나머지 두 무대는 무대만 크게 잘라 강조합니다.
-    for (const [stage, file, selector] of [['모둠 열차', 'group-train', null], ['빙하 갈라지기', 'group-glacier', '.gp-stage-shell'], ['엘리베이터', 'group-elevator', '.gp-stage-shell']]) {
+    for (const [stage, file, selector] of [['모둠 열차', 'group-train', null], ['북극 분열', 'group-glacier', '.gp-stage-shell'], ['엘리베이터', 'group-elevator', '.gp-stage-shell']]) {
       await page.getByRole('tab', { name: stage }).click();
       await page.waitForTimeout(1500);
       await snap(file, selector);

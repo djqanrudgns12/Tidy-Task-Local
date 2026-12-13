@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/fetch-release-snapshot.mjs --allow-cached && node scripts/build-fonts.mjs && vite build && node scripts/generate-seo.mjs",
+    "build": "node scripts/fetch-release-snapshot.mjs --allow-cached && node scripts/build-fonts.mjs && node scripts/build-web-demo.mjs && vite build && node scripts/generate-seo.mjs",
     "build:fast": "vite build && node scripts/generate-seo.mjs",
     "preview": "vite preview --port 4173",
     "snapshot": "node scripts/fetch-release-snapshot.mjs",
     "fonts": "node scripts/build-fonts.mjs",
     "seo": "node scripts/generate-seo.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "build:demo": "node scripts/build-web-demo.mjs"
   },
   "dependencies": {
     "gsap": "3.14.2"

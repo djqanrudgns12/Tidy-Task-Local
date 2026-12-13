@@ -141,6 +141,8 @@ export function initReleaseLinks(doc = document) {
     for (const [name, value] of Object.entries({
       version: release.tag, size: release.sizeLabel, date: release.dateLabel, sha256: release.sha256,
     })) each('[data-rel-' + name + ']', el => { el.textContent = value; });
+    // 파일 확인 명령에 보여 줄 실제 설치 파일 이름(버전마다 바뀐다)
+    each('[data-rel-file]', el => { el.textContent = release.url.split('/').pop(); });
     each('[data-rel-notes]', list => list.replaceChildren(...release.notes.map(note => {
       const item = doc.createElement('li');
       item.textContent = note;
