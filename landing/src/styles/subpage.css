@@ -195,3 +195,33 @@
 .notfound__card p { color: var(--ink-2); margin: 0 0 24px; }
 .notfound__code { font-family: var(--f-mono); color: var(--gold-ink); }
 .notfound__note { display: inline-block; margin: 0 0 24px; padding: 18px 22px; transform: rotate(-2deg); background: linear-gradient(180deg, #f4dfae, #e9cd92); color: #5b4320; font-family: var(--f-hand); font-size: 24px; box-shadow: 0 14px 22px -12px rgba(60, 40, 10, 0.4); }
+
+/* ── 개인정보 처리방침(조문형) — 표 · 목차 · 인쇄 ─────────────────
+   조문 원문은 그대로 두고 모양만 새 틀에 맞춘다(제1~17조, 에듀집 필수기준 게시본). */
+.pp-meta { display: grid; gap: 4px; margin: var(--s4) 0 0; padding: 14px 18px; border-radius: var(--r-inner); background: var(--paper-raised); border: 1px solid var(--paper-line); color: var(--ink-2); font-size: 15px; }
+.pp-meta p { margin: 0; }
+.pp-meta strong { color: var(--ink); }
+.pp-prose { max-width: 52em; }
+.pp-toc { columns: 2 220px; column-gap: 24px; display: block !important; }
+.pp-toc li { break-inside: avoid; margin-bottom: 4px; }
+.pp-art { padding: var(--s4) 0; border-top: 1px dashed var(--paper-line); scroll-margin-top: 96px; }
+.pp-art:first-of-type { margin-top: var(--s3); }
+.pp-art h2 { font-size: clamp(20px, 1.9vw, 24px); }
+.pp-table-wrap { overflow-x: auto; margin: 10px 0 14px; border-radius: var(--r-inner); }
+.pp-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; min-width: 560px; }
+.pp-table--narrow { min-width: 0; }
+.pp-table th, .pp-table td { border: 1px solid var(--paper-line); padding: 8px 10px; vertical-align: top; text-align: left; color: var(--ink-2); }
+.pp-table th { background: var(--paper-sunk); color: var(--ink); font-weight: 700; }
+.pp-th-key { width: 30%; }
+.pp-print-only { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm 13mm; }
+  html, body { background: #fff !important; }
+  .site-head, .site-foot, .dl-toast, .skip-link, .pp-noprint, .sub-toc { display: none !important; }
+  .pp-print-only { display: block; }
+  .sub-hero, .sub-body { padding: 0 !important; background: #fff !important; }
+  .sub-layout { display: block; }
+  .pp-prose { max-width: none; }
+  .pp-table { min-width: 0; font-size: 12px; }
+  .pp-art { break-inside: auto; }
+}
