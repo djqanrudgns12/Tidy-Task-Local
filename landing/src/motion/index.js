@@ -16,14 +16,56 @@ const EASE_OUT = 'power3.out';
 /** 처음부터 화면 안에 있던 요소는 숨겼다 보이지 않게(깜박임 방지) 아래쪽에 있는 것만 고른다. */
 const belowFold = (/** @type {Element[]} */ els) => els.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
 
-/** 첫 화면: 바탕화면 위에 실제 앱 창이 하나씩 내려앉는다. */
+/** 맨 위 상영관: 화면이 켜지듯 빛줄이 가로로 번진 뒤 위아래로 열리고, 목차가 차례로 들어온다. */
+function filmScene() {
+  const film = document.querySelector('[data-film]');
+  if (!film) return;
+  const q = (/** @type {string} */ s) => film.querySelector(s);
+  const screen = q('.film__screen');
+  const facade = q('.film__facade');
+  const power = q('.film__power');
+  // 머리의 인라인 스크립트가 잠깐 숨겨 둔 상영관을, 시작 상태를 잡은 바로 다음에 풀어 준다(깜박임 없이)
+  requestAnimationFrame(() => document.documentElement.classList.remove('js-intro'));
+  const tl = gsap.timeline({ defaults: { ease: EASE_OUT } });
+  tl.from(film.querySelectorAll('.film__kicker, .film__title, .film__lead'), { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, 0)
+    .from(q('.film__ambient'), { opacity: 0, duration: 1.6, ease: 'power1.out' }, 0)
+    // 화면 틀은 아래에서 올라와 제자리에 선다. 끝나면 변형을 지운다 — 재생 중 작은 화면(fixed)이 이 틀을 기준으로 잡히지 않게
+    .from(screen, { y: 48, scale: 0.965, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.1)
+    // 무대 켜기: 가는 빛줄이 가운데에서 가로로 번지고(0.4초) → 화면이 위아래로 열린다
+    .fromTo(power, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: 'power2.out' }, 0.45)
+    .from(facade, { clipPath: 'inset(49.6% 0% 49.6% 0%)', duration: 0.6, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.82)
+    .to(power, { opacity: 0, scaleY: 6, duration: 0.45, ease: 'power2.out' }, 0.9)
+    .from(q('.film__poster'), { scale: 1.08, duration: 1.4, ease: 'power2.out', clearProps: 'transform' }, 0.82)
+    // 재생 단추·라벨은 CSS의 translate·scale 속성으로 가운데를 잡고 있어서, transform 대신 CSS 변수(--pop · --ly)로 움직인다
+    // (GSAP가 transform을 건드리면 가운데 정렬이 px 값으로 굳어 창 크기를 바꿀 때 어긋난다)
+    .from(q('.film__play'), { '--pop': 0.3, opacity: 0, duration: 0.7, ease: 'back.out(2.2)' }, 1.2)
+    .from(q('.film__play-label'), { '--ly': '10px', opacity: 0, duration: 0.5 }, 1.35)
+    .from(q('.film__chip'), { y: -10, opacity: 0, duration: 0.5 }, 1.4)
+    // 장면 띠는 왼쪽부터 한 칸씩 그어지고, 목차는 오른쪽에서 한 줄씩 들어온다
+    .from(film.querySelectorAll('.film__seg'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.5, stagger: 0.05, clearProps: 'transform' }, 0.9)
+    .from(film.querySelectorAll('.film__chapters li'), { x: 28, opacity: 0, duration: 0.6, stagger: 0.05 }, 0.75)
+    .from(q('.film__foot'), { y: 16, opacity: 0, duration: 0.6 }, 1.3);
+
+  // 내려가면 상영관 글과 빛이 먼저 물러나고, 종이 밴드(첫 화면)가 그 위로 덮여 올라온다.
+  // 플레이어의 조상(화면 틀)은 움직이지 않는다 — 작은 화면(fixed)이 틀을 기준으로 잡히면 사라지므로.
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    const st = { trigger: film, start: 'top top', end: 'bottom top', scrub: 0.6 };
+    gsap.to(q('.film__head'), { y: -70, opacity: 0.2, ease: 'none', scrollTrigger: { ...st, end: '55% top' } });
+    gsap.to(q('.film__ambient'), { opacity: 0.25, ease: 'none', scrollTrigger: st });
+    gsap.to(q('.film__chapters'), { y: -36, ease: 'none', scrollTrigger: st });
+  });
+  // 종이 밴드 위쪽의 금빛 괘선이 상영관을 벗어나는 동안 왼쪽부터 그어진다
+  const hero = document.querySelector('.film + .hero');
+  if (hero) gsap.fromTo(hero, { '--rule': 0 }, { '--rule': 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top bottom', end: 'top 45%', scrub: true } });
+}
+
+/** 첫 화면: 바탕화면 위에 실제 앱 창이 하나씩 내려앉는다(이제 상영관 아래에 있어서, 화면에 들어올 때 시작). */
 function heroIntro() {
   const desk = document.querySelector('[data-desk]');
   if (!desk) return;
   const q = (/** @type {string} */ s) => desk.querySelector(s);
-  const tl = gsap.timeline({ defaults: { ease: EASE_OUT } });
-  // 머리의 인라인 스크립트가 잠깐 숨겨 둔 첫 화면을, 시작 상태를 잡은 바로 다음에 풀어 준다(깜박임 없이)
-  requestAnimationFrame(() => document.documentElement.classList.remove('js-intro'));
+  const tl = gsap.timeline({ defaults: { ease: EASE_OUT }, scrollTrigger: { trigger: '.hero', start: 'top 72%', once: true } });
   tl.from('.hero__kicker, .hero__title, .hero__lead, .hero__actions, .hero__fine', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, 0)
     .from(desk, { y: 60, opacity: 0, rotateX: 8, transformPerspective: 1400, duration: 1.1 }, 0.15)
     .from(q('[data-layer="toolbar"]'), { y: -40, opacity: 0, duration: 0.7, ease: EASE_SPRING }, 0.7)
@@ -155,6 +197,7 @@ function taskCelebration() {
 
 export function initMotionEngine() {
   document.documentElement.classList.add('motion-ready');
+  filmScene();
   heroIntro();
   chapterHeads();
   reveals();

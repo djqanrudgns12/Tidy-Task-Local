@@ -9,10 +9,12 @@ import { initDemoStages } from './home/demo-stage.js';
 import { initStory } from './home/story.js';
 import { initThemeShow } from './home/theme-show.js';
 import { initPanels } from './home/panels.js';
+import { initFilm } from './home/film.js';
 
-// 1) 바로 필요한 것: 머리 막대, 최신 릴리스 연결, 실제 앱 체험 무대와 장면 조종
+// 1) 바로 필요한 것: 머리 막대, 최신 릴리스 연결, 맨 위 소개 영상, 실제 앱 체험 무대와 장면 조종
 initHeaderNav();
 initReleaseLinks();
+initFilm();
 initDemoStages();
 initStory();
 initThemeShow();

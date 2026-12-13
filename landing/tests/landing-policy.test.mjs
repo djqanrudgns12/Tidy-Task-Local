@@ -97,3 +97,18 @@ test('교실 도구 안내의 FAQ 구조화 데이터가 화면의 질문·답�
     assert.match(html, new RegExp(`<link rel="canonical" href="__SITE_URL__guides/${slug}/" />`), slug);
   }
 });
+
+test('맨 위 소개 영상은 재생 단추를 누르기 전에 YouTube에 연결하지 않는다', () => {
+  // 이 홈페이지는 "추적 없음"을 약속한다. 포스터는 자체 호스팅하고, 플레이어는 누른 뒤에만 넣는다.
+  const html = read('index.html');
+  assert.doesNotMatch(html, /<iframe/i, '첫 HTML에 iframe이 있으면 열자마자 YouTube에 연결됨');
+  assert.doesNotMatch(html, /ytimg\.com|youtube\.com\/(?:embed|iframe_api)/, 'YouTube 그림·플레이어를 첫 HTML에서 부름');
+  const poster = html.match(/class="film__poster" src="__BASE_PATH__(img\/film\/[^"]+)"/);
+  assert.ok(poster && fs.existsSync(path.join(landingRoot, 'public', poster[1])), '자체 호스팅 포스터 없음');
+  // 주석의 설명 문구가 아니라 실제 코드만 본다
+  const film = read('src/home/film.js').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(film, /https:\/\/www\.youtube-nocookie\.com/, '개인정보 보호 강화 모드 주소가 아님');
+  assert.doesNotMatch(film, /iframe_api|www\.youtube\.com/, 'youtube.com 스크립트를 부르면 그 쿠키가 실린 요청이 생김');
+  // 목차의 무대 이름도 앱과 같아야 한다(영상 설명의 옛 이름을 옮겨 적지 않기)
+  assert.match(html, /모둠 열차 · 북극 분열 · 엘리베이터/);
+});

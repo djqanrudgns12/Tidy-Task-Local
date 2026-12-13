@@ -42,6 +42,604 @@
   .chapter-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: var(--s8); }
 }
 
+/* ─────────────── 맨 위: 소개 영상 상영관 ─────────────── */
+/* 밤 밴드 위에 상영 화면 하나. 아래 종이 밴드(첫 화면)가 메모지처럼 그 위로 겹쳐 올라오며 섹션이 나뉜다.
+ * 중요: 재생 중 화면 밖으로 스크롤하면 플레이어가 오른쪽 아래 작은 화면(position: fixed)으로 따라온다.
+ *       그래서 플레이어의 조상(.film · .film__stage · .film__main · .film__screen)에는
+ *       transform · filter · container-type · contain · will-change를 두지 않는다 — 하나라도 있으면
+ *       fixed가 화면이 아니라 그 조상을 기준으로 잡혀 작은 화면이 사라진다. 기울이기는 재생 전에만 켠다. */
+.film {
+  --film-w: min(100% - var(--gutter) * 2, 1320px);
+  --screen-h: clamp(300px, calc(100svh - 340px), 640px);
+  /* 제목 · 화면+목차 · 아래 줄이 같은 시작선과 끝선을 쓰도록 폭을 한 번만 정한다(화면은 첫 화면 높이에 맞춤) */
+  --stage-w: min(var(--film-w), calc(var(--screen-h) * 16 / 9 + 22px + 320px));
+  --gx: 0px;
+  --gy: 0px;
+  padding: clamp(100px, 13vh, 136px) 0 calc(var(--s8) + 44px);
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(237, 210, 154, 0.1), transparent 70%),
+    var(--night);
+}
+.film__ambient { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* 영사기 빛: 위에서 화면으로 떨어지는 옅은 금빛 원뿔 */
+.film__ambient::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -12%;
+  width: 140%;
+  height: 92%;
+  translate: -50% 0;
+  background: conic-gradient(from 180deg at 50% 0%, transparent 162deg, rgba(237, 210, 154, 0.05) 172deg, rgba(237, 210, 154, 0.09) 180deg, rgba(237, 210, 154, 0.05) 188deg, transparent 198deg);
+}
+/* 화면 뒤 은은한 빛 — 마우스를 따라 천천히 움직인다(정밀 포인터에서만, 스크립트가 --gx · --gy를 씀) */
+.film__beam {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 1500px;
+  height: 960px;
+  translate: calc(-50% + var(--gx)) calc(-50% + var(--gy));
+  background: radial-gradient(closest-side, rgba(237, 210, 154, 0.17), rgba(201, 167, 122, 0.06) 55%, transparent 78%);
+  transition: translate 1.4s var(--ease-out);
+}
+/* 공식 아이콘의 메모지 괘선을 아주 옅게 */
+.film__rules {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(237, 210, 154, 0.04) 39px 40px);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(70% 60% at 50% 45%, #000 20%, transparent 80%);
+}
+
+.film__head {
+  position: relative;
+  width: var(--stage-w);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s2) var(--s6);
+}
+.film__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--gold-ink-night);
+}
+.film__kicker .t-mono { font-size: 0.92em; }
+.film__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-1);
+  box-shadow: 0 0 0 4px rgba(237, 210, 154, 0.16);
+}
+.film__kicker-sep { width: 1px; height: 12px; background: var(--night-line-strong); margin-inline: 4px; }
+.film__title {
+  margin: 0;
+  font-size: clamp(30px, 3.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--night-ink);
+}
+.film__lead {
+  margin: 0;
+  max-width: 28em;
+  justify-self: end;
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--night-ink-2);
+  text-wrap: pretty;
+}
+
+.film__stage {
+  position: relative;
+  width: var(--stage-w);
+  margin: var(--s4) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 22px;
+}
+.film__main { min-width: 0; }
+
+/* 상영 화면: 2중 베젤(바깥 링 = 안쪽 반경 + 여백) */
+.film__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  background: #05070b;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 0 0 9px #131822,
+    0 0 0 10px rgba(255, 255, 255, 0.07),
+    0 48px 96px -36px rgba(0, 0, 0, 0.85),
+    0 0 140px -30px rgba(237, 210, 154, 0.22);
+}
+/* 재생 전에만: 마우스 쪽으로 살짝 기운다(재생 뒤에는 변형이 없어야 작은 화면이 뜬다) */
+@media (hover: hover) and (pointer: fine) {
+  .film:not(.is-playing) .film__screen {
+    transform: perspective(1800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.6s var(--ease-out);
+  }
+}
+.film__player { position: absolute; inset: 0; border-radius: inherit; }
+.film__frame { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: #000; }
+.film__frame iframe { width: 100%; height: 100%; border: 0; }
+
+.film__facade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #05070b;
+  container-type: inline-size;
+}
+.film__poster { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.film__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 50% 62%, rgba(11, 14, 20, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(11, 14, 20, 0) 55%, rgba(11, 14, 20, 0.32));
+  opacity: 0.85;
+  transition: opacity 0.4s var(--ease-out);
+}
+/* 재생 단추: 포스터의 큰 제목 · 아래 칩 줄 · 앱 창 사이 빈자리(가로 47% · 세로 62%)에 놓는다 */
+.film__play {
+  --size: clamp(58px, 9cqw, 108px);
+  --pop: 1;
+  --hover: 1;
+  position: absolute;
+  left: 47%;
+  top: 62%;
+  width: var(--size);
+  height: var(--size);
+  translate: calc(-50% + var(--mx, 0px)) calc(-50% + var(--my, 0px));
+  scale: calc(var(--pop, 1) * var(--hover, 1));
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold-text);
+  background: radial-gradient(circle at 34% 28%, #fdf0d2 0%, var(--gold-1) 36%, var(--gold) 68%, var(--gold-3) 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 -2px 0 rgba(90, 60, 20, 0.2) inset,
+    0 22px 44px -14px rgba(60, 40, 10, 0.75),
+    0 0 0 calc(var(--size) * 0.1) rgba(237, 210, 154, 0.2);
+  transition: translate 0.45s var(--ease-out), scale 0.45s var(--ease-spring), box-shadow 0.4s var(--ease-out);
+}
+.film__play svg { width: 40%; height: 40%; fill: currentColor; translate: 7% 0; }
+/* 고리 물결은 세 번만(5초 넘게 되풀이되는 움직임을 만들지 않는다) */
+.film__play-ring {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 2px solid rgba(237, 210, 154, 0.6);
+  opacity: 0;
+  animation: film-ring 1.8s var(--ease-out) 2.2s 3;
+}
+@keyframes film-ring {
+  from { transform: scale(0.92); opacity: 0.9; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+/* 영상 길이: 포스터에서 비어 있는 오른쪽 아래 모서리 */
+.film__play-label {
+  --ly: 0px;
+  position: absolute;
+  right: 2.4%;
+  bottom: 4%;
+  translate: 0 var(--ly, 0px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(11, 14, 20, 0.74);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+.film__play-label .t-mono { color: var(--gold-1); font-size: 13px; }
+.film__chip {
+  position: absolute;
+  left: 2.2%;
+  top: 3%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--r-pill);
+  background: rgba(11, 14, 20, 0.66);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+.film__chip img { width: 24px; height: 24px; border-radius: 50%; }
+@container (max-width: 560px) {
+  .film__play-label, .film__chip { display: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .film__facade:hover .film__poster { transform: scale(1.025); }
+  .film__facade:hover .film__scrim { opacity: 1; }
+  .film__facade:hover .film__play { --hover: 1.08; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 -2px 0 rgba(90, 60, 20, 0.2) inset, 0 28px 54px -14px rgba(60, 40, 10, 0.85), 0 0 0 calc(var(--size) * 0.16) rgba(237, 210, 154, 0.24); }
+}
+.film__facade:active .film__play { --hover: 0.96; }
+.film__facade:focus-visible { outline-offset: 6px; border-radius: 20px; }
+
+/* 재생하면 포스터가 물러나고 YouTube 플레이어가 드러난다 */
+.film.is-playing .film__facade { opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease-out), visibility 0s 0.35s; }
+
+/* "화면 켜기" 연출의 빛줄(스크립트가 잠깐 켠다. 기본은 보이지 않음) */
+.film__power {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 4;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, #fff3d6 18%, #ffffff 50%, #fff3d6 82%, transparent);
+  box-shadow: 0 0 28px 8px rgba(237, 210, 154, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 끝나면 YouTube의 추천 영상 대신 다음 걸음을 보여 준다 */
+.film__end {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: var(--s3);
+  border-radius: inherit;
+  background: radial-gradient(70% 70% at 50% 40%, rgba(32, 36, 46, 0.94), rgba(11, 14, 20, 0.97));
+  text-align: center;
+}
+.film__end[hidden] { display: none; }
+.film__end-check { width: 56px; height: 56px; fill: none; stroke: var(--gold-1); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.film__end-check path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: film-draw 0.6s 0.15s var(--ease-in-out) forwards; }
+@keyframes film-draw { to { stroke-dashoffset: 0; } }
+.film__end-title { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -0.03em; color: var(--night-ink); }
+.film__end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.film__end .btn-gold { --btn-h: 52px; font-size: 17px; }
+.film__end-share { display: none; }
+html[data-client='handheld'] .film__end-dl, html[data-client='kakao'] .film__end-dl { display: none; }
+html[data-client='handheld'] .film__end-share, html[data-client='kakao'] .film__end-share { display: inline-flex; }
+
+/* 작은 화면(재생 중 스크롤로 상영관을 벗어났을 때) */
+.film__dockbar { display: none; }
+.film__parked { display: none; }
+.film.is-docked .film__screen { transform: none !important; }
+.film.is-docked .film__player {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  z-index: 95;
+  width: clamp(300px, 26vw, 420px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b0e14;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 28px 64px -18px rgba(0, 0, 0, 0.75), 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+}
+.film.is-docked .film__frame { position: relative; inset: auto; aspect-ratio: 16 / 9; border-radius: 0; }
+.film.is-docked .film__end { bottom: 44px; border-radius: 0; gap: 8px; }
+.film.is-docked .film__end-check { display: none; }
+.film.is-docked .film__end-title { font-size: 16px; }
+.film.is-docked .film__end-actions > :not([data-film-replay]) { display: none; }
+.film.is-docked .film__dockbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 6px 0 14px;
+  border-top: 1px solid var(--night-line);
+  color: var(--night-ink-2);
+  font-size: 13px;
+}
+.film__dockbar-now { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.film__dockbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--night-ink);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.film__dockbar-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.film__dockbar-btn--x { padding: 0; }
+.film.is-docked .film__parked {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: var(--night-ink-3);
+  font-size: 14px;
+  background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(237, 210, 154, 0.05) 27px 28px), #0c1017;
+}
+
+/* 장면 띠: 목차 길이만큼 나눈 진행 막대. 누른 곳부터 재생된다 */
+.film__timeline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  margin-top: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.film__seg {
+  position: relative;
+  flex: var(--w) 1 0%;
+  height: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  transition: height 0.25s var(--ease-out), background-color 0.25s;
+}
+.film__seg b {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold-3), var(--gold-1));
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.film__seg.is-current { background: rgba(255, 255, 255, 0.2); }
+.film__seg.is-hint { background: rgba(237, 210, 154, 0.34); }
+@media (hover: hover) and (pointer: fine) {
+  .film__timeline:hover .film__seg { height: 9px; }
+}
+.film__tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: var(--tip-x, 0px);
+  translate: -50% 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f4f4f6;
+  color: #1a1a1f;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, translate 0.25s var(--ease-out);
+}
+.film__timeline.is-hover .film__tip { opacity: 1; translate: -50% 0; }
+
+/* 장면 목차 */
+.film__chapters {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 24px;
+  background: rgba(21, 26, 36, 0.78);
+  box-shadow: 0 0 0 1px var(--night-line) inset, var(--lift-night);
+  /* 목차 높이가 화면 높이를 밀어 올리지 않게: 크기는 화면 쪽 열이 정하고 목차는 그 높이를 채운다 */
+  contain: size;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.film__chapters li { flex: 1 1 0; min-height: 50px; display: flex; }
+.film__ch {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--night-ink);
+  text-align: left;
+  overflow: hidden;
+  transition: background-color 0.25s;
+}
+.film__ch::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--gold-1);
+  transform: scaleY(0);
+  transition: transform 0.4s var(--ease-spring);
+}
+.film__ch-time { font-size: 13px; color: var(--gold-ink-night); opacity: 0.82; }
+.film__ch-text { display: grid; gap: 2px; min-width: 0; }
+.film__ch-text b { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.film__ch-text small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--night-ink-3); }
+.film__ch-meter {
+  position: absolute;
+  left: 12px;
+  right: 14px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-3), var(--gold-1));
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.film__ch:hover, .film__ch:focus-visible { background: rgba(255, 255, 255, 0.05); }
+.film__ch:hover .film__ch-time { opacity: 1; }
+.film__ch.is-current { background: rgba(237, 210, 154, 0.1); }
+.film__ch.is-current::before { transform: scaleY(1); }
+.film__ch.is-current .film__ch-time { opacity: 1; }
+.film__ch.is-current .film__ch-meter { opacity: 1; }
+.film__ch.is-done .film__ch-meter { opacity: 0.28; }
+.film__ch:focus-visible { outline-offset: -2px; border-radius: 16px; }
+
+/* 아래: 이어지는 장으로 건너가는 다리 + 재생 안내 */
+.film__foot {
+  position: relative;
+  width: var(--stage-w);
+  margin: var(--s4) auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.film__bridge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 16px 6px 18px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 0 0 1px var(--night-line-strong) inset;
+  color: var(--night-ink-2);
+  font-size: var(--fs-small);
+  text-decoration: none;
+  transition: box-shadow 0.25s, background-color 0.25s;
+}
+.film__bridge:hover { background: rgba(255, 255, 255, 0.07); box-shadow: 0 0 0 1px rgba(237, 210, 154, 0.45) inset; }
+.film__bridge-go {
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(237, 210, 154, 0.14);
+  color: var(--gold-1);
+  font-weight: 600;
+}
+.film__bridge-go.is-swap { animation: film-swap 0.5s var(--ease-out); }
+@keyframes film-swap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.film__bridge .ico { color: var(--gold-1); transition: transform 0.35s var(--ease-spring); }
+.film__bridge:hover .ico { transform: translateY(3px); }
+/* 자물쇠 아이콘은 첫 줄 옆에 붙이고, 글과 "YouTube에서 보기"는 같은 시작선에서 줄바꿈되게 */
+.film__fine {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 10px;
+  margin: 0;
+  max-width: 44em;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--night-ink-3);
+}
+.film__fine > .ico { margin-top: 3px; color: var(--night-ink-3); }
+.film__links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.film__fine a { display: inline-flex; align-items: center; gap: 6px; color: var(--night-ink-2); text-underline-offset: 3px; }
+
+/* 첫 화면(종이 밴드)이 상영관 위로 메모지처럼 겹쳐 올라온다 — 두 섹션의 경계가 분명하게 */
+.film + .hero {
+  z-index: 1;
+  margin-top: -40px;
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 -24px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.film + .hero::before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-3) 20%, var(--gold-3) 80%, transparent);
+  opacity: 0.7;
+  transform: scaleX(var(--rule, 1));
+}
+
+/* 태블릿: 화면을 넓게, 목차는 두 줄 격자 */
+@media (max-width: 1099px) {
+  .film { --stage-w: var(--film-w); }
+  .film__head { grid-template-columns: 1fr; }
+  .film__lead { justify-self: start; }
+  .film__stage { grid-template-columns: minmax(0, 1fr); }
+  .film__chapters {
+    contain: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .film__chapters li { min-height: 60px; }
+}
+/* 휴대폰: 목차는 옆으로 넘기는 카드 */
+@media (max-width: 819px) {
+  .film { padding: 92px 0 calc(var(--s8) + 32px); }
+  .film__title { font-size: clamp(27px, 7.4vw, 34px); }
+  .film__screen {
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 0 6px #131822, 0 0 0 7px rgba(255, 255, 255, 0.07), 0 30px 60px -28px rgba(0, 0, 0, 0.85);
+  }
+  .film__timeline { margin-top: 18px; }
+  .film__chapters {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 72%);
+    gap: 8px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 6px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .film__chapters::-webkit-scrollbar { display: none; }
+  .film__chapters li { scroll-snap-align: start; }
+  .film__ch { background: var(--night-raised); box-shadow: 0 0 0 1px var(--night-line) inset; }
+  .film__foot { flex-direction: column; align-items: stretch; }
+  /* 휴대폰: 안내 글 / 이어지는 장 이름을 두 줄로, 화살표는 오른쪽 가운데 */
+  .film__bridge {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 14px 18px;
+    border-radius: 18px;
+  }
+  .film__bridge-go { justify-self: start; }
+  .film__bridge .ico { grid-column: 2; grid-row: 1 / span 2; }
+  .film + .hero { margin-top: -28px; border-radius: 28px 28px 0 0; }
+  .film + .hero::before { left: 28px; right: 28px; }
+}
+
 /* ─────────────── 첫 화면 ─────────────── */
 .hero {
   padding-top: 112px;
@@ -1132,8 +1730,8 @@ html[data-client='handheld'] .hero__share, html[data-client='kakao'] .hero__shar
 .band--night.chapter::before { opacity: 0.35; }
 
 /* ─────────────── 스크립트와 맞물리는 상태 ─────────────── */
-/* 첫 화면 등장 연출 직전의 잠깐 숨김(머리 인라인 스크립트가 켜고, 연출 시작 또는 2.5초 뒤 꺼짐) */
-.js-intro .hero__copy > *, .js-intro .desk { opacity: 0; }
+/* 맨 위 상영관 "화면 켜기" 연출 직전의 잠깐 숨김(머리 인라인 스크립트가 켜고, 연출 시작 또는 2.5초 뒤 꺼짐) */
+.js-intro .film__head > *, .js-intro .film__screen, .js-intro .film__timeline, .js-intro .film__chapters, .js-intro .film__foot { opacity: 0; }
 
 /* 실제 화면 넘김 밑줄: 다음 장까지 남은 시간만큼 채워진다 */
 .shot-reel__dots button::after { transition: transform var(--tick-dur, 0ms) linear; }
@@ -1177,131 +1775,4 @@ html[data-client='handheld'] .hero__share, html[data-client='kakao'] .hero__shar
   height: 12px;
   border-radius: 2px;
   pointer-events: none;
-}
-
-/* ─────────────── 첫 화면 공식 소개 영상 모달 ─────────────── */
-.film-modal {
-  width: min(960px, calc(100vw - 24px));
-  max-height: calc(100dvh - 32px);
-  padding: 0;
-  border: 1px solid var(--night-line);
-  border-radius: var(--r-panel);
-  background: var(--night);
-  color: var(--night-ink);
-  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.72);
-  overflow: hidden;
-}
-.film-modal::backdrop {
-  background: rgba(15, 17, 23, 0.78);
-  backdrop-filter: blur(8px);
-}
-.film-modal__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--night-line);
-}
-.film-modal__title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.film-modal__title span {
-  font-size: 13px;
-  color: var(--gold-1);
-}
-.film-modal__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.film-modal__tabs {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: var(--r-pill);
-  background: var(--night-raised);
-  border: 1px solid var(--night-line);
-}
-.film-modal__tabs button {
-  padding: 6px 12px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--night-ink-2);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.film-modal__tabs button[aria-selected='true'] {
-  background: var(--gold-1);
-  color: var(--gold-text);
-}
-.film-modal__ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--night-line);
-  color: var(--night-ink-2);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.film-modal__ext:hover { color: var(--night-ink); border-color: rgba(237, 210, 154, 0.45); }
-.film-modal__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--night-line);
-  border-radius: 50%;
-  background: var(--night-raised);
-  color: var(--night-ink);
-  cursor: pointer;
-}
-.film-modal__close:hover { border-color: rgba(237, 210, 154, 0.45); }
-.film-modal__stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #0b0d12;
-}
-.film-modal__media {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-.film-modal__chapters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 18px;
-  border-top: 1px solid var(--night-line);
-  background: var(--night-raised);
-}
-.film-modal__chapters button {
-  padding: 6px 11px;
-  border: 1px solid var(--night-line);
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--night-ink-2);
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.film-modal__chapters button:hover {
-  color: var(--night-ink);
-  border-color: rgba(237, 210, 154, 0.45);
 }

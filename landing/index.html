@@ -6,14 +6,14 @@
   <title>Tidy Task — 무료 바탕화면 할 일 메모 · D-Day 위젯 · 교실 수업 도구 (Windows)</title>
   <meta name="description" content="윈도우 바탕화면에 붙여 두는 무료 할 일 메모(투두리스트)와 D-Day 위젯, 수업 타이머 · 발표자 뽑기 · 모둠 뽑기 · 자리 바꾸기 · 학급 투표 같은 교실 도구 __TOOL_COUNT__가지. 회원가입 · 광고 없이 기록은 선생님 PC에만 남습니다." />
   <link rel="alternate" type="application/rss+xml" title="Tidy Task 사용 안내" href="__SITE_URL__feed.xml" />
-  <meta name="theme-color" content="#fbf8f1" />
+  <meta name="theme-color" content="#0b0e14" />
   <link rel="canonical" href="__SITE_URL__" />
   <link rel="icon" href="__BASE_PATH__favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="__BASE_PATH__favicon-32.png" />
   <link rel="apple-touch-icon" href="__BASE_PATH__apple-touch-icon.png" />
   <link rel="manifest" href="__BASE_PATH__manifest.webmanifest" />
-  <link rel="preload" as="image" href="__BASE_PATH__img/desk/memo.webp" fetchpriority="high" />
-  <!-- 첫 화면 등장 연출이 시작 상태를 잡기 전에 완성된 화면이 한 번 비치지 않도록 잠깐 숨긴다.
+  <link rel="preload" as="image" href="__BASE_PATH__img/film/poster-1280.webp" imagesrcset="__BASE_PATH__img/film/poster-640.webp 640w, __BASE_PATH__img/film/poster-1280.webp 1280w" imagesizes="(min-width: 1100px) 860px, 100vw" fetchpriority="high" />
+  <!-- 맨 위 상영관(소개 영상)의 "화면 켜기" 연출이 시작 상태를 잡기 전에 완성된 화면이 한 번 비치지 않도록 잠깐 숨긴다.
        연출 스크립트가 늦거나 실패해도 2.5초 뒤에는 반드시 보인다. -->
   <script>document.documentElement.classList.add('js-intro');setTimeout(function(){document.documentElement.classList.remove('js-intro')},2500);</script>
 
@@ -95,7 +95,7 @@
 
   <a href="#main-content" class="skip-link">본문으로 바로 가기</a>
 
-  <header class="site-head" data-nav data-nav-tone="paper">
+  <header class="site-head" data-nav data-nav-tone="night">
     <div class="site-head__bar">
       <a class="brand" href="__BASE_PATH__" aria-label="Tidy Task 처음으로">
         <img src="__BASE_PATH__img/icon-64.png" srcset="__BASE_PATH__img/icon-64.png 2x, __BASE_PATH__img/icon-128.png 3x" width="30" height="30" alt="" />
@@ -134,6 +134,87 @@
 
   <main id="main-content">
 
+    <!-- ═══ 맨 위: 소개 영상 상영관 — 화면이 켜지고, 장면 목차를 눌러 원하는 곳부터 본다 ═══
+         재생 단추를 누르기 전에는 YouTube에 아무것도 요청하지 않는다(포스터는 자체 호스팅). -->
+    <section id="film" class="film band band--night" data-band-tone="night" data-film data-film-id="hnhz12NE7Rw" data-film-duration="108" aria-labelledby="film-title">
+      <div class="film__ambient" aria-hidden="true"><i class="film__beam"></i><i class="film__rules"></i></div>
+
+      <header class="film__head">
+        <div class="film__head-main">
+          <p class="film__kicker"><span class="film__dot" aria-hidden="true"></span>소개 영상 <span class="t-mono">1:48</span><span class="film__kicker-sep" aria-hidden="true"></span>찰떡쌤 채널</p>
+          <h2 class="film__title" id="film-title">메모장 따로, 타이머 따로,<br />뽑기 사이트 따로였다면.</h2>
+        </div>
+        <p class="film__lead">할 일 관리부터 교실 도구 __TOOL_COUNT__가지까지, 바탕화면 하나에서 이어지는 하루를 먼저 영상으로 보세요. 장면 목차를 누르면 그 부분부터 바로 재생됩니다.</p>
+      </header>
+
+      <div class="film__stage">
+        <div class="film__main">
+          <div class="film__screen" data-film-screen>
+            <div class="film__player" data-film-player>
+              <div class="film__frame" data-film-frame></div>
+              <button type="button" class="film__facade" data-film-play aria-label="소개 영상 재생: 할 일부터 학급 툴킷까지? 올인원 Tidy Task (1분 48초)">
+                <img class="film__poster" src="__BASE_PATH__img/film/poster-1280.webp" srcset="__BASE_PATH__img/film/poster-640.webp 640w, __BASE_PATH__img/film/poster-1280.webp 1280w" sizes="(min-width: 1100px) 860px, 100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async" />
+                <span class="film__scrim" aria-hidden="true"></span>
+                <span class="film__play" aria-hidden="true">
+                  <span class="film__play-ring"></span>
+                  <svg viewBox="0 0 24 24"><path d="M9 6.2v11.6c0 .75.82 1.2 1.45.8l9.05-5.8a.95.95 0 0 0 0-1.6L10.45 5.4C9.82 5 9 5.45 9 6.2z"/></svg>
+                </span>
+                <span class="film__play-label" aria-hidden="true">영상 재생 <span class="t-mono">1:48</span></span>
+                <span class="film__chip" aria-hidden="true"><img src="__BASE_PATH__img/chaltteok.webp" width="24" height="24" alt="" loading="lazy" />찰떡쌤</span>
+              </button>
+              <div class="film__end" data-film-end hidden>
+                <svg class="film__end-check" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33l12 12 24-26"/></svg>
+                <p class="film__end-title">이제 직접 만져 볼 차례예요.</p>
+                <div class="film__end-actions">
+                  <a class="btn-gold film__end-dl" href="__REL_URL__" data-dl="exe">
+                    <span class="btn-gold__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <span>Windows용 무료 받기</span>
+                  </a>
+                  <button type="button" class="btn-quiet film__end-share" data-share-link><svg class="ico ico--sm" aria-hidden="true"><use href="#i-send"/></svg>PC로 주소 보내기</button>
+                  <a class="btn-quiet" href="#desk-live" data-film-try><svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>브라우저에서 체험</a>
+                  <button type="button" class="btn-quiet" data-film-replay><svg class="ico ico--sm" aria-hidden="true"><use href="#i-refresh"/></svg>다시 보기</button>
+                </div>
+              </div>
+              <div class="film__dockbar" data-film-dockbar>
+                <span class="film__dockbar-now" data-film-now aria-live="polite">소개 영상</span>
+                <button type="button" class="film__dockbar-btn" data-film-return>영상 자리로</button>
+                <button type="button" class="film__dockbar-btn film__dockbar-btn--x" data-film-close aria-label="작은 화면 닫고 멈추기"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div class="film__parked" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
+              <span>오른쪽 아래 작은 화면에서 이어 보는 중</span>
+            </div>
+            <i class="film__power" aria-hidden="true"></i>
+          </div>
+          <div class="film__timeline" data-film-timeline aria-hidden="true">
+            <i class="film__seg" style="--w:10" data-t="0" data-label="0:00 인트로"><b></b></i><i class="film__seg" style="--w:24" data-t="10" data-label="0:10 할 일과 마감"><b></b></i><i class="film__seg" style="--w:11" data-t="34" data-label="0:34 내 취향대로"><b></b></i><i class="film__seg" style="--w:15" data-t="45" data-label="0:45 올인원 툴킷"><b></b></i><i class="film__seg" style="--w:12" data-t="60" data-label="1:00 모둠원 뽑기"><b></b></i><i class="film__seg" style="--w:11" data-t="72" data-label="1:12 인형 뽑기와 투표"><b></b></i><i class="film__seg" style="--w:11" data-t="83" data-label="1:23 자리와 알림장"><b></b></i><i class="film__seg" style="--w:14" data-t="94" data-label="1:34 마무리"><b></b></i>
+            <span class="film__tip t-mono" data-film-tip></span>
+          </div>
+        </div>
+
+        <ol class="film__chapters" data-film-chapters aria-label="영상 장면 목차">
+            <li><button type="button" class="film__ch" data-t="0" data-go="#desk" data-go-label="01 내 책상부터 둘러보기"><span class="film__ch-time t-mono">0:00</span><span class="film__ch-text"><b>인트로</b><small>직장인부터 선생님까지</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="10" data-go="#desk-live" data-go-label="메모 창에 직접 써 보기"><span class="film__ch-time t-mono">0:10</span><span class="film__ch-text"><b>할 일과 마감</b><small>마감 5단계 색 · 되돌리기 · 보관 · D-Day</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="34" data-go="#taste" data-go-label="테마를 직접 바꿔 보기"><span class="film__ch-time t-mono">0:34</span><span class="film__ch-text"><b>내 취향대로</b><small>테마 __THEME_COUNT__가지 · 글꼴 __FONT_COUNT__가지</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="45" data-go="#cls-time" data-go-label="타이머를 직접 돌려 보기"><span class="film__ch-time t-mono">0:45</span><span class="film__ch-text"><b>올인원 툴킷</b><small>타이머 · 주사위 · 온도계 · 점수판</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="60" data-go="#cls-pick" data-go-label="뽑기 무대를 직접 열어 보기"><span class="film__ch-time t-mono">1:00</span><span class="film__ch-text"><b>모둠원 뽑기</b><small>모둠 열차 · 북극 분열 · 엘리베이터</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="72" data-go="#cls-cheer" data-go-label="학급 투표를 직접 해 보기"><span class="film__ch-time t-mono">1:12</span><span class="film__ch-text"><b>인형 뽑기와 투표</b><small>키보드 비밀 투표 · 개표 방송</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="83" data-go="#cls-board" data-go-label="알림장을 직접 띄워 보기"><span class="film__ch-time t-mono">1:23</span><span class="film__ch-text"><b>자리와 알림장</b><small>자리 바꾸기 · 알림장 크게 · 오늘 급식</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+            <li><button type="button" class="film__ch" data-t="94" data-go="#install" data-go-label="설치 안내 보기"><span class="film__ch-time t-mono">1:34</span><span class="film__ch-text"><b>마무리</b><small>내려받고 바로 시작하기</small></span><i class="film__ch-meter" aria-hidden="true"></i></button></li>
+        </ol>
+      </div>
+
+      <div class="film__foot">
+        <a class="film__bridge" href="#desk" data-film-bridge>
+          <span class="film__bridge-k">영상에서 본 기능, 아래에서 직접</span>
+          <span class="film__bridge-go" data-film-bridge-label>01 내 책상부터 둘러보기</span>
+          <svg class="ico ico--sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+        </a>
+        <p class="film__fine"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-lock"/></svg><span>재생 단추를 누르기 전에는 YouTube에 연결하지 않습니다. 재생하면 YouTube 개인정보 보호 강화 모드로 불러옵니다.</span><span class="film__links"><a href="https://www.youtube.com/watch?v=hnhz12NE7Rw" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-yt"/></svg>YouTube에서 보기</a><a href="https://youtube.com/shorts/Axw-kpTsEp4" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-yt"/></svg>세로 쇼츠 <span class="t-mono">0:47</span></a></span></p>
+      </div>
+    </section>
+
     <!-- ═══ 첫 화면: 실제 앱 화면이 바탕화면에 하나씩 내려앉는다 ═══ -->
     <section id="top" class="hero band band--paper" data-band-tone="paper" data-hero>
       <div class="hero__pin" data-hero-pin>
@@ -147,7 +228,6 @@
               <span class="btn-gold__text">Windows용 무료 받기<span class="btn-gold__meta"><span data-rel-version>__REL_TAG__</span> · <span data-rel-size>__REL_SIZE__</span></span></span>
             </a>
             <button type="button" class="btn-quiet hero__share" data-share-link><svg class="ico ico--sm" aria-hidden="true"><use href="#i-send"/></svg>PC로 주소 보내기</button>
-            <button type="button" class="btn-quiet hero__film" data-film-open><svg class="ico ico--sm" aria-hidden="true"><use href="#i-play"/></svg>소개 영상 (1:48)</button>
             <a class="link-arrow" href="#desk-live">브라우저에서 바로 만져 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
           </div>
           <p class="hero__fine">설치 파일은 공식 GitHub 릴리스에서 내려받습니다 · <a href="#install">처음 설치할 때 뜨는 경고 창 안내</a></p>
@@ -158,7 +238,7 @@
             <div class="desk__wall" aria-hidden="true"></div>
             <img class="desk__toolbar" data-layer="toolbar" src="__BASE_PATH__img/desk/toolbar.webp" width="820" height="76" alt="" />
             <figure class="desk__win desk__memo" data-layer="memo">
-              <img src="__BASE_PATH__img/desk/memo.webp" width="340" height="560" alt="" fetchpriority="high" />
+              <img src="__BASE_PATH__img/desk/memo.webp" width="340" height="560" alt="" />
               <svg class="desk__check" viewBox="0 0 20 20" aria-hidden="true" data-desk-check><path d="M4.5 10.4l3.6 3.6 7.4-7.6"/></svg>
             </figure>
             <figure class="desk__win desk__timer" data-layer="timer"><img src="__BASE_PATH__img/desk/timer.webp" width="760" height="520" alt="" loading="eager" /></figure>
@@ -548,30 +628,6 @@
       </div>
     </section>
   </main>
-
-  <dialog class="film-modal" data-film-modal aria-labelledby="film-modal-title">
-    <div class="film-modal__bar">
-      <h2 class="film-modal__title" id="film-modal-title">Tidy Task 공식 소개 영상 <span class="t-mono">1:48</span></h2>
-      <div class="film-modal__controls">
-        <div class="film-modal__tabs" role="tablist" aria-label="영상 재생 방식">
-          <button type="button" role="tab" aria-selected="true" data-film-mode="local">바로 재생</button>
-          <button type="button" role="tab" aria-selected="false" data-film-mode="yt" data-yt="hnhz12NE7Rw">YouTube 1440p</button>
-        </div>
-        <a class="film-modal__ext" href="https://youtube.com/shorts/Axw-kpTsEp4" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-yt"/></svg>Shorts (0:47)</a>
-        <button type="button" class="film-modal__close" data-film-close aria-label="소개 영상 닫기"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </div>
-    </div>
-    <div class="film-modal__stage" data-film-stage data-src="__BASE_PATH__video/tidy-task-showcase-web.mp4" data-poster="__BASE_PATH__img/film-poster.webp" data-yt="hnhz12NE7Rw"></div>
-    <div class="film-modal__chapters" aria-label="영상 챕터 이동">
-      <button type="button" data-film-seek="0">0:00 인트로 · 직장인부터 선생님까지</button>
-      <button type="button" data-film-seek="10">0:10 할 일 · 5색 마감 · D-Day</button>
-      <button type="button" data-film-seek="34">0:34 꾸미기 · 테마 __THEME_COUNT__가지 · 글꼴 __FONT_COUNT__가지</button>
-      <button type="button" data-film-seek="45">0:45 타이머 · 주사위 · 온도계 · 점수판</button>
-      <button type="button" data-film-seek="60">1:00 모둠 열차 · 북극 분열 · 엘리베이터</button>
-      <button type="button" data-film-seek="72">1:12 인형 뽑기 · 비밀 투표 · 개표</button>
-      <button type="button" data-film-seek="83">1:23 자리 배치 · 알림장 · 급식</button>
-    </div>
-  </dialog>
 
   <!--PARTIAL:site-foot-->
 
