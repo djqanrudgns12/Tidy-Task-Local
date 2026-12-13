@@ -37,6 +37,8 @@ jobs:
       - run: npm --prefix landing run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 홈페이지 방문 통계용 공개 Project token(PostHog 615314, 앱과 같은 공개 수집 값). 저장소 변수가 없으면 통계를 보내지 않는다.
+          VITE_TIDY_SITE_STATS_TOKEN: ${{ vars.TIDY_POSTHOG_PROJECT_TOKEN }}
       - run: npm --prefix landing test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

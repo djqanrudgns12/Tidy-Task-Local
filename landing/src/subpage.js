@@ -4,9 +4,12 @@ import './styles/base.css';
 import './styles/subpage.css';
 import { initHeaderNav } from './boot/header-nav.js';
 import { initReleaseLinks } from './boot/release-links.js';
+import { initSiteStats } from './boot/site-stats.js';
 
 initHeaderNav();
 initReleaseLinks();
+// 방문 통계(익명): 실패해도 페이지 동작에 영향을 주지 않는다
+try { initSiteStats(); } catch { /* 무시 */ }
 
 // 머리 막대에서 지금 보고 있는 페이지를 표시한다
 const here = location.pathname.replace(/\/+$/, '/');

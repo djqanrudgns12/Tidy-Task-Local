@@ -224,3 +224,13 @@ cargo test --manifest-path src-tauri/Cargo.toml --lib analytics::tests::live_pos
 - 점검 환경에는 `src-tauri/.env`와 PostHog 환경변수 설정이 없어 실제 PostHog 프로젝트 수신은 확인하지 않음. 설치 파일 재빌드·배포는 수행하지 않음.
 
 공식 참고: [Capture API](https://posthog.com/docs/api/capture) · [Trends](https://posthog.com/docs/product-analytics/trends/overview) · [익명 이벤트](https://posthog.com/docs/data/anonymous-vs-identified-events) · [Retention](https://posthog.com/docs/product-analytics/retention)
+
+## 공식 홈페이지 방문 통계 (2026-12-21 시행)
+
+- 코드: `landing/src/boot/site-stats.js`(홈 `src/main.js`·하위 페이지 `src/subpage.js`에서 실행). 시험: `landing/tests/site-stats.test.mjs`.
+- 이벤트: `site_pageview`(`path`·`referrer_host`·`utm_source`·`utm_medium`·`utm_campaign`·`device`), `site_download_click`(`path`·`target`(`win-exe`·`releases`·`win-store`)·`placement`·`release`·`device`). 슉쇽 홈페이지와 같은 계약이며, 집계는 Calentask `Tidy task 통계 → 홈페이지 유입`.
+- 전송: 앱과 같은 운영 프로젝트(615314)의 `https://us.i.posthog.com/batch/`에 공개 Project token으로 `sendBeacon`(text/plain). `environment=production`, `$ip=0.0.0.0`, `$geoip_disable`, `$process_person_profile=false`.
+- 식별: 쿠키·localStorage 없음. 탭마다 새로 만드는 `sessionStorage` 임시 ID(`site-` + 20자)가 `distinct_id`. 로봇·자동화 브라우저·DNT·GPC는 보내지 않는다. 공식 주소(`djqanrudgns12.github.io`) 밖(로컬 미리보기 등)에서도 보내지 않는다.
+- 토큰: GitHub 저장소 변수 `TIDY_POSTHOG_PROJECT_TOKEN`(Actions → Variables, 앱 `.env`의 `POSTHOG_PROJECT_TOKEN`과 같은 공개 값)을 `pages-deploy.yml`이 `VITE_TIDY_SITE_STATS_TOKEN`으로 넘긴다. 변수가 없으면 통계 없이 정상 배포된다. 개인 API 키는 넣지 않는다.
+- 시행일 잠금: `COLLECT_FROM`(2026-12-21 0시 KST) 전에는 보내지 않는다. 처리방침 시행일과 같아야 하며 `site-stats.test.mjs`가 확인한다. 수집 항목을 바꾸면 처리방침 제2·16조와 시행일을 함께 고친다(제17조 ②: 7일 전 고지).
+- 실제 수신 확인: 시행 후 홈페이지를 한 번 열고 PostHog Activity에서 `site_pageview`의 `distinct_id`가 `site-…`, `$ip`가 `0.0.0.0`, `environment=production`인지 본다.
