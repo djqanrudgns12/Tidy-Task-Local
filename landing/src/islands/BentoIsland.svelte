@@ -199,10 +199,10 @@
         {/each}
       </div>
       <div class="dock-toggles">
-        <button type="button" onclick={() => { tkDark = !tkDark; }}>{tkDark ? '☀ 라이트' : '🌙 다크'}</button>
+        <button type="button" onclick={() => { tkDark = !tkDark; }}>{tkDark ? '라이트 모드' : '다크 모드'}</button>
         <button type="button" onclick={() => { dockVertical = !dockVertical; }}>{dockVertical ? '가로 독' : '세로 독'}</button>
         <button type="button" onclick={() => { dockCollapsed = !dockCollapsed; }}>{dockCollapsed ? '독 펼치기' : '독 접기'}</button>
-        <button type="button" aria-pressed={soundOn} onclick={() => { soundOn = !soundOn; }}>{soundOn ? '🔊' : '🔇'}</button>
+        <button type="button" aria-pressed={soundOn} onclick={() => { soundOn = !soundOn; }}>{soundOn ? '효과음 ON' : '음소거'}</button>
       </div>
     </div>
 
@@ -334,7 +334,7 @@
           {#if diceMatch}
             <span class="dice-badge t-playful">{MATCH_LABELS[diceMatch]}</span>
           {/if}
-          <button type="button" class="btn-primary" onclick={rollDice}>🎲 던지기</button>
+          <button type="button" class="btn-primary" onclick={rollDice}>주사위 던지기</button>
         </div>
       </div>
     </article>

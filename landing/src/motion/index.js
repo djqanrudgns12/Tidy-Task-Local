@@ -12,13 +12,13 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 const FLAP_STEPS = [
   { word: '메모', font: "'Flap-Paperlogy', sans-serif", label: '페이퍼로지' },
-  { word: '수업', font: "'Flap-BMJUA', sans-serif", label: '배달의민족 주아' },
-  { word: '교실', font: "'Flap-Dongdong', sans-serif", label: 'Cafe24 동동' },
   { word: '타이머', font: "'Flap-BMDOHYEON', sans-serif", label: '배달의민족 도현' },
-  { word: '뽑기', font: "'Flap-Ssukssuk', sans-serif", label: 'Cafe24 쑥쑥' },
+  { word: 'D-Day', font: "'Flap-BMJUA', sans-serif", label: '배달의민족 주아' },
+  { word: '뽑기', font: "'Flap-Dongdong', sans-serif", label: 'Cafe24 동동' },
   { word: '투표', font: "'Flap-Elice', sans-serif", label: '엘리스 DX 널리' },
   { word: '자리', font: "'Flap-BMYEONSUNG', sans-serif", label: '배달의민족 연성' },
   { word: '알림장', font: "'Flap-RIDI', serif", label: '리디바탕' },
+  { word: '수업', font: "'Flap-Ssukssuk', sans-serif", label: 'Cafe24 쑥쑥' },
   { word: '급식', font: "'Flap-BMEULJIRO', sans-serif", label: '배달의민족 을지로' },
   { word: '하루', font: "'Flap-Danjunghae', serif", label: 'Cafe24 단정해' },
   { word: '책상', font: "'Flap-Eulyoo', serif", label: '을유1945' },
@@ -308,7 +308,7 @@ export function initMotionEngine() {
     countEls.forEach((el) => countIO.observe(el));
   }
 
-  // ── 6. 포인터 스포트라이트 (--mx, --my) ────────────────────
+  // ── 6. 포인터 스포트라이트 (--mx, --my) & 히어로 3D 마이크로 틸트 ─
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (finePointer) {
     document.querySelectorAll('[data-spot]').forEach((card) => {
@@ -318,7 +318,45 @@ export function initMotionEngine() {
         card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
       }, { passive: true });
     });
+
+    const tiltBox = document.querySelector('[data-hero-mask]');
+    if (tiltBox) {
+      let tiltRaf = 0;
+      tiltBox.addEventListener('pointermove', (e) => {
+        if (isReduced()) return;
+        const r = tiltBox.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        if (tiltRaf) cancelAnimationFrame(tiltRaf);
+        tiltRaf = requestAnimationFrame(() => {
+          tiltBox.style.setProperty('--gx', `${Math.round((nx + 0.5) * 100)}%`);
+          tiltBox.style.setProperty('--gy', `${Math.round((ny + 0.5) * 100)}%`);
+          tiltBox.style.transform = `rotateX(${(-ny * 3.4).toFixed(2)}deg) rotateY(${(nx * 4.2).toFixed(2)}deg)`;
+        });
+      }, { passive: true });
+      tiltBox.addEventListener('pointerleave', () => {
+        tiltBox.style.transform = '';
+      });
+    }
   }
+
+  // 직군별 추천 페르소나 인터랙티브 필터 (Act 06)
+  const roleBtns = [...document.querySelectorAll('[data-role-filter]')];
+  const roleCards = [...document.querySelectorAll('[data-role-card]')];
+  roleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-role-filter') || 'all';
+      roleBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      roleCards.forEach((card) => {
+        const hit = target !== 'all' && card.getAttribute('data-role-card') === target;
+        card.classList.toggle('is-highlight', hit);
+      });
+    });
+  });
 
   // ── 7. 마키 일시정지 버튼 (WCAG 2.2.2) ─────────────────────
   document.querySelectorAll('[data-marquee-toggle]').forEach((btn) => {

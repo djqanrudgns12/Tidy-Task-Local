@@ -105,8 +105,8 @@
       <div class="ctrl-head">
         <strong class="ctrl-title">15종 테마 × 라이트·다크 (30조합)</strong>
         <div class="mode-pills">
-          <button type="button" class:is-on={!darkMode} onclick={(e) => pickTheme(themeId, false, e)}>☀ 라이트</button>
-          <button type="button" class:is-on={darkMode} onclick={(e) => pickTheme(themeId, true, e)}>🌙 다크</button>
+          <button type="button" class:is-on={!darkMode} onclick={(e) => pickTheme(themeId, false, e)}>라이트</button>
+          <button type="button" class:is-on={darkMode} onclick={(e) => pickTheme(themeId, true, e)}>다크</button>
         </div>
       </div>
 
@@ -229,10 +229,10 @@
     <div class="mock-app" class:is-classic={headerStyle === 'classic'}>
       <div class="mock-bar">
         <div class="mock-title">
-          <span>📌</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
           <strong>Tidy Task</strong>
           {#if headerStyle === 'classic'}
-            <span class="mock-classic-icons">📄 🗂️ 🗑️ ❓</span>
+            <span class="mock-classic-icons">새 노트 · 보관 · 휴지통 · 도움말</span>
           {/if}
         </div>
         <div class="mock-pills">

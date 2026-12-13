@@ -242,9 +242,9 @@
   <div class="memo-win" aria-label="Tidy Task 할 일 메모 인터랙티브 체험판">
     <div class="memo-head">
       <div class="memo-brand">
-        <span class="memo-pin" aria-hidden="true">📌</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
         <strong>Tidy Task</strong>
-        <span class="memo-tag t-playful">실제 규칙 라이브</span>
+        <span class="memo-tag t-playful">실제 엔진 라이브</span>
       </div>
       <div class="memo-head-actions">
         <button
@@ -299,7 +299,7 @@
               aria-expanded={archiveMenuOpen}
               onclick={() => { archiveMenuOpen = !archiveMenuOpen; playSfx('ui-tap', soundOn, 0.25); }}
             >
-              📦 아카이브
+              아카이브
             </button>
             {#if archiveMenuOpen && selectedIds.size > 0}
               <div
@@ -331,7 +331,7 @@
               </div>
             {/if}
           </div>
-          <button type="button" class="bulk-btn" disabled={selectedIds.size === 0} onclick={runBulkDday}>🚩 D-Day</button>
+          <button type="button" class="bulk-btn" disabled={selectedIds.size === 0} onclick={runBulkDday}>D-Day 고정</button>
           <button type="button" class="bulk-btn" onclick={clearSelection}>취소</button>
         </div>
       </div>

@@ -262,19 +262,19 @@
 <div class="board-bezel">
   <!-- 전자칠판 CNC 상단 탭 바 -->
   <div class="board-top">
-    <div class="board-tabs" role="tablist" aria-label="교실 핵심 3대 도구 라이브 체험">
+    <div class="board-tabs" role="tablist" aria-label="핵심 3대 무대 라이브 체험">
       <button type="button" role="tab" aria-selected={activeTab === 'picker'} class:is-on={activeTab === 'picker'} onclick={() => { activeTab = 'picker'; playSfx('ui-tap', soundOn, 0.2); }}>
-        🚂 뽑기 · 모둠 3무대
+        01 · 뽑기 &amp; 모둠 3무대
       </button>
       <button type="button" role="tab" aria-selected={activeTab === 'vote'} class:is-on={activeTab === 'vote'} onclick={() => { activeTab = 'vote'; playSfx('ui-tap', soundOn, 0.2); }}>
-        🗳️ 학급 비밀 투표
+        02 · 키보드 비밀 투표
       </button>
       <button type="button" role="tab" aria-selected={activeTab === 'seating'} class:is-on={activeTab === 'seating'} onclick={() => { activeTab = 'seating'; playSfx('ui-tap', soundOn, 0.2); }}>
-        🪑 스마트 자리 배치
+        03 · 스마트 자리 배치
       </button>
     </div>
     <button type="button" class="board-sfx" aria-pressed={soundOn} onclick={() => { soundOn = !soundOn; }}>
-      {soundOn ? '🔊 효과음 ON' : '🔇 음소거'}
+      {soundOn ? '효과음 ON' : '음소거'}
     </button>
   </div>
 
@@ -288,9 +288,9 @@
         </div>
         {#if pickerMode === 'group'}
           <div class="pill-group">
-            <button type="button" class:is-on={groupStage === 'train'} onclick={() => { groupStage = 'train'; }}>🚂 모둠 열차</button>
-            <button type="button" class:is-on={groupStage === 'glacier'} onclick={() => { groupStage = 'glacier'; }}>🧊 빙하 갈라지기</button>
-            <button type="button" class:is-on={groupStage === 'elevator'} onclick={() => { groupStage = 'elevator'; }}>🛎️ 엘리베이터</button>
+            <button type="button" class:is-on={groupStage === 'train'} onclick={() => { groupStage = 'train'; }}>모둠 열차</button>
+            <button type="button" class:is-on={groupStage === 'glacier'} onclick={() => { groupStage = 'glacier'; }}>빙하 갈라지기</button>
+            <button type="button" class:is-on={groupStage === 'elevator'} onclick={() => { groupStage = 'elevator'; }}>엘리베이터</button>
           </div>
         {/if}
       </div>
@@ -380,7 +380,7 @@
         </div>
         <div class="pill-group">
           <button type="button" class:is-on={boothPhase !== 'tally'} onclick={() => { boothPhase = 'open'; }}>비밀 투표판</button>
-          <button type="button" class="is-broadcast" class:is-on={boothPhase === 'tally'} onclick={startBroadcastTally}>📺 개표 시작!</button>
+          <button type="button" class="is-broadcast" class:is-on={boothPhase === 'tally'} onclick={startBroadcastTally}>실시간 개표 방송</button>
         </div>
       </div>
 
@@ -474,7 +474,7 @@
       <div class="seat-opts">
         <label><input type="checkbox" bind:checked={frontFixed}/> 1·2번 앞자리 고정</label>
         <label><input type="checkbox" bind:checked={countdownOn}/> 3·2·1 카운트다운</label>
-        <button type="button" class="stage-cta" onclick={shuffleSeats}>🎲 새 자리 배치하기</button>
+        <button type="button" class="stage-cta" onclick={shuffleSeats}>새 자리 배치하기</button>
       </div>
 
       <div class="seat-room">

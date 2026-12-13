@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tidy Task — 선생님의 하루에, 작은 여유를 | 무료 Windows 할 일 메모 · 교실 툴킷</title>
-  <meta name="description" content="할 일 메모, 5단계 마감일 뱃지, D-Day 바탕화면 위젯, 15종 테마, 72종 내장 글꼴과 타이머·모둠원 뽑기·비밀 투표·자리 배치·급식 등 13가지 교실 툴킷을 한 곳에 담은 무료 Windows 앱." />
+  <title>Tidy Task — 할 일부터 13종 툴킷까지, 올인원 데스크톱 워크스페이스</title>
+  <meta name="description" content="할 일 메모, 5단계 마감일 뱃지, D-Day 바탕화면 위젯, 테마 15종, 글꼴 72종과 타이머·모둠원 뽑기·비밀 투표·자리 배치·알림장 등 13가지 툴킷을 한 창에 담은 Windows 올인원 앱." />
   <meta name="theme-color" content="#090c12" />
   <link rel="canonical" href="__SITE_URL__" />
   <link rel="icon" type="image/svg+xml" href="__BASE_PATH__favicon.svg" />
@@ -173,10 +173,12 @@
 
       <div class="nav__right">
         <a class="nav__cta" href="__REL_URL__" data-dl="exe">
-          <span>무료 다운로드</span>
-          <span aria-hidden="true">↓</span>
+          <span>다운로드</span>
+          <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
         </a>
-        <button type="button" class="nav__burger" data-nav-toggle aria-expanded="false" aria-label="메뉴 열기">☰</button>
+        <button type="button" class="nav__burger" data-nav-toggle aria-expanded="false" aria-label="메뉴 열기">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -198,7 +200,7 @@
 
   <!-- 다운로드 시작 알림 토스트 -->
   <div class="dl-toast" data-dl-toast role="status" aria-live="polite" hidden>
-    <span class="dl-toast__icon" aria-hidden="true">⬇️</span>
+    <svg class="ico ico--lg" style="color:var(--amber-bright);" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
     <p data-dl-toast-msg>곧 다운로드가 시작돼요. Edge 경고가 뜨면 [⋯ → 유지 → 그래도 유지], Windows 보호 창은 [추가 정보 → 실행]을 눌러 주세요.</p>
   </div>
 
@@ -211,46 +213,54 @@
         <div class="wrap">
           <div class="hero__copy" data-hero-copy>
             <div class="hero__kicker">
-              <span class="sticker-tag">✦ 최신 <span class="t-mono" data-rel-version>__REL_TAG__</span> · 무료 Windows 앱</span>
-              <span class="margin-note" style="font-size:15px;">초등교사 찰떡쌤이 교실에서 직접 쓰고 다듬었어요 ✦</span>
+              <span class="kicker-pill"><span class="kicker-dot" aria-hidden="true"></span><span>TIDY TASK</span><span data-rel-version>__REL_TAG__</span><span>· Windows 10/11</span></span>
+              <span class="margin-note" style="font-size:15px;">직장인 · 스터디 · 교실까지 하나로</span>
             </div>
 
             <h1 class="hero__title">
-              선생님의
+              할 일부터
               <span class="flap-wrap">
                 <button type="button" class="flap-btn" data-flap-trigger title="클릭해서 다른 내장 서체로 바꿔 보세요" aria-label="서체 전환 체험">
                   <span class="flap-word" data-flap-word style="font-family:'Flap-Paperlogy',sans-serif;">메모</span>
                 </button>
               </span>
-              에,<br />작은 여유를
+              까지,<br />하나의 책상 위에서
               <span class="flap-badge" data-flap-badge>페이퍼로지</span>
             </h1>
 
             <p class="hero__sub">
               5단계 마감일 뱃지와 D-Day 바탕화면 위젯, 테마 <strong>__THEME_COUNT__</strong>종 · 글꼴 <strong>__FONT_COUNT__</strong>종,<br />
-              타이머 · 모둠원 뽑기 · 학급 비밀 투표 · 자리 배치 등 교실 도구 <strong>__TOOL_COUNT__</strong>가지를 한 창에 담았습니다.
+              타이머 · 뽑기 · 비밀 투표 · 자리 배치 등 <strong>__TOOL_COUNT__</strong>가지 툴킷을 담은 올인원 데스크톱 워크스페이스.
             </p>
 
             <div class="hero__actions">
               <a class="btn-hero" href="__REL_URL__" data-dl="exe">
-                <span>Windows 최신판 바로 받기</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                <span>Windows 최신판 받기</span>
                 <span class="btn-hero__meta"><span data-rel-version>__REL_TAG__</span> · <span data-rel-size>__REL_SIZE__</span></span>
               </a>
-              <a class="btn-outline" href="#act-showcase">▶ 1분 30초 소개 영상</a>
-              <a class="btn-outline" href="#act-memo">✨ 웹에서 바로 체험</a>
+              <a class="btn-outline" href="#act-showcase">
+                <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+                <span>공식 소개 영상</span>
+              </a>
+              <a class="btn-outline" href="#act-memo">
+                <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                <span>웹에서 바로 체험</span>
+              </a>
             </div>
 
             <div class="hero__trust">
-              <span>✓ 회원가입 · 광고 없음</span>
-              <span>✓ 메모 · 학생 명단 로컬 저장</span>
-              <span>✓ Windows 10 · 11 (64-bit)</span>
-              <span>✓ 최근 출시 <span class="t-mono" data-rel-date>__REL_DATE__</span></span>
+              <span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 로그인 · 광고 없음</span>
+              <span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 로컬 100% 저장</span>
+              <span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg> Windows 10 · 11 (64-bit)</span>
+              <span><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 최근 업데이트 <span class="t-mono" data-rel-date>__REL_DATE__</span></span>
             </div>
 
             <!-- Mac / 모바일 / 카카오톡 방문자 전용 PC 링크 공유 배너 -->
             <div class="client-banner" role="note">
-              <span>💻 Windows PC 전용 앱이에요. 이 링크를 교실 PC로 보내 바로 설치해 보세요.</span>
-              <button type="button" data-share-link>링크 공유·복사하기</button>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              <span>Windows PC 전용 앱이에요. 이 링크를 사용 중인 Windows PC로 보내 설치해 보세요.</span>
+              <button type="button" data-share-link>링크 공유 · 복사</button>
             </div>
 
             <!-- 2단계 Edge / SmartScreen 설치 안내 -->
@@ -269,14 +279,15 @@
           <!-- 4K Apple 키노트 워크스페이스 리빌 스테이지 -->
           <div class="hero__stage">
             <div class="hero__tone-bar">
-              <span class="margin-note" style="font-size:14.5px;">실제 Tidy Task 화면을 4K 스튜디오 구도로 담았어요 ↘</span>
+              <span class="margin-note" style="font-size:14.5px;">마우스를 올려 입체 프리뷰를 확인해 보세요 ↘</span>
               <div class="tone-switch" role="group" aria-label="작업 공간 테마 미리보기 전환">
-                <button type="button" class="is-on" aria-pressed="true" data-hero-tone-set="dark">🌙 다크 스튜디오</button>
-                <button type="button" aria-pressed="false" data-hero-tone-set="light">☀ 따뜻한 페이퍼</button>
+                <button type="button" class="is-on" aria-pressed="true" data-hero-tone-set="dark">다크 스튜디오</button>
+                <button type="button" aria-pressed="false" data-hero-tone-set="light">따뜻한 페이퍼</button>
               </div>
             </div>
 
             <div class="hero__mask" data-hero-mask>
+              <div class="hero__glare" aria-hidden="true"></div>
               <div class="hero__shot-inner" data-hero-shot-inner>
                 <img
                   class="hero__img hero__img--dark"
@@ -285,7 +296,7 @@
                   sizes="(max-width: 768px) 94vw, 1140px"
                   width="1600"
                   height="900"
-                  alt="Tidy Task 실제 화면 — 5색 마감일 할 일 메모, 월간 달력, 전광판 타이머, 폴라로이드 D-Day 위젯, 교실 툴킷 독"
+                  alt="Tidy Task 실제 화면 — 5색 마감일 할 일 메모, 월간 달력, 전광판 타이머, 폴라로이드 D-Day 위젯, 툴킷 독"
                   fetchpriority="high"
                 />
                 <img
@@ -300,9 +311,9 @@
                 />
               </div>
 
-              <span class="hero-chip hero-chip--1" data-hero-callout>✨ 5단계 마감일 자동 색상 + 6초 되돌리기</span>
-              <span class="hero-chip hero-chip--2" data-hero-callout>⏱️ 교실 툴킷 __TOOL_COUNT__가지 원클릭</span>
-              <span class="hero-chip hero-chip--3" data-hero-callout>📌 플립 · 폴라로이드 D-Day 위젯</span>
+              <span class="hero-chip hero-chip--1" data-hero-callout>5단계 마감일 자동 색 · 6초 되돌리기</span>
+              <span class="hero-chip hero-chip--2" data-hero-callout>올인원 툴킷 __TOOL_COUNT__가지 원클릭</span>
+              <span class="hero-chip hero-chip--3" data-hero-callout>플립 · 폴라로이드 D-Day 위젯</span>
             </div>
           </div>
         </div>
@@ -315,9 +326,9 @@
     <section id="act-day" class="band band--paper" data-band-tone="light" data-chapter="act-day">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow">ACT 01 · A DAY WITH TIDY TASK</span>
-          <h2 class="sec-title">등교 전 할 일 정리부터 하교 알림장까지,<br />교실의 6교시가 끊김 없이 이어집니다</h2>
-          <p class="sec-lead">창을 열었다 닫았다 헤맬 필요 없이, 선생님의 시간표 흐름에 맞춰 꼭 필요한 화면이 그 자리에 떠 있습니다.</p>
+          <span class="eyebrow">ACT 01 · ONE WORKSPACE ALL DAY</span>
+          <h2 class="sec-title">아침 일정 점검부터 회의 · 수업 · 마무리까지,<br />하루의 흐름이 한 화면에 이어집니다</h2>
+          <p class="sec-lead">업무 데스크, 스터디, 팀 워크숍, 교실 전자칠판까지 — 여러 프로그램과 웹사이트를 오갈 필요 없이 필요한 순간 바로 꺼내 씁니다.</p>
         </div>
 
         <div class="day-track" data-day-track>
@@ -489,8 +500,12 @@
         <div class="sec-head">
           <span class="eyebrow">ACT 02 · INTERACTIVE MEMO &amp; D-DAY STUDIO</span>
           <h2 class="sec-title">직접 만져 보세요.<br />날짜 뱃지부터 6초 되돌리기까지 살아 있습니다</h2>
-          <p class="sec-lead">실제 Tidy Task 앱의 순수 엔진을 그대로 연결했습니다. 할 일을 추가하고, 날짜를 바꾸고, 실수로 지운 뒤 휴지통 친구에게 되돌리기를 눌러 보세요.</p>
-          <span class="margin-note">💡 [다중 선택]을 눌러 아카이브 ‘복사해서 보관 / 옮겨서 보관’도 체험해 보세요!</span>
+          <p class="sec-lead">실제 Tidy Task 앱의 순수 엔진을 그대로 연결했습니다. 아래 체험판에서 직접 클릭하고 입력해 동작을 확인해 보세요.</p>
+          <div class="mission-strip" aria-label="추천 체험 순서">
+            <span class="mission-chip"><b>1</b> 날짜 뱃지 클릭해 5단계 색 확인</span>
+            <span class="mission-chip"><b>2</b> ✕ 삭제 후 6초 휴지통 친구 복원</span>
+            <span class="mission-chip"><b>3</b> 다중 선택 → 복사 · 이동 아카이브</span>
+          </div>
         </div>
 
         <div class="island-host" data-island="memo">
@@ -637,13 +652,13 @@
           <div class="film-top">
             <div class="film-tabs" role="tablist" aria-label="소개 영상 선택">
               <button type="button" role="tab" aria-selected="true" class="is-on" data-film-tab="new" data-src="__BASE_PATH__video/tidy-task-showcase-web.mp4">
-                ✨ 신규 1:30 공식 쇼케이스
+                공식 쇼케이스 본편
               </button>
               <button type="button" role="tab" aria-selected="false" data-film-tab="yt" data-yt="O_snQZp20_k">
-                ▶ 기존 YouTube 전체 소개
+                YouTube 전체 안내
               </button>
             </div>
-            <span class="t-mono" style="font-size:12px;color:var(--dark-ink-3);">BGM: South Wind — FLASH☆BEAT (OpenTracks)</span>
+            <span class="t-mono" style="font-size:12px;color:var(--dark-ink-3);">실제 Windows 앱 동작 화면 · 60fps 마스터 제작</span>
           </div>
 
           <div class="film-stage" data-film-stage data-film-local="__BASE_PATH__video/tidy-task-showcase-web.mp4">
@@ -744,27 +759,47 @@
           </article>
         </div>
 
-        <!-- 4대 교실·업무 페르소나 -->
-        <div class="persona-grid">
-          <div class="persona-card reveal-card">
-            <span class="sticker-tag">초등 담임 선생님</span>
-            <h3>아침 업무부터 하교까지 원스톱</h3>
-            <p>할 일 5색 뱃지, 급식 알레르기, 알림장 300% 확대, 협동 온도계로 교실 하루가 단정해집니다.</p>
+        <!-- 전 직군 인터랙티브 활용 페르소나 (직장인 · 팀/스터디 · 선생님 · 데스크테리어) -->
+        <div style="margin-top:52px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:18px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:8px;">BUILT FOR EVERY DESK</span>
+              <h3 style="margin:0;font-family:var(--f-display);font-size:clamp(22px,2.8vw,30px);">선생님뿐 아니라, 모든 책상 위에서 빛납니다</h3>
+            </div>
+            <div class="role-tabs" role="group" aria-label="직군별 추천 조합 강조">
+              <button type="button" class="role-tab is-on" aria-pressed="true" data-role-filter="all">전체 보기</button>
+              <button type="button" class="role-tab" aria-pressed="false" data-role-filter="office">직장인 · PM</button>
+              <button type="button" class="role-tab" aria-pressed="false" data-role-filter="team">팀장 · 스터디</button>
+              <button type="button" class="role-tab" aria-pressed="false" data-role-filter="teacher">선생님 · 강사</button>
+              <button type="button" class="role-tab" aria-pressed="false" data-role-filter="desk">데스크테리어</button>
+            </div>
           </div>
-          <div class="persona-card reveal-card">
-            <span class="sticker-tag sticker-tag--mint">중·고등 교과 선생님</span>
-            <h3>수업 집중과 모둠 활동에 최적화</h3>
-            <p>전광판 타이머, 집중벨, 반별 명단 전환, 모둠원 뽑기와 점수판으로 매 교시 전환이 빨라집니다.</p>
-          </div>
-          <div class="persona-card reveal-card">
-            <span class="sticker-tag sticker-tag--peri">학급 회의 · 행사</span>
-            <h3>공정하고 축제 같은 자치 시간</h3>
-            <p>비밀 보장이 완벽한 키보드 투표와 개표 방송, 토너먼트 대진표, 가림막 자리 배치로 몰입도를 높입니다.</p>
-          </div>
-          <div class="persona-card reveal-card">
-            <span class="sticker-tag">업무 · 책상 정리</span>
-            <h3>가볍고 방해 없는 바탕화면 위젯</h3>
-            <p>로그인 없이 켜자마자 쓰는 항상 위 메모, 폴라로이드 D-Day, 복사·이동 아카이브로 누락을 막습니다.</p>
+
+          <div class="persona-grid" style="margin-top:0;">
+            <div class="persona-card reveal-card" data-spot data-role-card="office">
+              <span class="sticker-tag">직장인 · PM · 프리랜서</span>
+              <h3>마감 누락 없는 바탕화면 업무 허브</h3>
+              <p>항상 위 고정 메모, 5색 마감일 자동 경보, 복사·이동 아카이브와 뽀모도로 타이머로 업무 몰입도를 지킵니다.</p>
+              <div class="persona-tools"><span>5색 마감일</span><span>6초 복원</span><span>D-Day</span><span>타이머</span></div>
+            </div>
+            <div class="persona-card reveal-card" data-spot data-role-card="team">
+              <span class="sticker-tag sticker-tag--peri">팀장 · 스터디 · 워크숍</span>
+              <h3>회의 · 팀 빌딩이 즐거워지는 도구</h3>
+              <p>발표·점심 인형 뽑기, 3무대 조 편성, 익명 키보드 비밀 투표와 개표 방송, 4~32강 토너먼트로 분위기를 띄웁니다.</p>
+              <div class="persona-tools"><span>모둠 3무대</span><span>비밀 투표</span><span>토너먼트</span><span>점수판</span></div>
+            </div>
+            <div class="persona-card reveal-card" data-spot data-role-card="teacher">
+              <span class="sticker-tag sticker-tag--mint">초·중·고 선생님 · 강사</span>
+              <h3>전자칠판 · 학급 운영 올인원</h3>
+              <p>4형식 명렬표 연동, 알림장 300% 확대, NEIS 급식 알레르기, 스마트 자리 배치와 협동 온도계로 수업이 매끄러워집니다.</p>
+              <div class="persona-tools"><span>명렬표 연동</span><span>자리 배치</span><span>알림장</span><span>NEIS 급식</span></div>
+            </div>
+            <div class="persona-card reveal-card" data-spot data-role-card="desk">
+              <span class="sticker-tag">학생 · 데스크테리어</span>
+              <h3>취향대로 꾸미는 감성 바탕화면</h3>
+              <p>테마 __THEME_COUNT__종(라이트·다크 __THEME_COMBO_COUNT__조합), 내장 글꼴 __FONT_COUNT__종, 마스킹테이프 폴라로이드 D-Day로 책상을 완성합니다.</p>
+              <div class="persona-tools"><span>테마 __THEME_COUNT__종</span><span>글꼴 __FONT_COUNT__종</span><span>폴라로이드</span><span>KST 시계</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -790,9 +825,9 @@
         </div>
 
         <div class="trust-tabs" role="tablist" aria-label="데이터 처리 투명성 구분">
-          <button type="button" role="tab" aria-selected="true" class="is-on" data-trust-tab="never">🚫 절대 전송하지 않는 정보</button>
-          <button type="button" role="tab" aria-selected="false" data-trust-tab="local">💾 내 PC에만 저장되는 자료</button>
-          <button type="button" role="tab" aria-selected="false" data-trust-tab="opt">🌐 필요한 순간만 통신하는 기능</button>
+          <button type="button" role="tab" aria-selected="true" class="is-on" data-trust-tab="never">절대 전송하지 않는 정보</button>
+          <button type="button" role="tab" aria-selected="false" data-trust-tab="local">내 PC에만 저장되는 자료</button>
+          <button type="button" role="tab" aria-selected="false" data-trust-tab="opt">필요한 순간만 통신하는 기능</button>
         </div>
         <div class="trust-panel" data-trust-panel="never">
           <ul>
@@ -883,7 +918,7 @@
             </div>
 
             <details class="sha-box">
-              <summary>🔐 SHA-256 무결성 검증 해시 보기</summary>
+              <summary>SHA-256 무결성 검증 해시 보기</summary>
               <code class="sha-val" data-rel-sha256>릴리스 정보 불러오는 중…</code>
               <button type="button" data-copy-hash>PowerShell 검증 명령 복사</button>
             </details>
@@ -925,10 +960,12 @@
 
             <div class="creator-contact">
               <button type="button" class="contact-pill" data-copy-email>
-                <span>✉️ __SUPPORT_EMAIL__ 복사</span>
+                <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span>__SUPPORT_EMAIL__ 복사</span>
               </button>
               <a class="contact-pill" href="https://github.com/djqanrudgns12/Tidy-Task-Local/issues" target="_blank" rel="noopener noreferrer">
-                <span>💬 GitHub 오류 제보 · 제안 ↗</span>
+                <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>GitHub 오류 제보 · 제안 ↗</span>
               </a>
             </div>
           </article>

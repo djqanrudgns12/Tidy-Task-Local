@@ -831,6 +831,202 @@ html[data-client='kakao'] .client-banner { display: flex; }
   font-family: var(--f-mono); font-size: 11px; border: 1px solid #34d399;
 }
 
+/* ══ 프리미엄 건축 헤어라인 그리드 · 스페큘러 스윕 · 3D 마이크로 틸트 ══ */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 76% 58% at 50% 24%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 58% at 50% 24%, #000 18%, transparent 82%);
+}
+.hero[data-preview-tone='light']::after {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
+}
+
+.ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico--sm { width: 14px; height: 14px; }
+.ico--lg { width: 20px; height: 20px; }
+
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(245, 246, 250, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.hero[data-preview-tone='light'] .kicker-pill {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--paper-ink);
+  border-color: var(--paper-line-strong);
+}
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sage-bright);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+}
+
+/* 프리미엄 스페큘러 스윕 CTA */
+.btn-hero {
+  position: relative;
+  overflow: hidden;
+}
+.btn-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.42) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--ease-out);
+}
+.btn-hero:hover::after {
+  transform: translateX(130%);
+}
+
+/* 3D 마이크로 틸트 워크스페이스 컨테이너 */
+.hero__stage {
+  perspective: 1400px;
+}
+.hero__mask {
+  transform-style: preserve-3d;
+  transition: box-shadow 0.35s ease;
+}
+.hero__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 20%), rgba(255, 255, 255, 0.11), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hero__mask:hover .hero__glare { opacity: 1; }
+
+/* 직군별 인터랙티브 필터 바 (Act 00/06 전 직군 확장) */
+.role-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.role-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--paper-line);
+  background: var(--paper-card);
+  color: var(--paper-ink-2);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-app-spring), background 0.18s, border-color 0.18s, color 0.18s;
+}
+.role-tab:hover { transform: translateY(-1px); border-color: var(--amber); }
+.role-tab.is-on {
+  background: var(--paper-ink);
+  border-color: var(--paper-ink);
+  color: #fff;
+}
+.persona-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-app-spring), border-color 0.22s, box-shadow 0.28s;
+}
+.persona-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 119, 6, 0.1), transparent 65%);
+}
+.persona-card.is-highlight {
+  border-color: var(--amber);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(146, 64, 14, 0.16), 0 0 0 1px rgba(217, 119, 6, 0.25);
+}
+.persona-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.persona-tools span {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  color: var(--paper-ink-2);
+}
+
+/* 인터랙티브 미션 힌트 스트립 */
+.mission-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.mission-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(24, 24, 27, 0.06);
+  color: var(--paper-ink-2);
+  border: 1px solid rgba(24, 24, 27, 0.09);
+}
+.band--dark .mission-chip, .band--slate .mission-chip {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dark-ink-2);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.mission-chip b {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--amber);
+  color: #fff;
+}
+.band--dark .mission-chip b, .band--slate .mission-chip b {
+  background: var(--amber-bright);
+  color: #111827;
+}
+
 /* 서브페이지 공통 레이아웃 */
 .subpage { background: var(--paper-bg); color: var(--paper-ink); min-height: 100vh; }
 .sub-nav {
