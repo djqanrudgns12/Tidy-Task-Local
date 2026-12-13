@@ -5,6 +5,7 @@ import './styles/home.css';
 
 import { initHeaderNav } from './boot/header-nav.js';
 import { initReleaseLinks } from './boot/release-links.js';
+import { initSiteStats } from './boot/site-stats.js';
 import { initDemoStages } from './home/demo-stage.js';
 import { initStory } from './home/story.js';
 import { initThemeShow } from './home/theme-show.js';
@@ -15,6 +16,8 @@ import { initFilm } from './home/film.js';
 initHeaderNav();
 initReleaseLinks();
 initFilm();
+// 방문 통계(익명): 실패해도 페이지 동작에 영향을 주지 않는다
+try { initSiteStats(); } catch { /* 무시 */ }
 initDemoStages();
 initStory();
 initThemeShow();
